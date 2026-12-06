@@ -1,7 +1,23 @@
-# Persian Calendar + Google Tasks
+# تقویم فارسی + Google Tasks
 
-Read-only Google Tasks integration for Persian Calendar Android.
+این شاخه یک نسخهٔ جداگانه از تقویم فارسی می‌سازد که وظایف Google Tasks را کنار رویدادهای تقویم نمایش می‌دهد.
 
-Planned behavior: display task titles and due dates alongside calendar events, with completed and incomplete tasks visually distinguished. No task editing or deletion.
+## قابلیت‌ها
+- دریافت عنوان و تاریخ سررسید وظایف از Google Tasks
+- نمایش وظایف انجام‌شده و انجام‌نشده با علامت و ظاهر متفاوت
+- دریافت فقط‌خواندنی با مجوز `tasks.readonly`؛ برنامه هیچ درخواست ویرایش، حذف یا تکمیل وظیفه ارسال نمی‌کند
+- نمایش وظایف تاریخ‌دار در روز مربوطه؛ وظایف بدون سررسید در تقویم روزانه قرار نمی‌گیرند
+- شناسهٔ برنامه از نسخهٔ رسمی جداست تا نصب هم‌زمان ممکن باشد
 
-Build and release status: pending source import and CI validation.
+## ساخت نسخهٔ آزمایشی
+در بخش **Actions** اجرای گردش‌کار **Build Persian Calendar + Google Tasks APK**، تست‌های واحد و ساخت APK را انجام می‌دهد. خروجی در بخش **Artifacts** همان اجرا با نام `PersianCalendarTasks-debug` قرار می‌گیرد.
+
+APK فعلی از نوع debug است و برای آزمایش نصب می‌شود؛ هنوز نسخهٔ release با کلید امضای پایدار ساخته نشده است. در نوع debug، شناسهٔ بسته به‌دلیل پسوند تنظیم‌شده در Gradle برابر `com.byagowi.persiancalendar.tasks.debug` است. این نسخه برای انتشار عمومی یا به‌روزرسانی پایدار در نظر گرفته نشده است.
+
+## اتصال حساب Google
+برای استفاده از Google Tasks باید Google Tasks API در یک پروژهٔ Google Cloud فعال و مجوز OAuth برای برنامهٔ Android ثبت شود. شناسهٔ بسته و SHA-1 باید متعلق به همان APK امضاشده باشند. SHA-1 نسخهٔ debug را می‌توان از گواهی داخل APK با ابزار `apksigner` استخراج کرد. برای نسخهٔ release باید از یک کلید امضای ثابت استفاده شود و اطلاعات آن فقط در GitHub Actions Secrets نگهداری شود؛ کلید خصوصی نباید در مخزن قرار گیرد.
+
+## مبنای سورس
+گردش‌کار، سورس رسمی تقویم فارسی را روی commit ثابت `b3de85061230f3c3000c09954973c079bfee7690` دریافت می‌کند و سپس Patch این شاخه را اعمال می‌کند. این کار سازگاری Patch را از تغییرات ناخواسته در آخرین نسخهٔ سورس مستقل می‌کند.
+
+ساخت موفق، به‌تنهایی جای آزمایش نصب و اتصال واقعی حساب Google روی گوشی را نمی‌گیرد.
