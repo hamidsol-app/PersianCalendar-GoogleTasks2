@@ -1,0 +1,145 @@
+name: Check upstream updates
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-upstream:
+    name: Check compatibility with upstream
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.upstream.outputs.changed }}
+      upstream_sha: ${{ steps.upstream.outputs.upstream_sha }}
+      current_sha: ${{ steps.upstream.outputs.current_sha }}
+    steps:
+      - name: Checkout integration branch and its patches
+        uses: actions/checkout@v4
+        with:
+          ref: google-tasks-integration
+
+      - name: Detect latest upstream main commit
+        id: upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          current_sha="$(sed -n 's/.*UPSTREAM_COMMIT: \([0-9a-f]*\).*/\1/p' .github/workflows/build-apk.yml | head -n 1)"
+          upstream_sha="$(git ls-remote https://github.com/persian-calendar/persian-calendar.git refs/heads/main | cut -f1)"
+          test -n "$current_sha"
+          test -n "$upstream_sha"
+          echo "current_sha=$current_sha" >> "$GITHUB_OUTPUT"
+          echo "upstream_sha=$upstream_sha" >> "$GITHUB_OUTPUT"
+          if [ "$current_sha" = "$upstream_sha" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Upstream has no new commits."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "New upstream commit detected: $upstream_sha"
+          fi
+
+      - name: Download exact upstream revision
+        if: steps.upstream.outputs.changed == 'true'
+        env:
+          UPSTREAM_COMMIT: ${{ steps.upstream.outputs.upstream_sha }}
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/persian-calendar/persian-calendar.git upstream
+          git -C upstream checkout --detach "$UPSTREAM_COMMIT"
+          git -C upstream submodule update --init --recursive
+          test "$(git -C upstream rev-parse HEAD)" = "$UPSTREAM_COMMIT"
+
+      - name: Apply Google Tasks integration patches
+        if: steps.upstream.outputs.changed == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          base64 --decode tasks-google-tasks.patch.gz.b64 | gzip --decompress > "$RUNNER_TEMP/tasks-google-tasks.patch"
+          if ! git -C upstream apply --check "$RUNNER_TEMP/tasks-google-tasks.patch"; then
+            echo "::error::Google Tasks integration patch no longer applies cleanly to upstream. Current working APK remains unchanged; manual adaptation is required."
+            exit 1
+          fi
+          git -C upstream apply "$RUNNER_TEMP/tasks-google-tasks.patch"
+          if ! git -C upstream apply --check "$GITHUB_WORKSPACE/google-tasks-weight-import-fix.patch"; then
+            echo "::error::The Compose compatibility patch no longer applies cleanly. Current working APK remains unchanged; manual adaptation is required."
+            exit 1
+          fi
+          git -C upstream apply "$GITHUB_WORKSPACE/google-tasks-weight-import-fix.patch"
+
+      - name: Set up Java 21
+        if: steps.upstream.outputs.changed == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        if: steps.upstream.outputs.changed == 'true'
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run unit tests and build compatibility APK
+        if: steps.upstream.outputs.changed == 'true'
+        working-directory: upstream
+        run: ./gradlew --no-daemon :PersianCalendar:testDebugUnitTest :PersianCalendar:assembleDebug --stacktrace
+
+      - name: Upload compatibility APK for inspection
+        if: steps.upstream.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-compatibility-check
+          path: upstream/PersianCalendar/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  propose-upstream-bump:
+    name: Propose tested upstream update
+    needs: validate-upstream
+    if: needs.validate-upstream.result == 'success' && needs.validate-upstream.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: google-tasks-integration
+
+      - name: Update pinned upstream commit
+        env:
+          CURRENT_SHA: ${{ needs.validate-upstream.outputs.current_sha }}
+          UPSTREAM_SHA: ${{ needs.validate-upstream.outputs.upstream_sha }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+
+          path = Path(".github/workflows/build-apk.yml")
+          content = path.read_text(encoding="utf-8")
+          old = os.environ["CURRENT_SHA"]
+          new = os.environ["UPSTREAM_SHA"]
+          if content.count(old) != 1:
+              raise SystemExit("Expected exactly one pinned upstream commit; refusing ambiguous edit.")
+          path.write_text(content.replace(old, new), encoding="utf-8")
+          PY
+
+      - name: Open pull request with tested upstream update
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/upstream-bump
+          base: google-tasks-integration
+          delete-branch: true
+          commit-message: "chore: update tested upstream Persian Calendar revision"
+          title: "Update Persian Calendar upstream (compatibility checks passed)"
+          body: |
+            An upstream commit was detected and tested automatically.
+
+            - The Google Tasks integration patch applied cleanly.
+            - The Compose compatibility patch applied cleanly.
+            - Unit tests passed.
+            - A debug APK was built successfully and uploaded to the workflow run.
+
+            This PR only updates the pinned upstream commit. Merge it to adopt the tested upstream changes. The existing APK remains unchanged until this PR is merged and the normal APK build succeeds.
