@@ -143,7 +143,10 @@ jobs:
           APK=$(find upstream/PersianCalendar/build/outputs/apk/release -name '*.apk' -print -quit)
           test -n "$APK"
           PACKAGE_ID=$("$ANDROID_AAPT" dump badging "$APK" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")
-          test "$PACKAGE_ID" = "com.byagowi.persiancalendar.tasks.debug"
+          echo "Expected package: $EXPECTED_PACKAGE_ID"
+          echo "Actual release package: $PACKAGE_ID"
+          test -n "$EXPECTED_PACKAGE_ID"
+          test "$PACKAGE_ID" = "$EXPECTED_PACKAGE_ID"
           BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
           CERT_SHA1=$("$BUILD_TOOLS/apksigner" verify --print-certs "$APK" | awk -F': ' '/certificate SHA-1 digest/ {print toupper($2); exit}')
           EXPECTED_SHA1="FB:24:A9:52:1B:CC:7D:99:76:4F:59:07:49:46:57:E1:8D:A3:90:C1"
