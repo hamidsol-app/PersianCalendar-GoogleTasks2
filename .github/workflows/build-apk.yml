@@ -7,6 +7,7 @@ on:
       - google-tasks-integration
     paths:
       - tasks-google-tasks.patch.gz.b64
+      - google-tasks-weight-import-fix.patch
       - .github/workflows/build-apk.yml
 
 permissions:
@@ -28,12 +29,14 @@ jobs:
           git -C upstream submodule update --init --recursive
           test "$(git -C upstream rev-parse HEAD)" = "$UPSTREAM_COMMIT"
 
-      - name: Decode and apply the Google Tasks patch
+      - name: Apply Google Tasks integration and compile fix
         run: |
           base64 --decode tasks-google-tasks.patch.gz.b64 | gzip --decompress > "$RUNNER_TEMP/tasks-google-tasks.patch"
           git -C upstream apply --check "$RUNNER_TEMP/tasks-google-tasks.patch"
           git -C upstream apply "$RUNNER_TEMP/tasks-google-tasks.patch"
-          echo "Patch applied successfully to upstream commit b3de85061230f3c3000c09954973c079bfee7690"
+          git -C upstream apply --check "$GITHUB_WORKSPACE/google-tasks-weight-import-fix.patch"
+          git -C upstream apply "$GITHUB_WORKSPACE/google-tasks-weight-import-fix.patch"
+          echo "Integration and follow-up compile fix applied to upstream commit b3de85061230f3c3000c09954973c079bfee7690"
 
       - name: Set up Java 21
         uses: actions/setup-java@v4
