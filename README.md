@@ -12,7 +12,7 @@
 ## ساخت نسخهٔ آزمایشی
 در بخش **Actions** اجرای گردش‌کار **Build Persian Calendar + Google Tasks APK**، تست‌های واحد و ساخت APK را انجام می‌دهد. خروجی در بخش **Artifacts** همان اجرا با نام `PersianCalendarTasks-debug` قرار می‌گیرد.
 
-APK فعلی از نوع debug است و برای آزمایش نصب می‌شود؛ هنوز نسخهٔ release با کلید امضای پایدار ساخته نشده است. در نوع debug، شناسهٔ بسته به‌دلیل پسوند تنظیم‌شده در Gradle برابر `com.byagowi.persiancalendar.tasks.debug` است. این نسخه برای انتشار عمومی یا به‌روزرسانی پایدار در نظر گرفته نشده است.
+**وضعیت ساخت در ۶ دسامبر ۲۰۲۶: موفق.** تست‌های واحد و ساخت APK در GitHub Actions با موفقیت انجام شده‌اند. خروجی اجرا: [دریافت Artifact](https://github.com/hamidsol-app/PersianCalendar-GoogleTasks2/actions/runs/47647043434).\n\nAPK فعلی از نوع debug است و برای آزمایش نصب می‌شود؛ هنوز نسخهٔ release با کلید امضای پایدار ساخته نشده است. شناسهٔ بسته در فایل APK تأییدشده `com.byagowi.persiancalendar.tasks.debug` است. اثرانگشت SHA-1 گواهی همین APK برابر `96F10EF1261E021FA2EA7B730A63B45887EB38FD` است. این گواهی debug موقتی است و در ساخت‌های بعدی ممکن است تغییر کند؛ بنابراین برای انتشار عمومی یا به‌روزرسانی پایدار استفاده نشود.
 
 ## اتصال حساب Google
 برای استفاده از Google Tasks باید Google Tasks API در یک پروژهٔ Google Cloud فعال و مجوز OAuth برای برنامهٔ Android ثبت شود. شناسهٔ بسته و SHA-1 باید متعلق به همان APK امضاشده باشند. SHA-1 نسخهٔ debug را می‌توان از گواهی داخل APK با ابزار `apksigner` استخراج کرد. برای نسخهٔ release باید از یک کلید امضای ثابت استفاده شود و اطلاعات آن فقط در GitHub Actions Secrets نگهداری شود؛ کلید خصوصی نباید در مخزن قرار گیرد.
