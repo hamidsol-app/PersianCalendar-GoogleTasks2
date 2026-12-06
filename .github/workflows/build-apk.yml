@@ -74,10 +74,13 @@ jobs:
         run: |
           DEBUG_APK=$(find PersianCalendar/build/outputs/apk/debug -name '*.apk' -print -quit)
           test -n "$DEBUG_APK"
-          DEBUG_PACKAGE=$(AAPT=$(find "$ANDROID_HOME/build-tools" -type f -name aapt -print -quit)
-test -n "$AAPT"
-echo "ANDROID_AAPT=$AAPT" >> "$GITHUB_ENV"
-DEBUG_PACKAGE=$("$AAPT" dump badging "$DEBUG_APK" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p"))
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -n "$SDK_ROOT"
+          AAPT=$(find "$SDK_ROOT/build-tools" -type f -name aapt -print -quit)
+          test -n "$AAPT"
+          echo "ANDROID_AAPT=$AAPT" >> "$GITHUB_ENV"
+          DEBUG_PACKAGE=$("$AAPT" dump badging "$DEBUG_APK" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")
+          test -n "$DEBUG_PACKAGE"
           echo "EXPECTED_PACKAGE_ID=$DEBUG_PACKAGE" >> "$GITHUB_ENV"
           echo "Debug package ID detected: $DEBUG_PACKAGE"
 
