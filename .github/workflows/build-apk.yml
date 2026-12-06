@@ -69,37 +69,61 @@ jobs:
           echo "ANDROID_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
 
+      - name: Detect debug package ID
+        working-directory: upstream
+        run: |
+          DEBUG_APK=$(find PersianCalendar/build/outputs/apk/debug -name '*.apk' -print -quit)
+          test -n "$DEBUG_APK"
+          DEBUG_PACKAGE=$(apkanalyzer manifest application-id "$DEBUG_APK")
+          echo "EXPECTED_PACKAGE_ID=$DEBUG_PACKAGE" >> "$GITHUB_ENV"
+          echo "Debug package ID detected: $DEBUG_PACKAGE"
+
       - name: Configure release build with permanent key and matching app ID
         working-directory: upstream
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import re
           p = Path("PersianCalendar/build.gradle.kts")
           s = p.read_text()
-          signing_anchor = '        signingConfigs {\n'
-          signing_block = '''        signingConfigs {
-                  create("userRelease") {
-                      storeFile = file(System.getenv("ANDROID_KEYSTORE_PATH"))
-                      storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
-                      keyAlias = System.getenv("ANDROID_KEY_ALIAS")
-                      keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
-                  }
+
+          android_open = re.search(r'(?m)^(\\s*)android\\s*\\{\\s*$', s)
+          if not android_open:
+              raise SystemExit("Could not locate Android DSL block")
+          indent = android_open.group(1) + "    "
+          signing = f'''{indent}signingConfigs {{
+          {indent}    create("userRelease") {{
+          {indent}        storeFile = file(System.getenv("ANDROID_KEYSTORE_PATH"))
+          {indent}        storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+          {indent}        keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+          {indent}        keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+          {indent}    }}
+          {indent}}}
           '''
-          if s.count(signing_anchor) != 1:
-              raise SystemExit("Could not uniquely locate Android signingConfigs block")
-          s = s.replace(signing_anchor, signing_block, 1)
-          release_anchor = '            release {\n'
-          release_config = '''            release {
-                          signingConfig = signingConfigs.getByName("userRelease")
-                          // Keep the existing installed Google Tasks package ID.
-                          applicationIdSuffix = ".tasks.debug"
-          '''
-          if s.count(release_anchor) != 1:
-              raise SystemExit("Could not uniquely locate Android release build type")
-          s = s.replace(release_anchor, release_config, 1)
-          if 'applicationId = "com.byagowi.persiancalendar"' not in s:
-              raise SystemExit("Unexpected upstream applicationId; refusing to build")
+          insert_at = android_open.end()
+          s = s[:insert_at] + "\\n" + signing + s[insert_at:]
+
+          app_ids = re.findall(r'applicationId\\s*=\\s*"([^"]+)"', s)
+          if len(app_ids) != 1:
+              raise SystemExit(f"Expected exactly one explicit applicationId, found {len(app_ids)}")
+          base_id = app_ids[0]
+          debug_id = __import__("os").environ["EXPECTED_PACKAGE_ID"]
+          if not debug_id.startswith(base_id):
+              raise SystemExit(f"Debug package {debug_id} does not begin with configured applicationId {base_id}")
+          suffix = debug_id[len(base_id):]
+
+          release = re.search(r'(?m)^(\\s*)release\\s*\\{\\s*$', s)
+          if not release:
+              raise SystemExit("Could not locate release build type block")
+          ri = release.group(1) + "    "
+          config = (
+              f'\\n{ri}signingConfig = signingConfigs.getByName("userRelease")'
+              f'\\n{ri}applicationIdSuffix = "{suffix}"'
+              f'\\n'
+          )
+          s = s[:release.end()] + config + s[release.end():]
           p.write_text(s)
+          print(f"Release signing configured; package suffix matches debug: {suffix!r}")
           PY
 
       - name: Build permanently signed release APK
