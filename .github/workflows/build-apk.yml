@@ -7,7 +7,7 @@ on:
     branches:
       - google-tasks-integration
     paths:
-      - shift-roster.patch
+      - apply-shift-roster.py
       - .github/workflows/build-apk.yml
   push:
     branches:
@@ -15,7 +15,7 @@ on:
       - feat/four-team-shift-calendar
     paths:
       - tasks-google-tasks.patch.gz.b64
-      - shift-roster.patch
+      - apply-shift-roster.py
       - google-tasks-weight-import-fix.patch
       - .github/workflows/build-apk.yml
 
@@ -45,8 +45,7 @@ jobs:
           git -C upstream apply "$RUNNER_TEMP/tasks-google-tasks.patch"
           git -C upstream apply --check "$GITHUB_WORKSPACE/google-tasks-weight-import-fix.patch"
           git -C upstream apply "$GITHUB_WORKSPACE/google-tasks-weight-import-fix.patch"
-          git -C upstream apply --check "$GITHUB_WORKSPACE/shift-roster.patch"
-          git -C upstream apply "$GITHUB_WORKSPACE/shift-roster.patch"
+          python3 "$GITHUB_WORKSPACE/apply-shift-roster.py" upstream
           echo "Google Tasks integration, compile fix, and four-team shift roster applied."
 
       - name: Set up Java 21
