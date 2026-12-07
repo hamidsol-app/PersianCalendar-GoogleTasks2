@@ -1,0 +1,73 @@
+name: Inspect Google Tasks integration source
+
+on:
+  push:
+    branches:
+      - feat/four-team-shift-calendar
+    paths:
+      - .github/workflows/inspect-google-tasks-source.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout integration repository
+        uses: actions/checkout@v4
+
+      - name: Download pinned upstream source
+        env:
+          UPSTREAM_COMMIT: b3de85061230f3c3000c09954973c079bfee7690
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/persian-calendar/persian-calendar.git upstream
+          git -C upstream checkout --detach "$UPSTREAM_COMMIT"
+          git -C upstream submodule update --init --recursive
+
+      - name: Apply integration patches
+        run: |
+          base64 --decode tasks-google-tasks.patch.gz.b64 | gzip --decompress > "$RUNNER_TEMP/tasks-google-tasks.patch"
+          git -C upstream apply "$RUNNER_TEMP/tasks-google-tasks.patch"
+          git -C upstream apply "$GITHUB_WORKSPACE/google-tasks-weight-import-fix.patch"
+          python3 "$GITHUB_WORKSPACE/apply-shift-roster.py" upstream
+
+      - name: Bundle relevant Google Tasks source
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+
+          root = Path("upstream")
+          terms = (
+              "Google Tasks", "GoogleTask", "googleTasks", "google_tasks",
+              "tasks.readonly", "TaskList", "TaskItem",
+          )
+          matches = []
+          for path in root.rglob("*"):
+              if not path.is_file() or path.suffix not in {".kt", ".java", ".xml", ".gradle", ".kts"}:
+                  continue
+              try:
+                  source = path.read_text(encoding="utf-8")
+              except (UnicodeDecodeError, OSError):
+                  continue
+              if any(term in source for term in terms):
+                  matches.append(path)
+          matches.sort()
+          out = Path("google-tasks-source-inspection.zip")
+          with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
+              for path in matches:
+                  archive.write(path, path.relative_to(root))
+          print(f"Bundled {len(matches)} source files into {out}")
+          for path in matches:
+              print(f"SOURCE_FILE: {path}")
+          PY
+
+      - name: Upload source inspection bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: google-tasks-source-inspection
+          path: google-tasks-source-inspection.zip
+          if-no-files-found: error
+          retention-days: 7
