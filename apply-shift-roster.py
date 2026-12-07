@@ -347,7 +347,7 @@ replace_once(
     '    val headerScorpioYOffset = -diameter * 10 / 40\n\n'
     '    val dayOfMonthNumberTextHolidayPaint',
     '    val headerScorpioYOffset = -diameter * 10 / 40\n'
-    '    val subscriptHeaderYOffset = diameter * 19 / 40\n'
+    '    val subscriptHeaderYOffset = diameter * 16 / 40\n'
     '    val subscriptHeaderTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {\n'
     '        it.textAlign = Paint.Align.CENTER\n'
     '        it.textSize = diameter * 6 / 40\n'
