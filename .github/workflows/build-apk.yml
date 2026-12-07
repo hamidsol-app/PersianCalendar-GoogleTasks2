@@ -1,0 +1,186 @@
+name: Build Persian Calendar + Google Tasks APK
+
+# CI also builds the shift-roster draft before it is merged.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - google-tasks-integration
+    paths:
+      - apply-shift-roster.py
+      - .github/workflows/build-apk.yml
+  push:
+    branches:
+      - google-tasks-integration
+      - feat/four-team-shift-calendar
+    paths:
+      - tasks-google-tasks.patch.gz.b64
+      - apply-shift-roster.py
+      - google-tasks-weight-import-fix.patch
+      - .github/workflows/build-apk.yml
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout integration repository
+        uses: actions/checkout@v4
+
+      - name: Download the exact upstream source revision
+        env:
+          UPSTREAM_COMMIT: b3de85061230f3c3000c09954973c079bfee7690
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/persian-calendar/persian-calendar.git upstream
+          git -C upstream checkout --detach "$UPSTREAM_COMMIT"
+          git -C upstream submodule update --init --recursive
+          test "$(git -C upstream rev-parse HEAD)" = "$UPSTREAM_COMMIT"
+
+      - name: Apply Google Tasks integration and compile fix
+        run: |
+          base64 --decode tasks-google-tasks.patch.gz.b64 | gzip --decompress > "$RUNNER_TEMP/tasks-google-tasks.patch"
+          git -C upstream apply --check "$RUNNER_TEMP/tasks-google-tasks.patch"
+          git -C upstream apply "$RUNNER_TEMP/tasks-google-tasks.patch"
+          git -C upstream apply --check "$GITHUB_WORKSPACE/google-tasks-weight-import-fix.patch"
+          git -C upstream apply "$GITHUB_WORKSPACE/google-tasks-weight-import-fix.patch"
+          python3 "$GITHUB_WORKSPACE/apply-shift-roster.py" upstream
+          echo "Google Tasks integration, compile fix, and four-team shift roster applied."
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run unit tests and build installable debug APK
+        working-directory: upstream
+        run: ./gradlew --no-daemon :PersianCalendar:testDebugUnitTest :PersianCalendar:assembleDebug --stacktrace
+
+      - name: Prepare permanent release signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_BASE64"
+          test -n "$KEYSTORE_PASSWORD"
+          test -n "$KEY_ALIAS"
+          test -n "$KEY_PASSWORD"
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/persiancalendar-release.jks"
+          test -s "$RUNNER_TEMP/persiancalendar-release.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/persiancalendar-release.jks" >> "$GITHUB_ENV"
+          echo "ANDROID_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+
+      - name: Detect debug package ID
+        working-directory: upstream
+        run: |
+          DEBUG_APK=$(find PersianCalendar/build/outputs/apk/debug -name '*.apk' -print -quit)
+          test -n "$DEBUG_APK"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -n "$SDK_ROOT"
+          AAPT=$(find "$SDK_ROOT/build-tools" -type f -name aapt -print -quit)
+          test -n "$AAPT"
+          echo "ANDROID_AAPT=$AAPT" >> "$GITHUB_ENV"
+          DEBUG_PACKAGE=$("$AAPT" dump badging "$DEBUG_APK" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")
+          test -n "$DEBUG_PACKAGE"
+          echo "EXPECTED_PACKAGE_ID=$DEBUG_PACKAGE" >> "$GITHUB_ENV"
+          echo "Debug package ID detected: $DEBUG_PACKAGE"
+
+      - name: Configure release build with permanent key and matching app ID
+        working-directory: upstream
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("PersianCalendar/build.gradle.kts")
+          s = p.read_text()
+
+          android_open = re.search(r'(?m)^(\s*)android\s*\{\s*$', s)
+          if not android_open:
+              raise SystemExit("Could not locate Android DSL block")
+          indent = android_open.group(1) + "    "
+          signing = f'''{indent}signingConfigs {{
+          {indent}    create("userRelease") {{
+          {indent}        storeFile = file(System.getenv("ANDROID_KEYSTORE_PATH"))
+          {indent}        storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+          {indent}        keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+          {indent}        keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+          {indent}    }}
+          {indent}}}
+          '''
+          insert_at = android_open.end()
+          s = s[:insert_at] + "\n" + signing + s[insert_at:]
+
+          app_ids = re.findall(r'applicationId\s*=\s*"([^"]+)"', s)
+          if len(app_ids) != 1:
+              raise SystemExit(f"Expected exactly one explicit applicationId, found {len(app_ids)}")
+          base_id = app_ids[0]
+          debug_id = __import__("os").environ["EXPECTED_PACKAGE_ID"]
+          if not debug_id.startswith(base_id):
+              raise SystemExit(f"Debug package {debug_id} does not begin with configured applicationId {base_id}")
+          suffix = debug_id[len(base_id):]
+
+          release = re.search(r'(?m)^(\s*)release\s*\{\s*$', s)
+          if not release:
+              raise SystemExit("Could not locate release build type block")
+          ri = release.group(1) + "    "
+          config = (
+              f'\n{ri}signingConfig = signingConfigs.getByName("userRelease")'
+              f'\n{ri}applicationIdSuffix = "{suffix}"'
+              f'\n'
+          )
+          s = s[:release.end()] + config + s[release.end():]
+          p.write_text(s)
+          print(f"Release signing configured; package suffix matches debug: {suffix!r}")
+          PY
+
+      - name: Build permanently signed release APK
+        working-directory: upstream
+        run: ./gradlew --no-daemon :PersianCalendar:assembleRelease --stacktrace
+
+      - name: Verify release package ID and signing certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=$(find upstream/PersianCalendar/build/outputs/apk/release -name '*.apk' -print -quit)
+          test -n "$APK"
+          PACKAGE_ID=$("$ANDROID_AAPT" dump badging "$APK" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")
+          echo "Expected package: $EXPECTED_PACKAGE_ID"
+          echo "Actual release package: $PACKAGE_ID"
+          test -n "$EXPECTED_PACKAGE_ID"
+          test "$PACKAGE_ID" = "$EXPECTED_PACKAGE_ID"
+          BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
+          CERT_OUTPUT=$("$BUILD_TOOLS/apksigner" verify --print-certs "$APK")
+          printf '%s\n' "$CERT_OUTPUT"
+          CERT_SHA1=$(printf '%s\n' "$CERT_OUTPUT" | awk '/certificate SHA-1 digest:/ {print toupper($NF); exit}' | tr -d ':')
+          EXPECTED_SHA1="FB24A9521BCC7D99764F5907494657E18DA390C1"
+          echo "Expected signing SHA-1: $EXPECTED_SHA1"
+          echo "Actual signing SHA-1:   $CERT_SHA1"
+          test -n "$CERT_SHA1"
+          test "$CERT_SHA1" = "$EXPECTED_SHA1"
+          echo "Verified package: $PACKAGE_ID"
+          echo "Verified release signing certificate SHA-1: $CERT_SHA1"
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PersianCalendarTasks-debug
+          path: upstream/PersianCalendar/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload permanently signed release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PersianCalendarTasks-release-signed
+          path: upstream/PersianCalendar/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 90
