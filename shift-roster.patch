@@ -575,7 +575,7 @@ diff --git a/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/utils/S
 diff --git a/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/shiftwork/ShiftWorkDialog.kt b/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/shiftwork/ShiftWorkDialog.kt
 --- a/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/shiftwork/ShiftWorkDialog.kt
 +++ b/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/shiftwork/ShiftWorkDialog.kt
-@@ -1,342 +1,414 @@
+@@ -1,342 +1,423 @@
 -package com.byagowi.persiancalendar.ui.calendar.shiftwork
 -
 -import androidx.annotation.VisibleForTesting
@@ -1055,9 +1055,14 @@ diff --git a/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/cale
 +        mutableStateOf(preferences.getString(PREF_SHIFT_GROUP_NAME, "A") ?: "A")
 +    }
 +    val shiftWorks = rememberSaveable {
-+        val items = shiftWorkSettings.records.takeIf { it.isNotEmpty() } ?: listOf(
-+            ShiftWorkRecord(shiftWorkKeyToString("d"), 1),
-+        )
++        val storedManualRecords = preferences.getString(PREF_SHIFT_WORK_SETTING, null)
++            .orEmpty().split(",").mapNotNull { row ->
++                val parts = row.split("=")
++                if (parts.size != 2) null
++                else ShiftWorkRecord(parts[0], parts[1].toIntOrNull() ?: 1)
++            }
++        val items = (if (fourTeamMode) storedManualRecords else shiftWorkSettings.records)
++            .takeIf { it.isNotEmpty() } ?: listOf(ShiftWorkRecord(shiftWorkKeyToString("d"), 1))
 +        mutableStateListOf<ShiftWorkRecord>().apply { addAll(items) }
 +    }
 +    var isFirstSetup by rememberSaveable {
@@ -1071,7 +1076,9 @@ diff --git a/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/cale
 +            } else shiftWorkSettings.startingJdn ?: selectedJdn,
 +        )
 +    }
-+    var recurs by rememberSaveable { mutableStateOf(shiftWorkSettings.recurs) }
++    var recurs by rememberSaveable {
++        mutableStateOf(preferences.getBoolean(PREF_SHIFT_WORK_RECURS, true))
++    }
 +
 +    Column(modifier) {
 +        Row(
@@ -1084,7 +1091,8 @@ diff --git a/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/cale
 +                            ?: Jdn(Calendar.SHAMSI, 1405, 9, 16)
 +                        isFirstSetup = false
 +                    } else {
-+                        isFirstSetup = shiftWorkSettings.startingJdn == null
++                        startingDate = preferences.getJdnOrNull(PREF_SHIFT_WORK_STARTING_JDN) ?: selectedJdn
++                        isFirstSetup = preferences.getJdnOrNull(PREF_SHIFT_WORK_STARTING_JDN) == null
 +                    }
 +                }
 +                .padding(horizontal = SettingsHorizontalPaddingItem.dp)
@@ -1123,19 +1131,20 @@ diff --git a/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/cale
 +                modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
 +                color = MaterialTheme.colorScheme.onSurfaceVariant,
 +            )
-+        } else {
-+            Row(
-+                Modifier
-+                    .fillMaxWidth()
-+                    .toggleable(recurs, role = Role.Checkbox) { recurs = it }
-+                    .padding(horizontal = SettingsHorizontalPaddingItem.dp)
-+                    .defaultMinSize(minHeight = SettingsItemHeight.dp),
-+                verticalAlignment = Alignment.CenterVertically,
-+            ) {
-+                Checkbox(checked = recurs, onCheckedChange = null)
-+                Spacer(Modifier.width(SettingsHorizontalPaddingItem.dp))
-+                Text(stringResource(Res.string.recurs))
-+            }
++        }
++        if (!fourTeamMode) {
++        Row(
++            Modifier
++                .fillMaxWidth()
++                .toggleable(recurs, role = Role.Checkbox) { recurs = it }
++                .padding(horizontal = SettingsHorizontalPaddingItem.dp)
++                .defaultMinSize(minHeight = SettingsItemHeight.dp),
++            verticalAlignment = Alignment.CenterVertically,
++        ) {
++            Checkbox(checked = recurs, onCheckedChange = null)
++            Spacer(Modifier.width(SettingsHorizontalPaddingItem.dp))
++            Text(stringResource(Res.string.recurs))
++        }
 +        }
 +        TextButton(
 +            onClick = {
@@ -1952,10 +1961,10 @@ diff --git a/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/cale
 +    val headerYOffset =
 +        -diameter * (if (secondaryCalendarNumeralIsArabicIndicVariants) 7 else 10) / 40
 +    val headerScorpioYOffset = -diameter * 10 / 40
-+    val subscriptHeaderYOffset = diameter * 18 / 40
++    val subscriptHeaderYOffset = diameter * 19 / 40
 +    val subscriptHeaderTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
 +        it.textAlign = Paint.Align.CENTER
-+        it.textSize = diameter * 7 / 40
++        it.textSize = diameter * 6 / 40
 +        it.color = colors.colorTextDayName.toArgb()
 +        if (isWidget) addShadowIfNeeded(it)
 +        if (typeface != null) it.typeface = typeface
