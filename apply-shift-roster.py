@@ -86,6 +86,13 @@ replace_once(
 
 replace_once(
     DIALOG,
+    'import androidx.compose.foundation.layout.Box\n',
+    'import androidx.compose.foundation.layout.Arrangement\n'
+    'import androidx.compose.foundation.layout.Box\n',
+)
+
+replace_once(
+    DIALOG,
     'import com.byagowi.persiancalendar.utils.formatDate\n',
     'import com.byagowi.persiancalendar.utils.PREF_SHIFT_GROUP_ANCHOR_JDN\n'
     'import com.byagowi.persiancalendar.utils.PREF_SHIFT_GROUP_ENABLED\n'
