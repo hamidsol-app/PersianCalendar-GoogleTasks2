@@ -82,8 +82,12 @@ replace_once(
 
 replace_once(
     APP_THEME,
-    '        Theme.AQUA -> Color(0xFF1A237E)\n',
-    '        Theme.AQUA -> Color(0xFF0B4F49)\n',
+    '        Theme.BLACK -> Color.Black\n'
+    '        Theme.AQUA -> Color(0xFF1A237E)\n'
+    '        Theme.MODERN -> Color(0xFFFAFAFA)\n',
+    '        Theme.BLACK -> Color.Black\n'
+    '        Theme.AQUA -> Color(0xFF0B4F49)\n'
+    '        Theme.MODERN -> Color(0xFFFAFAFA)\n',
 )
 replace_once(
     APP_THEME,
