@@ -37,7 +37,7 @@ THEMED_ICON = "PersianCalendar/src/main/res/drawable/ic_launcher_themed.xml"
 def replace_xml_string(relative_path: str, name: str, new_value: str) -> None:
     path = root / relative_path
     source = path.read_text(encoding="utf-8")
-    pattern = rf'(<string\\s+name="{re.escape(name)}">).*?(</string>)'
+    pattern = rf'(<string\s+name="{re.escape(name)}">).*?(</string>)'
     updated, count = re.subn(
         pattern,
         lambda match: match.group(1) + new_value + match.group(2),
