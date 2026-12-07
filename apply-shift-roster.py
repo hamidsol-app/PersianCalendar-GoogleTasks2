@@ -28,6 +28,10 @@ replace_once(
     'internal const val PREF_SHIFT_GROUP_ENABLED = "ShiftGroupEnabled"\n'
     'internal const val PREF_SHIFT_GROUP_NAME = "ShiftGroupName"\n'
     'internal const val PREF_SHIFT_GROUP_ANCHOR_JDN = "ShiftGroupAnchorJdn"\n\n'
+    'private fun SharedPreferences.isFourTeamShiftEnabled() =\n'
+    '    getBoolean(PREF_SHIFT_GROUP_ENABLED, false)\n\n'
+    'private fun SharedPreferences.fourTeamShiftGroup() =\n'
+    '    getString(PREF_SHIFT_GROUP_NAME, "A")?.takeIf { it in setOf("A", "B", "C", "D") } ?: "A"\n\n'
     '@Stable\n',
 )
 
@@ -44,13 +48,14 @@ replace_once(
     '    )\n',
     '    val records: List<ShiftWorkRecord>,\n'
     '    private val cyclesBackward: Boolean = false,\n'
+    '    val groupCode: String? = null,\n'
     ') {\n'
     '    constructor(preferences: SharedPreferences) : this(\n'
-    '        recurs = preferences.getBoolean(PREF_SHIFT_GROUP_ENABLED, false) ||\n'
+    '        recurs = preferences.isFourTeamShiftEnabled() ||\n'
     '            preferences.getBoolean(PREF_SHIFT_WORK_RECURS, true),\n'
-    '        startingJdn = if (preferences.getBoolean(PREF_SHIFT_GROUP_ENABLED, false)) {\n'
+    '        startingJdn = if (preferences.isFourTeamShiftEnabled()) {\n'
     '            preferences.getJdnOrNull(PREF_SHIFT_GROUP_ANCHOR_JDN)?.let { anchor ->\n'
-    '                anchor + when (preferences.getString(PREF_SHIFT_GROUP_NAME, "A")) {\n'
+    '                anchor + when (preferences.fourTeamShiftGroup()) {\n'
     '                    "B" -> 2\n'
     '                    "C" -> -1\n'
     '                    "D" -> 1\n'
@@ -58,17 +63,16 @@ replace_once(
     '                }\n'
     '            }\n'
     '        } else preferences.getJdnOrNull(PREF_SHIFT_WORK_STARTING_JDN),\n'
-    '        records = if (preferences.getBoolean(PREF_SHIFT_GROUP_ENABLED, false)) {\n'
-    '            val group = preferences.getString(PREF_SHIFT_GROUP_NAME, "A")\n'
-    '                ?.takeIf { it in setOf("A", "B", "C", "D") } ?: "A"\n'
-    '            listOf(ShiftWorkRecord(group, 2), ShiftWorkRecord("r", 2))\n'
+    '        records = if (preferences.isFourTeamShiftEnabled()) {\n'
+    '            listOf(ShiftWorkRecord("d", 1), ShiftWorkRecord("n", 1), ShiftWorkRecord("r", 2))\n'
     '        } else {\n'
     '            (preferences.getString(PREF_SHIFT_WORK_SETTING, null)\n'
     '                .orEmpty()).splitFilterNotEmpty(",").map { it.splitFilterNotEmpty("=") }\n'
     '                .filter { it.size == 2 }\n'
     '                .map { ShiftWorkRecord(type = it[0], length = it[1].toIntOrNull() ?: 1) }\n'
     '        },\n'
-    '        cyclesBackward = preferences.getBoolean(PREF_SHIFT_GROUP_ENABLED, false),\n'
+    '        cyclesBackward = preferences.isFourTeamShiftEnabled(),\n'
+    '        groupCode = preferences.fourTeamShiftGroup().takeIf { preferences.isFourTeamShiftEnabled() },\n'
     '    )\n',
 )
 
@@ -82,6 +86,18 @@ replace_once(
     '        val passedDays = jdn - shiftWorkStartingJdn\n'
     '        if (!recurs && passedDays >= totalDays) return null\n\n'
     '        val dayInPeriod = ((passedDays % totalDays) + totalDays) % totalDays\n',
+)
+
+replace_once(
+    SETTINGS,
+    '        // Skip rests on abbreviated mode\n'
+    '        if (recurs && abbreviated && (type == "r" || type == shiftWorkTitles["r"])) return null\n',
+    '        // Month cells show only the selected team letter on working days.\n'
+    '        if (abbreviated && groupCode != null) {\n'
+    '            return groupCode.takeUnless { type == "r" || type == shiftWorkTitles["r"] }\n'
+    '        }\n\n'
+    '        // Skip rests on abbreviated mode\n'
+    '        if (recurs && abbreviated && (type == "r" || type == shiftWorkTitles["r"])) return null\n',
 )
 
 replace_once(
@@ -345,4 +361,5 @@ replace_once(
 print("Applied four-team 12-hour roster with A/B/C/D selection and date-cell subscript.")
 print("Reference: 16 Azar 1405; A=day, C=night, B/D=rest.")
 print("Group offsets: A=0, B=+2, C=-1, D=+1; cycle repeats every four days.")
+print("The date-cell abbreviation is only the selected team letter; selected-day details remain day/night/rest.")
 print("Existing manual shift settings are preserved when four-team mode is enabled.")
