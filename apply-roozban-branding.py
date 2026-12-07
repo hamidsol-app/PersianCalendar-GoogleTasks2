@@ -1,0 +1,238 @@
+from pathlib import Path
+import sys
+
+root = Path(sys.argv[1] if len(sys.argv) > 1 else "upstream")
+
+
+def replace_once(relative_path: str, old: str, new: str) -> None:
+    path = root / relative_path
+    source = path.read_text(encoding="utf-8")
+    count = source.count(old)
+    if count != 1:
+        raise SystemExit(
+            f"{relative_path}: expected exactly one source block, found {count}: {old[:100]!r}"
+        )
+    path.write_text(source.replace(old, new, 1), encoding="utf-8")
+
+
+def write_new(relative_path: str, content: str) -> None:
+    path = root / relative_path
+    if path.exists():
+        raise SystemExit(f"{relative_path}: refusing to overwrite an existing file")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+
+
+FA_STRINGS = "shared/src/androidMain/res/values-fa/strings.xml"
+EN_STRINGS = "shared/src/androidMain/res/values/strings.xml"
+GLOBAL = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/global/Global.kt"
+APP_THEME = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/theme/AppTheme.kt"
+APP = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/App.kt"
+ICON = "PersianCalendar/src/main/res/mipmap-anydpi-v26/ic_launcher.xml"
+ICON_ROUND = "PersianCalendar/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml"
+THEMED_ICON = "PersianCalendar/src/main/res/drawable/ic_launcher_themed.xml"
+
+# Distinct product identity; legal/open-source attribution screens are untouched.
+for name, old, new in [
+    ("app_name", "تقویم فارسی", "روزبان"),
+    ("widget_name", "تقویم فارسی", "روزبان"),
+    ("widget_mini_name", "تقویم فارسی (کوچک)", "روزبان (کوچک)"),
+    ("widget_age_name", "تقویم فارسی (سن)", "روزبان (سن)"),
+    ("theme_aqua", "رودبار", "فیروزه‌ای روزبان"),
+]:
+    replace_once(
+        FA_STRINGS,
+        f'<string name="{name}">{old}</string>',
+        f'<string name="{name}">{new}</string>',
+    )
+
+for name, old, new in [
+    ("app_name", "Persian Calendar", "Roozban"),
+    ("widget_name", "Persian Calendar", "Roozban"),
+    ("widget_mini_name", "Persian Calendar (mini)", "Roozban (mini)"),
+    ("widget_age_name", "Persian Calendar (age)", "Roozban (age)"),
+    ("theme_aqua", "Aqua", "Roozban Teal"),
+]:
+    replace_once(
+        EN_STRINGS,
+        f'<string name="{name}">{old}</string>',
+        f'<string name="{name}">{new}</string>',
+    )
+
+replace_once(
+    GLOBAL,
+    '    systemLightTheme_.value = run {\n'
+    '        val key = preferences.getString(PREF_SYSTEM_LIGHT_THEME, null)\n'
+    '        Theme.entries.find { it.key == key }.takeIf { it != Theme.SYSTEM_DEFAULT }\n'
+    '    } ?: Theme.LIGHT\n',
+    '    systemLightTheme_.value = run {\n'
+    '        val key = preferences.getString(PREF_SYSTEM_LIGHT_THEME, null)\n'
+    '        Theme.entries.find { it.key == key }.takeIf { it != Theme.SYSTEM_DEFAULT }\n'
+    '    } ?: Theme.AQUA\n',
+)
+
+replace_once(
+    APP_THEME,
+    '        Theme.AQUA -> Color(0xFF1A237E)\n',
+    '        Theme.AQUA -> Color(0xFF0B4F49)\n',
+)
+replace_once(
+    APP_THEME,
+    '            Theme.AQUA -> Color(0xFF00838F)\n',
+    '            Theme.AQUA -> Color(0xFF16877A)\n',
+)
+replace_once(
+    APP_THEME,
+    '            Theme.AQUA -> Color(0xFF1A237E)\n',
+    '            Theme.AQUA -> Color(0xFF063B38)\n',
+)
+replace_once(
+    APP_THEME,
+    '    return colorScheme.copy(\n        background = backgroundColor,\n',
+    '    val brandedColorScheme = if (theme == Theme.AQUA) colorScheme.copy(\n'
+    '        primary = Color(0xFF126B61),\n'
+    '        onPrimary = Color.White,\n'
+    '        primaryContainer = Color(0xFFCBE9E2),\n'
+    '        onPrimaryContainer = Color(0xFF073B35),\n'
+    '        secondary = Color(0xFFB88739),\n'
+    '        onSecondary = Color.White,\n'
+    '        secondaryContainer = Color(0xFFF5E8CD),\n'
+    '        onSecondaryContainer = Color(0xFF3E2B0A),\n'
+    '        tertiary = Color(0xFF41677B),\n'
+    '        onTertiary = Color.White,\n'
+    '    ) else colorScheme\n'
+    '    return brandedColorScheme.copy(\n'
+    '        background = backgroundColor,\n',
+)
+
+replace_once(
+    APP,
+    'import androidx.compose.foundation.layout.Column\n',
+    'import androidx.compose.foundation.layout.Column\n'
+    'import androidx.compose.foundation.layout.Row\n',
+)
+replace_once(
+    APP,
+    'import androidx.compose.foundation.layout.padding\n',
+    'import androidx.compose.foundation.layout.padding\n'
+    'import androidx.compose.foundation.shape.CircleShape\n',
+)
+replace_once(
+    APP,
+    'import androidx.compose.ui.unit.dp\n',
+    'import androidx.compose.ui.unit.dp\n'
+    'import androidx.compose.ui.text.font.FontWeight\n',
+)
+replace_once(
+    APP,
+    '            ) {\n'
+    '                Box(\n'
+    '                    Modifier\n'
+    '                        .semantics(mergeDescendants = true) { this.hideFromAccessibility() }\n',
+    '            ) {\n'
+    '                Row(\n'
+    '                    modifier = Modifier\n'
+    '                        .fillMaxWidth()\n'
+    '                        .padding(horizontal = 20.dp, vertical = 12.dp),\n'
+    '                    verticalAlignment = Alignment.CenterVertically,\n'
+    '                ) {\n'
+    '                    Box(\n'
+    '                        modifier = Modifier\n'
+    '                            .clip(CircleShape)\n'
+    '                            .background(MaterialTheme.colorScheme.primary)\n'
+    '                            .padding(horizontal = 10.dp, vertical = 5.dp),\n'
+    '                        contentAlignment = Alignment.Center,\n'
+    '                    ) {\n'
+    '                        Text(\n'
+    '                            "ر",\n'
+    '                            color = MaterialTheme.colorScheme.onPrimary,\n'
+    '                            style = MaterialTheme.typography.titleLarge,\n'
+    '                            fontWeight = FontWeight.Bold,\n'
+    '                        )\n'
+    '                    }\n'
+    '                    Column(Modifier.padding(start = 10.dp)) {\n'
+    '                        Text(\n'
+    '                            "روزبان",\n'
+    '                            style = MaterialTheme.typography.titleMedium,\n'
+    '                            fontWeight = FontWeight.Bold,\n'
+    '                            color = MaterialTheme.colorScheme.onSurface,\n'
+    '                        )\n'
+    '                        Text(\n'
+    '                            "تقویم، شیفت و کارها",\n'
+    '                            style = MaterialTheme.typography.bodySmall,\n'
+    '                            color = MaterialTheme.colorScheme.onSurfaceVariant,\n'
+    '                        )\n'
+    '                    }\n'
+    '                }\n'
+    '                Box(\n'
+    '                    Modifier\n'
+    '                        .semantics(mergeDescendants = true) { this.hideFromAccessibility() }\n',
+)
+
+foreground = '''<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFF9ED"
+        android:pathData="M25,29 L83,29 L83,82 L25,82 Z" />
+    <path
+        android:fillColor="#EAB454"
+        android:pathData="M25,29 L83,29 L83,44 L25,44 Z" />
+    <path
+        android:fillColor="#FFF9ED"
+        android:pathData="M34,18 L40,18 L40,36 L34,36 Z M68,18 L74,18 L74,36 L68,36 Z" />
+    <path
+        android:fillColor="#126B61"
+        android:pathData="M33,51 L43,51 L43,61 L33,61 Z M49,51 L59,51 L59,61 L49,61 Z M65,51 L75,51 L75,61 L65,61 Z M33,67 L43,67 L43,77 L33,77 Z M49,67 L59,67 L59,77 L49,77 Z" />
+    <path
+        android:fillColor="#D99A32"
+        android:pathData="M65,67 L75,67 L75,77 L65,77 Z" />
+</vector>
+'''
+write_new("PersianCalendar/src/main/res/drawable/ic_roozban_foreground.xml", foreground)
+write_new(
+    "PersianCalendar/src/main/res/values/roozban_colors.xml",
+    '''<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="roozban_launcher_background">#0B4F49</color>
+</resources>
+''',
+)
+
+for icon_path in (ICON, ICON_ROUND):
+    replace_once(
+        icon_path,
+        '<background android:drawable="@color/ic_launcher_background" />\n'
+        '    <foreground android:drawable="@mipmap/ic_launcher_foreground" />',
+        '<background android:drawable="@color/roozban_launcher_background" />\n'
+        '    <foreground android:drawable="@drawable/ic_roozban_foreground" />',
+    )
+
+themed = '''<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M25,29 L83,29 L83,82 L25,82 Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M34,18 L40,18 L40,36 L34,36 Z M68,18 L74,18 L74,36 L68,36 Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M33,51 L43,51 L43,61 L33,61 Z M49,51 L59,51 L59,61 L49,61 Z M65,51 L75,51 L75,61 L65,61 Z M33,67 L43,67 L43,77 L33,77 Z M49,67 L59,67 L59,77 L49,77 Z M65,67 L75,67 L75,77 L65,77 Z" />
+</vector>
+'''
+(root / THEMED_ICON).write_text(themed, encoding="utf-8")
+
+print("Applied Roozban brand identity:")
+print("- Persian and English app/widget names")
+print("- teal and warm-gold palette; teal as the fresh-install light theme")
+print("- adaptive app icon and themed monochrome icon")
+print("- navigation-rail wordmark and tagline")
+print("- original About/Licenses content remains unchanged")
