@@ -298,6 +298,28 @@ banner_replace(
 )
 
 banner_replace(
+    """        } else {
+            GoogleTasksConnectionState.status = GoogleTasksConnectionStatus.NeedsAuthorization
+        }
+    }
+
+    LaunchedEffect(authorizationClient) {
+""",
+    """        } else {
+            if (GoogleTasksEventsStore.hasCachedSnapshot) {
+                reportFailure("اتصال گوگل برقرار نشد؛ آخرین وظایف ذخیره‌شده همچنان نمایش داده می‌شوند.")
+            } else {
+                GoogleTasksConnectionState.status = GoogleTasksConnectionStatus.NeedsAuthorization
+            }
+        }
+    }
+
+    LaunchedEffect(authorizationClient) {
+""",
+    "preserve offline state when consent is dismissed",
+)
+
+banner_replace(
     """    LaunchedEffect(authorizationClient) {
         // A previously approved grant returns an access token without displaying another prompt.
         // A first-time user receives a PendingIntent and must tap the button below to consent.
