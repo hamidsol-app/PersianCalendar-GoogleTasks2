@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import sys
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "upstream")
@@ -33,31 +34,39 @@ ICON_ROUND = "PersianCalendar/src/main/res/mipmap-anydpi-v26/ic_launcher_round.x
 THEMED_ICON = "PersianCalendar/src/main/res/drawable/ic_launcher_themed.xml"
 
 # Distinct product identity; legal/open-source attribution screens are untouched.
-for name, old, new in [
-    ("app_name", "تقویم فارسی", "روزبان"),
-    ("widget_name", "تقویم فارسی", "روزبان"),
-    ("widget_mini_name", "تقویم فارسی (کوچک)", "روزبان (کوچک)"),
-    ("widget_age_name", "تقویم فارسی (سن)", "روزبان (سن)"),
-    ("theme_aqua", "رودبار", "فیروزه‌ای روزبان"),
-]:
-    replace_once(
-        FA_STRINGS,
-        f'<string name="{name}">{old}</string>',
-        f'<string name="{name}">{new}</string>',
+def replace_xml_string(relative_path: str, name: str, new_value: str) -> None:
+    path = root / relative_path
+    source = path.read_text(encoding="utf-8")
+    pattern = rf'(<string\\s+name="{re.escape(name)}">).*?(</string>)'
+    updated, count = re.subn(
+        pattern,
+        lambda match: match.group(1) + new_value + match.group(2),
+        source,
+        count=1,
+        flags=re.DOTALL,
     )
+    if count != 1:
+        raise SystemExit(f"{relative_path}: expected one string resource named {name}, found {count}")
+    path.write_text(updated, encoding="utf-8")
 
-for name, old, new in [
-    ("app_name", "Persian Calendar", "Roozban"),
-    ("widget_name", "Persian Calendar", "Roozban"),
-    ("widget_mini_name", "Persian Calendar (mini)", "Roozban (mini)"),
-    ("widget_age_name", "Persian Calendar (age)", "Roozban (age)"),
-    ("theme_aqua", "Aqua", "Roozban Teal"),
+
+for name, value in [
+    ("app_name", "روزبان"),
+    ("widget_name", "روزبان"),
+    ("widget_mini_name", "روزبان (کوچک)"),
+    ("widget_age_name", "روزبان (سن)"),
+    ("theme_aqua", "فیروزه‌ای روزبان"),
 ]:
-    replace_once(
-        EN_STRINGS,
-        f'<string name="{name}">{old}</string>',
-        f'<string name="{name}">{new}</string>',
-    )
+    replace_xml_string(FA_STRINGS, name, value)
+
+for name, value in [
+    ("app_name", "Roozban"),
+    ("widget_name", "Roozban"),
+    ("widget_mini_name", "Roozban (mini)"),
+    ("widget_age_name", "Roozban (age)"),
+    ("theme_aqua", "Roozban Teal"),
+]:
+    replace_xml_string(EN_STRINGS, name, value)
 
 replace_once(
     GLOBAL,
