@@ -148,8 +148,13 @@ jobs:
           test -n "$EXPECTED_PACKAGE_ID"
           test "$PACKAGE_ID" = "$EXPECTED_PACKAGE_ID"
           BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
-          CERT_SHA1=$("$BUILD_TOOLS/apksigner" verify --print-certs "$APK" | awk -F': ' '/certificate SHA-1 digest/ {print toupper($2); exit}')
+          CERT_OUTPUT=$("$BUILD_TOOLS/apksigner" verify --print-certs "$APK")
+          printf '%s\n' "$CERT_OUTPUT"
+          CERT_SHA1=$(printf '%s\n' "$CERT_OUTPUT" | awk -F': ' '/certificate SHA-1 digest/ {print toupper($2); exit}')
           EXPECTED_SHA1="FB:24:A9:52:1B:CC:7D:99:76:4F:59:07:49:46:57:E1:8D:A3:90:C1"
+          echo "Expected signing SHA-1: $EXPECTED_SHA1"
+          echo "Actual signing SHA-1:   $CERT_SHA1"
+          test -n "$CERT_SHA1"
           test "$CERT_SHA1" = "$EXPECTED_SHA1"
           echo "Verified package: $PACKAGE_ID"
           echo "Verified release signing certificate SHA-1: $CERT_SHA1"
