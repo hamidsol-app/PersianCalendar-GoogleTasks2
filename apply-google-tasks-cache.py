@@ -19,6 +19,7 @@ BANNER = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calenda
 store_source = '''package com.byagowi.persiancalendar.entities
 
 import android.content.Context
+import androidx.core.content.edit
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
