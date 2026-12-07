@@ -5,8 +5,10 @@ on:
   push:
     branches:
       - google-tasks-integration
+      - feat/four-team-shift-calendar
     paths:
       - tasks-google-tasks.patch.gz.b64
+      - shift-roster.patch
       - google-tasks-weight-import-fix.patch
       - .github/workflows/build-apk.yml
 
@@ -36,7 +38,9 @@ jobs:
           git -C upstream apply "$RUNNER_TEMP/tasks-google-tasks.patch"
           git -C upstream apply --check "$GITHUB_WORKSPACE/google-tasks-weight-import-fix.patch"
           git -C upstream apply "$GITHUB_WORKSPACE/google-tasks-weight-import-fix.patch"
-          echo "Integration and follow-up compile fix applied."
+          git -C upstream apply --check "$GITHUB_WORKSPACE/shift-roster.patch"
+          git -C upstream apply "$GITHUB_WORKSPACE/shift-roster.patch"
+          echo "Google Tasks integration, compile fix, and four-team shift roster applied."
 
       - name: Set up Java 21
         uses: actions/setup-java@v4
