@@ -1,0 +1,2008 @@
+diff --git a/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/Constants.kt b/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/Constants.kt
+--- a/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/Constants.kt
++++ b/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/Constants.kt
+@@ -1,193 +1,196 @@
+-package com.byagowi.persiancalendar
+-
+-import android.graphics.Color
+-import android.os.Build
+-import io.github.persiancalendar.praytimes.Coordinates
+-
+-const val LAST_CHOSEN_TAB_KEY = "LastChosenTab"
+-const val EXPANDED_TIME_STATE_KEY = "ExpandedTimeState"
+-
+-const val PREF_MAIN_CALENDAR_KEY = "mainCalendarType"
+-const val PREF_OTHER_CALENDARS_KEY = "otherCalendarTypes"
+-const val PREF_SECONDARY_CALENDAR_IN_TABLE = "secondaryCalendarShown"
+-const val PREF_PRAY_TIME_METHOD = "SelectedPrayTimeMethod"
+-const val PREF_HIGH_LATITUDES_METHOD = "SelectedHighLatitudesMethod"
+-const val PREF_MIDNIGHT_METHOD = "SelectedMidnightMethod"
+-const val PREF_ASR_HANAFI_JURISTIC = "AsrHanafiJuristic"
+-const val PREF_HIJRI_OFFSET = "islamic_offset"
+-const val PREF_HIJRI_OFFSET_SET_DATE = "islamic_offset_set_date"
+-const val PREF_LATITUDE = "Latitude"
+-const val PREF_LONGITUDE = "Longitude"
+-const val PREF_SELECTED_LOCATION = "Location"
+-const val PREF_GEOCODED_CITYNAME = "cityname"
+-const val PREF_ALTITUDE = "Altitude"
+-const val PREF_WIDGET_IN_24 = "WidgetIn24"
+-const val PREF_CALENDARS_PRIORITY_OPENED_ONCE = "calendarsPriorityOpenedOnce"
+-const val PREF_IRAN_TIME = "IranTime"
+-const val PREF_LOCAL_NUMERAL = "PersianDigits"
+-const val PREF_ATHAN_URI = "AthanURI"
+-const val PREF_ATHAN_NAME = "AthanName"
+-const val PREF_SHOW_DEVICE_CALENDAR_EVENTS = "showDeviceCalendarEvents"
+-const val PREF_CALENDARS_IDS_TO_EXCLUDE = "calendarsIdsToExclude"
+-const val PREF_CALENDARS_IDS_AS_HOLIDAY = "calendarsIdsAsHoliday"
+-const val PREF_WIDGET_CLOCK = "WidgetClock"
+-const val PREF_CENTER_ALIGN_WIDGETS = "CenterAlignWidgets"
+-const val PREF_WHAT_TO_SHOW_WIDGETS = "what_to_show"
+-const val PREF_WIDGETS_PREFER_SYSTEM_COLORS = "PrefersSystemColorInWidgets"
+-const val PREF_NUMERICAL_DATE_PREFERRED = "numericalDatePreferred"
+-const val PREF_ASTRONOMICAL_FEATURES = "astronomicalFeatures"
+-const val PREF_SHOW_MOON_IN_SCORPIO = "moonInScorpio"
+-const val PREF_SHOW_WEEK_OF_YEAR_NUMBER = "showWeekOfYearNumber"
+-const val PREF_NOTIFY_DATE = "NotifyDate"
+-const val PREF_NOTIFY_IGNORED = "NotifyIgnored"
+-const val PREF_BATTERY_OPTIMIZATION_IGNORED_COUNT = "BatteryOptimizationIgnoredCount"
+-const val PREF_EXACT_ALARM_IGNORED_COUNT = "ExactAlarmIgnoredCount"
+-const val PREF_ATHAN_VIBRATION = "NotificationAthanVibration"
+-const val PREF_NOTIFY_DATE_LOCK_SCREEN = "NotifyDateLockScreen"
+-const val PREF_LARGE_DAY_NUMBER_ON_NOTIFICATION = "LargeDayNumberOnNotification"
+-const val PREF_ATHAN_VOLUME = "athanVolume"
+-const val PREF_APP_LANGUAGE = "AppLanguage"
+-const val PREF_OUTDATED_SHOWN = "OutdatedShown"
+-const val PREF_EASTERN_GREGORIAN_ARABIC_MONTHS = "EasternGregorianArabicMonths"
+-const val PREF_ENGLISH_GREGORIAN_PERSIAN_MONTHS = "EnglishGregorianPersianMonths"
+-const val PREF_AZERI_ALTERNATIVE_PERSIAN_MONTHS = "AzeriAlternativePersianMonths"
+-const val PREF_ENGLISH_WEEKDAYS_IN_IRAN_ENGLISH = "EnglishWeekDaysInIranEnglish"
+-const val PREF_ISO8601_DATE_FORMAT = "Iso8601DateFormat"
+-const val PREF_SELECTED_WIDGET_TEXT_COLOR = "SelectedWidgetTextColor"
+-const val PREF_SELECTED_WIDGET_BACKGROUND_COLOR = "SelectedWidgetBackgroundColor"
+-const val PREF_SELECTED_DATE_AGE_WIDGET = "SelectedDateForAgeWidget"
+-const val PREF_SELECTED_DATE_AGE_WIDGET_START = "SelectedDateForAgeWidgetStart"
+-const val PREF_TITLE_AGE_WIDGET = "TitleForAgeWidget"
+-const val PREF_ATHAN_ALARM = "AthanAlarm"
+-const val PREF_ATHAN_GAP = "AthanGap"
+-const val PREF_THEME = "Theme"
+-const val PREF_SYSTEM_DARK_THEME = "SystemDarkTheme"
+-const val PREF_SYSTEM_LIGHT_THEME = "SystemLightTheme"
+-const val PREF_THEME_GRADIENT = "ThemeGradient"
+-const val PREF_THEME_CYBERPUNK = "ThemeCyberpunk"
+-const val PREF_RED_HOLIDAYS = "RedHolidays"
+-const val PREF_BOLD_FONT = "BoldFont"
+-const val PREF_HOLIDAY_TYPES = "holiday_types"
+-const val PREF_WEEK_START = "WeekStart"
+-const val PREF_WEEK_ENDS = "WeekEnds"
+-const val PREF_SHIFT_WORK_STARTING_JDN = "ShiftWorkJdn"
+-const val PREF_SHIFT_WORK_SETTING = "ShiftWorkSetting"
+-const val PREF_SHIFT_WORK_RECURS = "ShiftWorkRecurs"
+-const val PREF_DISMISSED_TIMES = "DisableOwghat"
+-const val PREF_LAST_APP_VISIT_VERSION = "LastAppVisitVersion"
+-const val PREF_SHOW_QIBLA_IN_COMPASS = "showQibla"
+-const val PREF_TRUE_NORTH_IN_COMPASS = "trueNorth"
+-const val PREF_WALLPAPER_DARK = "WallpaperDark"
+-const val PREF_WALLPAPER_AUTOMATIC = "WallpaperAutomatic"
+-const val PREF_WALLPAPER_ALTERNATIVE = "WallpaperAlternative"
+-const val PREF_DREAM_NOISE = "DreamNoise"
+-const val PREF_WIDGET_TRANSPARENCY = "WidgetTransparency"
+-const val PREF_WIDGET_TEXT_SCALE = "WidgetTextScale"
+-const val PREF_SWIPE_UP_ACTION = "SwipeUpAction"
+-const val PREF_SWIPE_DOWN_ACTION = "SwipeDownAction"
+-const val PREF_ATHAN_CHANNEL_ID = "AthanChannelId"
+-const val PREF_DYNAMIC_ICON_ENABLED = "DynamicIconEnabled"
+-const val PREF_CUSTOM_FONT_NAME = "CustomFontName"
+-const val PREF_CUSTOM_IMAGE_NAME = "CustomImageName"
+-const val PREF_CALCULATOR_INPUT = "CalculatorInput"
+-const val STORED_FONT_NAME = "font.ttf"
+-const val STORED_IMAGE_NAME = "image.jpg"
+-
+-const val DEFAULT_CITY = "CUSTOM"
+-const val DEFAULT_PRAY_TIME_METHOD = "Tehran"
+-const val DEFAULT_HIGH_LATITUDES_METHOD = "NightMiddle"
+-const val DEFAULT_SELECTED_WIDGET_TEXT_COLOR = Color.WHITE
+-const val DEFAULT_SELECTED_WIDGET_BACKGROUND_COLOR = Color.TRANSPARENT
+-const val DEFAULT_WIDGET_IN_24 = false
+-const val DEFAULT_IRAN_TIME = false
+-const val DEFAULT_NUMERICAL_DATE_PREFERRED = false
+-const val DEFAULT_LOCAL_NUMERAL = true
+-const val DEFAULT_WIDGET_CLOCK = true
+-val DEFAULT_NOTIFY_DATE = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+-const val DEFAULT_ATHAN_VIBRATION = true
+-const val DEFAULT_NOTIFY_DATE_LOCK_SCREEN = true
+-const val DEFAULT_LARGE_ICON_ON_NOTIFICATION = false
+-const val DEFAULT_ATHAN_VOLUME = 3
+-const val DEFAULT_HIJRI_OFFSET = 0
+-const val DEFAULT_SECONDARY_CALENDAR_IN_TABLE = false
+-const val DEFAULT_THEME_GRADIENT = true
+-const val DEFAULT_THEME_CYBERPUNK = false
+-const val DEFAULT_CENTER_ALIGN_WIDGETS = true
+-const val DEFAULT_RED_HOLIDAYS = false
+-const val DEFAULT_BOLD_FONT = false
+-const val DEFAULT_WALLPAPER_DARK = true
+-const val DEFAULT_WALLPAPER_AUTOMATIC = false
+-const val DEFAULT_WALLPAPER_ALTERNATIVE = false
+-const val DEFAULT_DREAM_NOISE = false
+-const val DEFAULT_ASTRONOMICAL_FEATURES = false
+-const val DEFAULT_SHOW_MOON_IN_SCORPIO = false
+-const val DEFAULT_EASTERN_GREGORIAN_ARABIC_MONTHS = false
+-const val DEFAULT_AZERI_ALTERNATIVE_PERSIAN_MONTHS = false
+-const val DEFAULT_ENGLISH_WEEKDAYS_IN_IRAN_ENGLISH = false
+-const val DEFAULT_ISO8601_DATE_FORMAT = false
+-const val DEFAULT_ENGLISH_GREGORIAN_PERSIAN_MONTHS = false
+-const val DEFAULT_DYNAMIC_ICON_ENABLED = false
+-const val DEFAULT_WIDGET_TRANSPARENCY = 0f
+-const val DEFAULT_ATHAN_CHANNEL_ID = 3005
+-const val DEFAULT_WIDGET_TEXT_SCALE = 1f
+-const val DEFAULT_TRUE_NORTH_IN_COMPASS = true
+-
+-const val ALARMS_BASE_ID = 2000
+-const val THREE_HOURS_INEXACT_ALARM_CODE = 500
+-
+-const val BROADCAST_ALARM = "BROADCAST_ALARM"
+-const val ADD_EVENT = "ADD_EVENT"
+-const val MONTH_RESET_COMMAND = "MONTH_RESET_COMMAND"
+-const val MONTH_PREV_COMMAND = "MONTH_PREV_COMMAND"
+-const val MONTH_NEXT_COMMAND = "MONTH_NEXT_COMMAND"
+-const val BROADCAST_RESTART_APP = "BROADCAST_RESTART_APP"
+-const val BROADCAST_UPDATE_APP = "BROADCAST_UPDATE_APP"
+-const val KEY_EXTRA_PRAYER = "prayer_name"
+-const val KEY_EXTRA_PRAYER_DAY = "prayer_day"
+-const val KEY_EXTRA_PRAYER_TIME = "prayer_time"
+-
+-const val NBSP = "\u00A0"
+-
+-// const val ZWNJ = "\u200C"
+-// const val ZWJ = "\u200D"
+-const val LRM = "\u200E"
+-const val RLM = "\u200F"
+-
+-const val EN_DASH = "–"
+-
+-// Looks better with Persian as Roozbeh
+-const val persianDelimiter = " ــــ "
+-
+-const val DEFAULT_AM = "ق.ظ"
+-const val DEFAULT_PM = "ب.ظ"
+-const val DEFAULT_HOLIDAY = "تعطیل"
+-
+-// WorkManager tags, should be unique
+-const val CHANGE_DATE_TAG = "changeDate"
+-const val ALARM_TAG = "alarmTag"
+-const val UPDATE_TAG = "update"
+-
+-const val LAST_PLAYED_ATHAN_KEY = "LAST_PLAYED_ATHAN_KEY"
+-const val LAST_PLAYED_ATHAN_JDN = "LAST_PLAYED_ATHAN_JDN"
+-
+-const val OTHER_CALENDARS_KEY = "other_calendars"
+-const val NON_HOLIDAYS_EVENTS_KEY = "non_holiday_events"
+-const val OWGHAT_KEY = "owghat"
+-const val OWGHAT_LOCATION_KEY = "owghat_location"
+-
+-// A new one can't be added and should be default off unfortunately as users might have set it already
+-val DEFAULT_WIDGET_CUSTOMIZATIONS = setOf(
+-    OTHER_CALENDARS_KEY, NON_HOLIDAYS_EVENTS_KEY, OWGHAT_KEY, OWGHAT_LOCATION_KEY,
+-)
+-
+-val kabulCoordinates = Coordinates(34.53, 69.16, 0.0)
+-val tehranCoordinates = Coordinates(35.68, 51.42, 0.0)
+-
+-const val QIBLA_LATITUDE = 21.422522
+-const val QIBLA_LONGITUDE = 39.826181
+-
+-const val AU_IN_KM = 149597871L // astronomical unit, ~earth/sun distance
+-
+-const val IRAN_TIMEZONE_ID = "Asia/Tehran"
+-const val AFGHANISTAN_TIMEZONE_ID = "Asia/Kabul"
+-const val NEPAL_TIMEZONE_ID = "Asia/Kathmandu"
++package com.byagowi.persiancalendar
++
++import android.graphics.Color
++import android.os.Build
++import io.github.persiancalendar.praytimes.Coordinates
++
++const val LAST_CHOSEN_TAB_KEY = "LastChosenTab"
++const val EXPANDED_TIME_STATE_KEY = "ExpandedTimeState"
++
++const val PREF_MAIN_CALENDAR_KEY = "mainCalendarType"
++const val PREF_OTHER_CALENDARS_KEY = "otherCalendarTypes"
++const val PREF_SECONDARY_CALENDAR_IN_TABLE = "secondaryCalendarShown"
++const val PREF_PRAY_TIME_METHOD = "SelectedPrayTimeMethod"
++const val PREF_HIGH_LATITUDES_METHOD = "SelectedHighLatitudesMethod"
++const val PREF_MIDNIGHT_METHOD = "SelectedMidnightMethod"
++const val PREF_ASR_HANAFI_JURISTIC = "AsrHanafiJuristic"
++const val PREF_HIJRI_OFFSET = "islamic_offset"
++const val PREF_HIJRI_OFFSET_SET_DATE = "islamic_offset_set_date"
++const val PREF_LATITUDE = "Latitude"
++const val PREF_LONGITUDE = "Longitude"
++const val PREF_SELECTED_LOCATION = "Location"
++const val PREF_GEOCODED_CITYNAME = "cityname"
++const val PREF_ALTITUDE = "Altitude"
++const val PREF_WIDGET_IN_24 = "WidgetIn24"
++const val PREF_CALENDARS_PRIORITY_OPENED_ONCE = "calendarsPriorityOpenedOnce"
++const val PREF_IRAN_TIME = "IranTime"
++const val PREF_LOCAL_NUMERAL = "PersianDigits"
++const val PREF_ATHAN_URI = "AthanURI"
++const val PREF_ATHAN_NAME = "AthanName"
++const val PREF_SHOW_DEVICE_CALENDAR_EVENTS = "showDeviceCalendarEvents"
++const val PREF_CALENDARS_IDS_TO_EXCLUDE = "calendarsIdsToExclude"
++const val PREF_CALENDARS_IDS_AS_HOLIDAY = "calendarsIdsAsHoliday"
++const val PREF_WIDGET_CLOCK = "WidgetClock"
++const val PREF_CENTER_ALIGN_WIDGETS = "CenterAlignWidgets"
++const val PREF_WHAT_TO_SHOW_WIDGETS = "what_to_show"
++const val PREF_WIDGETS_PREFER_SYSTEM_COLORS = "PrefersSystemColorInWidgets"
++const val PREF_NUMERICAL_DATE_PREFERRED = "numericalDatePreferred"
++const val PREF_ASTRONOMICAL_FEATURES = "astronomicalFeatures"
++const val PREF_SHOW_MOON_IN_SCORPIO = "moonInScorpio"
++const val PREF_SHOW_WEEK_OF_YEAR_NUMBER = "showWeekOfYearNumber"
++const val PREF_NOTIFY_DATE = "NotifyDate"
++const val PREF_NOTIFY_IGNORED = "NotifyIgnored"
++const val PREF_BATTERY_OPTIMIZATION_IGNORED_COUNT = "BatteryOptimizationIgnoredCount"
++const val PREF_EXACT_ALARM_IGNORED_COUNT = "ExactAlarmIgnoredCount"
++const val PREF_ATHAN_VIBRATION = "NotificationAthanVibration"
++const val PREF_NOTIFY_DATE_LOCK_SCREEN = "NotifyDateLockScreen"
++const val PREF_LARGE_DAY_NUMBER_ON_NOTIFICATION = "LargeDayNumberOnNotification"
++const val PREF_ATHAN_VOLUME = "athanVolume"
++const val PREF_APP_LANGUAGE = "AppLanguage"
++const val PREF_OUTDATED_SHOWN = "OutdatedShown"
++const val PREF_EASTERN_GREGORIAN_ARABIC_MONTHS = "EasternGregorianArabicMonths"
++const val PREF_ENGLISH_GREGORIAN_PERSIAN_MONTHS = "EnglishGregorianPersianMonths"
++const val PREF_AZERI_ALTERNATIVE_PERSIAN_MONTHS = "AzeriAlternativePersianMonths"
++const val PREF_ENGLISH_WEEKDAYS_IN_IRAN_ENGLISH = "EnglishWeekDaysInIranEnglish"
++const val PREF_ISO8601_DATE_FORMAT = "Iso8601DateFormat"
++const val PREF_SELECTED_WIDGET_TEXT_COLOR = "SelectedWidgetTextColor"
++const val PREF_SELECTED_WIDGET_BACKGROUND_COLOR = "SelectedWidgetBackgroundColor"
++const val PREF_SELECTED_DATE_AGE_WIDGET = "SelectedDateForAgeWidget"
++const val PREF_SELECTED_DATE_AGE_WIDGET_START = "SelectedDateForAgeWidgetStart"
++const val PREF_TITLE_AGE_WIDGET = "TitleForAgeWidget"
++const val PREF_ATHAN_ALARM = "AthanAlarm"
++const val PREF_ATHAN_GAP = "AthanGap"
++const val PREF_THEME = "Theme"
++const val PREF_SYSTEM_DARK_THEME = "SystemDarkTheme"
++const val PREF_SYSTEM_LIGHT_THEME = "SystemLightTheme"
++const val PREF_THEME_GRADIENT = "ThemeGradient"
++const val PREF_THEME_CYBERPUNK = "ThemeCyberpunk"
++const val PREF_RED_HOLIDAYS = "RedHolidays"
++const val PREF_BOLD_FONT = "BoldFont"
++const val PREF_HOLIDAY_TYPES = "holiday_types"
++const val PREF_WEEK_START = "WeekStart"
++const val PREF_WEEK_ENDS = "WeekEnds"
++const val PREF_SHIFT_WORK_STARTING_JDN = "ShiftWorkJdn"
++const val PREF_SHIFT_WORK_SETTING = "ShiftWorkSetting"
++const val PREF_SHIFT_WORK_RECURS = "ShiftWorkRecurs"
++const val PREF_SHIFT_GROUP_ENABLED = "ShiftGroupEnabled"
++const val PREF_SHIFT_GROUP_NAME = "ShiftGroupName"
++const val PREF_SHIFT_GROUP_ANCHOR_JDN = "ShiftGroupAnchorJdn"
++const val PREF_DISMISSED_TIMES = "DisableOwghat"
++const val PREF_LAST_APP_VISIT_VERSION = "LastAppVisitVersion"
++const val PREF_SHOW_QIBLA_IN_COMPASS = "showQibla"
++const val PREF_TRUE_NORTH_IN_COMPASS = "trueNorth"
++const val PREF_WALLPAPER_DARK = "WallpaperDark"
++const val PREF_WALLPAPER_AUTOMATIC = "WallpaperAutomatic"
++const val PREF_WALLPAPER_ALTERNATIVE = "WallpaperAlternative"
++const val PREF_DREAM_NOISE = "DreamNoise"
++const val PREF_WIDGET_TRANSPARENCY = "WidgetTransparency"
++const val PREF_WIDGET_TEXT_SCALE = "WidgetTextScale"
++const val PREF_SWIPE_UP_ACTION = "SwipeUpAction"
++const val PREF_SWIPE_DOWN_ACTION = "SwipeDownAction"
++const val PREF_ATHAN_CHANNEL_ID = "AthanChannelId"
++const val PREF_DYNAMIC_ICON_ENABLED = "DynamicIconEnabled"
++const val PREF_CUSTOM_FONT_NAME = "CustomFontName"
++const val PREF_CUSTOM_IMAGE_NAME = "CustomImageName"
++const val PREF_CALCULATOR_INPUT = "CalculatorInput"
++const val STORED_FONT_NAME = "font.ttf"
++const val STORED_IMAGE_NAME = "image.jpg"
++
++const val DEFAULT_CITY = "CUSTOM"
++const val DEFAULT_PRAY_TIME_METHOD = "Tehran"
++const val DEFAULT_HIGH_LATITUDES_METHOD = "NightMiddle"
++const val DEFAULT_SELECTED_WIDGET_TEXT_COLOR = Color.WHITE
++const val DEFAULT_SELECTED_WIDGET_BACKGROUND_COLOR = Color.TRANSPARENT
++const val DEFAULT_WIDGET_IN_24 = false
++const val DEFAULT_IRAN_TIME = false
++const val DEFAULT_NUMERICAL_DATE_PREFERRED = false
++const val DEFAULT_LOCAL_NUMERAL = true
++const val DEFAULT_WIDGET_CLOCK = true
++val DEFAULT_NOTIFY_DATE = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
++const val DEFAULT_ATHAN_VIBRATION = true
++const val DEFAULT_NOTIFY_DATE_LOCK_SCREEN = true
++const val DEFAULT_LARGE_ICON_ON_NOTIFICATION = false
++const val DEFAULT_ATHAN_VOLUME = 3
++const val DEFAULT_HIJRI_OFFSET = 0
++const val DEFAULT_SECONDARY_CALENDAR_IN_TABLE = false
++const val DEFAULT_THEME_GRADIENT = true
++const val DEFAULT_THEME_CYBERPUNK = false
++const val DEFAULT_CENTER_ALIGN_WIDGETS = true
++const val DEFAULT_RED_HOLIDAYS = false
++const val DEFAULT_BOLD_FONT = false
++const val DEFAULT_WALLPAPER_DARK = true
++const val DEFAULT_WALLPAPER_AUTOMATIC = false
++const val DEFAULT_WALLPAPER_ALTERNATIVE = false
++const val DEFAULT_DREAM_NOISE = false
++const val DEFAULT_ASTRONOMICAL_FEATURES = false
++const val DEFAULT_SHOW_MOON_IN_SCORPIO = false
++const val DEFAULT_EASTERN_GREGORIAN_ARABIC_MONTHS = false
++const val DEFAULT_AZERI_ALTERNATIVE_PERSIAN_MONTHS = false
++const val DEFAULT_ENGLISH_WEEKDAYS_IN_IRAN_ENGLISH = false
++const val DEFAULT_ISO8601_DATE_FORMAT = false
++const val DEFAULT_ENGLISH_GREGORIAN_PERSIAN_MONTHS = false
++const val DEFAULT_DYNAMIC_ICON_ENABLED = false
++const val DEFAULT_WIDGET_TRANSPARENCY = 0f
++const val DEFAULT_ATHAN_CHANNEL_ID = 3005
++const val DEFAULT_WIDGET_TEXT_SCALE = 1f
++const val DEFAULT_TRUE_NORTH_IN_COMPASS = true
++
++const val ALARMS_BASE_ID = 2000
++const val THREE_HOURS_INEXACT_ALARM_CODE = 500
++
++const val BROADCAST_ALARM = "BROADCAST_ALARM"
++const val ADD_EVENT = "ADD_EVENT"
++const val MONTH_RESET_COMMAND = "MONTH_RESET_COMMAND"
++const val MONTH_PREV_COMMAND = "MONTH_PREV_COMMAND"
++const val MONTH_NEXT_COMMAND = "MONTH_NEXT_COMMAND"
++const val BROADCAST_RESTART_APP = "BROADCAST_RESTART_APP"
++const val BROADCAST_UPDATE_APP = "BROADCAST_UPDATE_APP"
++const val KEY_EXTRA_PRAYER = "prayer_name"
++const val KEY_EXTRA_PRAYER_DAY = "prayer_day"
++const val KEY_EXTRA_PRAYER_TIME = "prayer_time"
++
++const val NBSP = "\u00A0"
++
++// const val ZWNJ = "\u200C"
++// const val ZWJ = "\u200D"
++const val LRM = "\u200E"
++const val RLM = "\u200F"
++
++const val EN_DASH = "–"
++
++// Looks better with Persian as Roozbeh
++const val persianDelimiter = " ــــ "
++
++const val DEFAULT_AM = "ق.ظ"
++const val DEFAULT_PM = "ب.ظ"
++const val DEFAULT_HOLIDAY = "تعطیل"
++
++// WorkManager tags, should be unique
++const val CHANGE_DATE_TAG = "changeDate"
++const val ALARM_TAG = "alarmTag"
++const val UPDATE_TAG = "update"
++
++const val LAST_PLAYED_ATHAN_KEY = "LAST_PLAYED_ATHAN_KEY"
++const val LAST_PLAYED_ATHAN_JDN = "LAST_PLAYED_ATHAN_JDN"
++
++const val OTHER_CALENDARS_KEY = "other_calendars"
++const val NON_HOLIDAYS_EVENTS_KEY = "non_holiday_events"
++const val OWGHAT_KEY = "owghat"
++const val OWGHAT_LOCATION_KEY = "owghat_location"
++
++// A new one can't be added and should be default off unfortunately as users might have set it already
++val DEFAULT_WIDGET_CUSTOMIZATIONS = setOf(
++    OTHER_CALENDARS_KEY, NON_HOLIDAYS_EVENTS_KEY, OWGHAT_KEY, OWGHAT_LOCATION_KEY,
++)
++
++val kabulCoordinates = Coordinates(34.53, 69.16, 0.0)
++val tehranCoordinates = Coordinates(35.68, 51.42, 0.0)
++
++const val QIBLA_LATITUDE = 21.422522
++const val QIBLA_LONGITUDE = 39.826181
++
++const val AU_IN_KM = 149597871L // astronomical unit, ~earth/sun distance
++
++const val IRAN_TIMEZONE_ID = "Asia/Tehran"
++const val AFGHANISTAN_TIMEZONE_ID = "Asia/Kabul"
++const val NEPAL_TIMEZONE_ID = "Asia/Kathmandu"
+diff --git a/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/utils/ShiftWorkSettings.kt b/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/utils/ShiftWorkSettings.kt
+--- a/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/utils/ShiftWorkSettings.kt
++++ b/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/utils/ShiftWorkSettings.kt
+@@ -1,78 +1,99 @@
+-package com.byagowi.persiancalendar.utils
+-
+-import android.content.SharedPreferences
+-import androidx.compose.runtime.Composable
+-import androidx.compose.runtime.Stable
+-import com.byagowi.persiancalendar.PREF_SHIFT_WORK_RECURS
+-import com.byagowi.persiancalendar.PREF_SHIFT_WORK_SETTING
+-import com.byagowi.persiancalendar.PREF_SHIFT_WORK_STARTING_JDN
+-import com.byagowi.persiancalendar.entities.Jdn
+-import com.byagowi.persiancalendar.entities.ShiftWorkRecord
+-import com.byagowi.persiancalendar.global.numeral
+-import com.byagowi.persiancalendar.global.shiftWorkTitles
+-import com.byagowi.persiancalendar.global.spacedColon
+-import com.byagowi.persiancalendar.global.spacedComma
+-import com.byagowi.persiancalendar.shared.generated.resources.Res
+-import com.byagowi.persiancalendar.shared.generated.resources.days
+-import com.byagowi.persiancalendar.shared.generated.resources.days_distance
+-import org.jetbrains.compose.resources.pluralStringResource
+-import org.jetbrains.compose.resources.stringResource
+-
+-@Stable
+-data class ShiftWorkSettings(
+-    val recurs: Boolean,
+-    val startingJdn: Jdn?,
+-    val records: List<ShiftWorkRecord>,
+-) {
+-    constructor(preferences: SharedPreferences) : this(
+-        recurs = preferences.getBoolean(PREF_SHIFT_WORK_RECURS, true),
+-        startingJdn = preferences.getJdnOrNull(PREF_SHIFT_WORK_STARTING_JDN),
+-        records = (preferences.getString(PREF_SHIFT_WORK_SETTING, null)
+-            .orEmpty()).splitFilterNotEmpty(",").map { it.splitFilterNotEmpty("=") }
+-            .filter { it.size == 2 }
+-            .map { ShiftWorkRecord(type = it[0], length = it[1].toIntOrNull() ?: 1) },
+-    )
+-
+-    private val totalDays: Int = records.sumOf { it.length }
+-
+-    fun workTitle(jdn: Jdn, abbreviated: Boolean = false): String? {
+-        val shiftWorkStartingJdn = startingJdn ?: return null
+-        if (jdn < shiftWorkStartingJdn || totalDays == 0) return null
+-
+-        val passedDays = jdn - shiftWorkStartingJdn
+-        if (!recurs && passedDays >= totalDays) return null
+-
+-        val dayInPeriod = passedDays % totalDays
+-
+-        var accumulation = 0
+-        val type = records.firstOrNull {
+-            accumulation += it.length
+-            accumulation > dayInPeriod
+-        }?.type ?: return null
+-
+-        // Skip rests on abbreviated mode
+-        if (recurs && abbreviated && (type == "r" || type == shiftWorkTitles["r"])) return null
+-
+-        val title = shiftWorkTitles[type] ?: type
+-        return if (abbreviated && title.length > 2) {
+-            title.split('/').mapNotNull { it.trim().firstOrNull() }.joinToString("/")
+-        } else title
+-    }
+-
+-    @Composable
+-    fun getShiftWorksInDaysDistance(today: Jdn, jdn: Jdn): String? {
+-        if (records.isEmpty()) return null
+-        if ((jdn - today) !in 1..365) return null
+-        val shiftWorksInDaysDistance = (today + 1..jdn).groupBy(::workTitle)
+-        if (shiftWorksInDaysDistance.size < 2 || null in shiftWorksInDaysDistance) return null
+-        @Suppress("SimplifiableCallChain") return stringResource(Res.string.days_distance) + spacedColon + shiftWorksInDaysDistance.entries.map { (title, days) ->
+-            pluralStringResource(
+-                Res.plurals.days, days.size, numeral.format(days.size),
+-            ) + " " + title
+-        }.joinToString(spacedComma)
+-    }
+-
+-    companion object {
+-        val empty = ShiftWorkSettings(true, null, emptyList())
+-    }
+-}
++package com.byagowi.persiancalendar.utils
++
++import android.content.SharedPreferences
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.Stable
++import com.byagowi.persiancalendar.PREF_SHIFT_GROUP_ANCHOR_JDN
++import com.byagowi.persiancalendar.PREF_SHIFT_GROUP_ENABLED
++import com.byagowi.persiancalendar.PREF_SHIFT_GROUP_NAME
++import com.byagowi.persiancalendar.PREF_SHIFT_WORK_RECURS
++import com.byagowi.persiancalendar.PREF_SHIFT_WORK_SETTING
++import com.byagowi.persiancalendar.PREF_SHIFT_WORK_STARTING_JDN
++import com.byagowi.persiancalendar.entities.Jdn
++import com.byagowi.persiancalendar.entities.ShiftWorkRecord
++import com.byagowi.persiancalendar.global.numeral
++import com.byagowi.persiancalendar.global.shiftWorkTitles
++import com.byagowi.persiancalendar.global.spacedColon
++import com.byagowi.persiancalendar.global.spacedComma
++import com.byagowi.persiancalendar.shared.generated.resources.Res
++import com.byagowi.persiancalendar.shared.generated.resources.days
++import com.byagowi.persiancalendar.shared.generated.resources.days_distance
++import org.jetbrains.compose.resources.pluralStringResource
++import org.jetbrains.compose.resources.stringResource
++
++@Stable
++data class ShiftWorkSettings(
++    val recurs: Boolean,
++    val startingJdn: Jdn?,
++    val records: List<ShiftWorkRecord>,
++    private val cyclesBackward: Boolean = false,
++) {
++    constructor(preferences: SharedPreferences) : this(
++        recurs = preferences.getBoolean(PREF_SHIFT_GROUP_ENABLED, false) ||
++            preferences.getBoolean(PREF_SHIFT_WORK_RECURS, true),
++        startingJdn = if (preferences.getBoolean(PREF_SHIFT_GROUP_ENABLED, false)) {
++            preferences.getJdnOrNull(PREF_SHIFT_GROUP_ANCHOR_JDN)?.let { anchor ->
++                anchor + when (preferences.getString(PREF_SHIFT_GROUP_NAME, "A")) {
++                    "B" -> 2
++                    "C" -> -1
++                    "D" -> 1
++                    else -> 0
++                }
++            }
++        } else preferences.getJdnOrNull(PREF_SHIFT_WORK_STARTING_JDN),
++        records = if (preferences.getBoolean(PREF_SHIFT_GROUP_ENABLED, false)) {
++            val group = preferences.getString(PREF_SHIFT_GROUP_NAME, "A")
++                ?.takeIf { it in setOf("A", "B", "C", "D") } ?: "A"
++            listOf(ShiftWorkRecord(group, 2), ShiftWorkRecord("r", 2))
++        } else {
++            (preferences.getString(PREF_SHIFT_WORK_SETTING, null)
++                .orEmpty()).splitFilterNotEmpty(",").map { it.splitFilterNotEmpty("=") }
++                .filter { it.size == 2 }
++                .map { ShiftWorkRecord(type = it[0], length = it[1].toIntOrNull() ?: 1) }
++        },
++        cyclesBackward = preferences.getBoolean(PREF_SHIFT_GROUP_ENABLED, false),
++    )
++
++    private val totalDays: Int = records.sumOf { it.length }
++
++    fun workTitle(jdn: Jdn, abbreviated: Boolean = false): String? {
++        val shiftWorkStartingJdn = startingJdn ?: return null
++        if (totalDays == 0 || (jdn < shiftWorkStartingJdn && !cyclesBackward)) return null
++
++        val passedDays = jdn - shiftWorkStartingJdn
++        if (!recurs && passedDays >= totalDays) return null
++
++        val dayInPeriod = ((passedDays % totalDays) + totalDays) % totalDays
++
++        var accumulation = 0
++        val type = records.firstOrNull {
++            accumulation += it.length
++            accumulation > dayInPeriod
++        }?.type ?: return null
++
++        // Skip rests on abbreviated mode
++        if (recurs && abbreviated && (type == "r" || type == shiftWorkTitles["r"])) return null
++
++        val title = shiftWorkTitles[type] ?: type
++        return if (abbreviated && title.length > 2) {
++            title.split('/').mapNotNull { it.trim().firstOrNull() }.joinToString("/")
++        } else title
++    }
++
++    @Composable
++    fun getShiftWorksInDaysDistance(today: Jdn, jdn: Jdn): String? {
++        if (records.isEmpty()) return null
++        if ((jdn - today) !in 1..365) return null
++        val shiftWorksInDaysDistance = (today + 1..jdn).groupBy(::workTitle)
++        if (shiftWorksInDaysDistance.size < 2 || null in shiftWorksInDaysDistance) return null
++        @Suppress("SimplifiableCallChain") return stringResource(Res.string.days_distance) + spacedColon + shiftWorksInDaysDistance.entries.map { (title, days) ->
++            pluralStringResource(
++                Res.plurals.days, days.size, numeral.format(days.size),
++            ) + " " + title
++        }.joinToString(spacedComma)
++    }
++
++    companion object {
++        val empty = ShiftWorkSettings(true, null, emptyList())
++    }
++}
+diff --git a/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/shiftwork/ShiftWorkDialog.kt b/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/shiftwork/ShiftWorkDialog.kt
+--- a/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/shiftwork/ShiftWorkDialog.kt
++++ b/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/shiftwork/ShiftWorkDialog.kt
+@@ -1,342 +1,414 @@
+-package com.byagowi.persiancalendar.ui.calendar.shiftwork
+-
+-import androidx.annotation.VisibleForTesting
+-import androidx.compose.animation.AnimatedContent
+-import androidx.compose.animation.AnimatedVisibility
+-import androidx.compose.foundation.layout.Box
+-import androidx.compose.foundation.layout.Column
+-import androidx.compose.foundation.layout.Row
+-import androidx.compose.foundation.layout.Spacer
+-import androidx.compose.foundation.layout.defaultMinSize
+-import androidx.compose.foundation.layout.fillMaxSize
+-import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.height
+-import androidx.compose.foundation.layout.padding
+-import androidx.compose.foundation.layout.width
+-import androidx.compose.foundation.lazy.LazyColumn
+-import androidx.compose.foundation.lazy.itemsIndexed
+-import androidx.compose.foundation.lazy.rememberLazyListState
+-import androidx.compose.foundation.selection.toggleable
+-import androidx.compose.material3.BasicAlertDialog
+-import androidx.compose.material3.Checkbox
+-import androidx.compose.material3.Icon
+-import androidx.compose.material3.IconButton
+-import androidx.compose.material3.LocalTextStyle
+-import androidx.compose.material3.MaterialTheme
+-import androidx.compose.material3.Text
+-import androidx.compose.material3.TextButton
+-import androidx.compose.material3.TextField
+-import androidx.compose.runtime.Composable
+-import androidx.compose.runtime.CompositionLocalProvider
+-import androidx.compose.runtime.getValue
+-import androidx.compose.runtime.mutableIntStateOf
+-import androidx.compose.runtime.mutableStateListOf
+-import androidx.compose.runtime.mutableStateOf
+-import androidx.compose.runtime.remember
+-import androidx.compose.runtime.saveable.rememberSaveable
+-import androidx.compose.runtime.setValue
+-import androidx.compose.ui.Alignment
+-import androidx.compose.ui.Modifier
+-import androidx.compose.ui.focus.FocusRequester
+-import androidx.compose.ui.focus.focusRequester
+-import androidx.compose.ui.focus.onFocusChanged
+-import androidx.compose.ui.platform.LocalContext
+-import androidx.compose.ui.platform.LocalFocusManager
+-import androidx.compose.ui.semantics.Role
+-import androidx.compose.ui.semantics.contentDescription
+-import androidx.compose.ui.semantics.semantics
+-import androidx.compose.ui.text.style.TextAlign
+-import androidx.compose.ui.unit.dp
+-import androidx.core.content.edit
+-import com.byagowi.persiancalendar.PREF_SHIFT_WORK_RECURS
+-import com.byagowi.persiancalendar.PREF_SHIFT_WORK_SETTING
+-import com.byagowi.persiancalendar.PREF_SHIFT_WORK_STARTING_JDN
+-import com.byagowi.persiancalendar.entities.Jdn
+-import com.byagowi.persiancalendar.entities.ShiftWorkRecord
+-import com.byagowi.persiancalendar.global.language
+-import com.byagowi.persiancalendar.global.mainCalendar
+-import com.byagowi.persiancalendar.global.numeral
+-import com.byagowi.persiancalendar.global.shiftWorkSettings
+-import com.byagowi.persiancalendar.global.shiftWorkTitles
+-import com.byagowi.persiancalendar.global.spacedColon
+-import com.byagowi.persiancalendar.global.spacedComma
+-import com.byagowi.persiancalendar.shared.generated.resources.Res
+-import com.byagowi.persiancalendar.shared.generated.resources.accept
+-import com.byagowi.persiancalendar.shared.generated.resources.add
+-import com.byagowi.persiancalendar.shared.generated.resources.cancel
+-import com.byagowi.persiancalendar.shared.generated.resources.more_options
+-import com.byagowi.persiancalendar.shared.generated.resources.recurs
+-import com.byagowi.persiancalendar.shared.generated.resources.remove
+-import com.byagowi.persiancalendar.shared.generated.resources.shift_work_days_head
+-import com.byagowi.persiancalendar.shared.generated.resources.shift_work_record_title
+-import com.byagowi.persiancalendar.shared.generated.resources.shift_work_reset_button
+-import com.byagowi.persiancalendar.shared.generated.resources.shift_work_starting_date
+-import com.byagowi.persiancalendar.shared.generated.resources.shift_work_starting_date_edit
+-import com.byagowi.persiancalendar.ui.common.AppDropdownMenu
+-import com.byagowi.persiancalendar.ui.common.AppDropdownMenuItem
+-import com.byagowi.persiancalendar.ui.common.DialogSurface
+-import com.byagowi.persiancalendar.ui.common.ExpandArrow
+-import com.byagowi.persiancalendar.ui.common.ScrollShadow
+-import com.byagowi.persiancalendar.ui.icons.material.filled.removeCircleOutlineIcon
+-import com.byagowi.persiancalendar.ui.theme.appCrossfadeSpec
+-import com.byagowi.persiancalendar.ui.theme.appDialogProperties
+-import com.byagowi.persiancalendar.ui.utils.SettingsHorizontalPaddingItem
+-import com.byagowi.persiancalendar.ui.utils.SettingsItemHeight
+-import com.byagowi.persiancalendar.utils.formatDate
+-import com.byagowi.persiancalendar.utils.preferences
+-import com.byagowi.persiancalendar.utils.putJdn
+-import org.jetbrains.compose.resources.pluralStringResource
+-import org.jetbrains.compose.resources.stringResource
+-
+-@Composable
+-fun ShiftWorkDialog(
+-    selectedJdn: Jdn,
+-    modifier: Modifier = Modifier,
+-    onDismissRequest: () -> Unit,
+-) {
+-    BasicAlertDialog(
+-        properties = appDialogProperties(),
+-        onDismissRequest = onDismissRequest,
+-        modifier = modifier,
+-    ) {
+-        DialogSurface {
+-            CompositionLocalProvider(
+-                LocalTextStyle provides MaterialTheme.typography.bodyMedium,
+-            ) {
+-                ShiftWorkDialogContent(
+-                    selectedJdn = selectedJdn,
+-                    onDismissRequest = onDismissRequest,
+-                    modifier = Modifier.padding(top = 16.dp),
+-                )
+-            }
+-        }
+-    }
+-}
+-
+-@Composable
+-@VisibleForTesting
+-fun ShiftWorkDialogContent(
+-    selectedJdn: Jdn,
+-    modifier: Modifier = Modifier,
+-    onDismissRequest: () -> Unit,
+-) {
+-    val shiftWorks = rememberSaveable {
+-        val items = shiftWorkSettings.records.takeIf { it.isNotEmpty() } ?: listOf(
+-            ShiftWorkRecord(shiftWorkKeyToString("d"), 1),
+-        )
+-        mutableStateListOf<ShiftWorkRecord>().apply { addAll(items) }
+-    }
+-    var isFirstSetup by rememberSaveable { mutableStateOf(shiftWorkSettings.startingJdn == null) }
+-    var startingDate by rememberSaveable {
+-        mutableStateOf(shiftWorkSettings.startingJdn ?: selectedJdn)
+-    }
+-    var recurs by rememberSaveable { mutableStateOf(shiftWorkSettings.recurs) }
+-
+-    val context = LocalContext.current
+-    Column(modifier) {
+-        Text(
+-            stringResource(
+-                if (isFirstSetup) Res.string.shift_work_starting_date
+-                else Res.string.shift_work_starting_date_edit,
+-                formatDate(startingDate on mainCalendar),
+-            ),
+-            modifier = Modifier.padding(horizontal = 24.dp),
+-        )
+-        Row(
+-            Modifier
+-                .fillMaxWidth()
+-                .toggleable(recurs, role = Role.Checkbox) { recurs = it }
+-                .padding(horizontal = SettingsHorizontalPaddingItem.dp)
+-                .defaultMinSize(minHeight = SettingsItemHeight.dp),
+-            verticalAlignment = Alignment.CenterVertically,
+-        ) {
+-            Checkbox(checked = recurs, onCheckedChange = null)
+-            Spacer(Modifier.width(SettingsHorizontalPaddingItem.dp))
+-            Text(stringResource(Res.string.recurs))
+-        }
+-        TextButton(
+-            onClick = {
+-                startingDate = selectedJdn
+-                isFirstSetup = true
+-                shiftWorks.clear()
+-            },
+-            modifier = Modifier
+-                .fillMaxWidth()
+-                .padding(horizontal = 16.dp),
+-        ) { Text(stringResource(Res.string.shift_work_reset_button)) }
+-
+-        val lazyListState = rememberLazyListState()
+-        var selectedTypeDropdownIndex by remember { mutableIntStateOf(-1) }
+-        var selectedLengthDropdownIndex by remember { mutableIntStateOf(-1) }
+-        val focusRequester = remember { FocusRequester() }
+-        val focusManager = LocalFocusManager.current
+-        Box(
+-            Modifier
+-                .weight(weight = 1f, fill = false)
+-                .fillMaxWidth(),
+-        ) {
+-            LazyColumn(state = lazyListState) {
+-                item {
+-                    @Suppress("SimplifiableCallChain") val summary =
+-                        shiftWorks.filter { it.length != 0 }.map {
+-                            pluralStringResource(
+-                                Res.plurals.shift_work_record_title,
+-                                it.length,
+-                                numeral.format(it.length),
+-                                shiftWorkKeyToString(it.type),
+-                            )
+-                        }.joinToString(spacedComma)
+-                    Column {
+-                        AnimatedVisibility(summary.isNotEmpty()) {
+-                            AnimatedContent(summary, transitionSpec = appCrossfadeSpec) { state ->
+-                                Text(
+-                                    state,
+-                                    textAlign = TextAlign.Center,
+-                                    modifier = Modifier
+-                                        .fillMaxWidth()
+-                                        .padding(16.dp),
+-                                )
+-                            }
+-                        }
+-                    }
+-                }
+-                itemsIndexed(shiftWorks) { position, (type, length) ->
+-                    Row(
+-                        modifier = Modifier
+-                            .height(48.dp)
+-                            .fillMaxSize(),
+-                        verticalAlignment = Alignment.CenterVertically,
+-                    ) {
+-                        Spacer(Modifier.width(16.dp))
+-                        Text(text = numeral.format(position + 1) + spacedColon)
+-                        Box(Modifier.weight(70f)) {
+-                            TextField(
+-                                value = shiftWorkKeyToString(type),
+-                                onValueChange = { value ->
+-                                    selectedTypeDropdownIndex = -1
+-                                    // Don't allow inserting '=' or ',' as they have special meaning
+-                                    val type = value.replace(Regex("[=,]"), "")
+-                                    shiftWorks[position] = shiftWorks[position].copy(type = type)
+-                                },
+-                                trailingIcon = {
+-                                    IconButton(onClick = { selectedTypeDropdownIndex = position }) {
+-                                        ExpandArrow(
+-                                            isExpanded = selectedTypeDropdownIndex == position,
+-                                            contentDescription = stringResource(Res.string.more_options),
+-                                        )
+-                                    }
+-                                },
+-                            )
+-                            val durationString = stringResource(Res.string.shift_work_days_head)
+-                            AppDropdownMenu(
+-                                expanded = selectedTypeDropdownIndex == position,
+-                                onDismissRequest = { selectedTypeDropdownIndex = -1 },
+-                                minWidth = 40.dp,
+-                                modifier = Modifier.semantics {
+-                                    this.contentDescription = durationString
+-                                },
+-                            ) {
+-                                (shiftWorkTitles.values + language.additionalShiftWorkTitles).forEach { label ->
+-                                    AppDropdownMenuItem({ Text(label) }) {
+-                                        selectedTypeDropdownIndex = -1
+-                                        shiftWorks[position] =
+-                                            shiftWorks[position].copy(type = label)
+-                                    }
+-                                }
+-                            }
+-                        }
+-                        Spacer(Modifier.width(4.dp))
+-                        Box(Modifier.weight(30f)) {
+-                            TextField(
+-                                value = numeral.format(length),
+-                                readOnly = true,
+-                                onValueChange = { text ->
+-                                    selectedTypeDropdownIndex = -1
+-                                    val length = text.toIntOrNull() ?: 0
+-                                    shiftWorks[position] =
+-                                        shiftWorks[position].copy(length = length)
+-                                },
+-                                modifier = Modifier
+-                                    .onFocusChanged {
+-                                        if (it.hasFocus) selectedLengthDropdownIndex = position
+-                                        else if (selectedLengthDropdownIndex == position) {
+-                                            selectedLengthDropdownIndex = -1
+-                                        }
+-                                    }
+-                                    .focusRequester(focusRequester),
+-                            )
+-                            AppDropdownMenu(
+-                                expanded = selectedLengthDropdownIndex == position,
+-                                onDismissRequest = {
+-                                    focusManager.clearFocus()
+-                                    selectedLengthDropdownIndex = -1
+-                                },
+-                                minWidth = 40.dp,
+-                            ) {
+-                                repeat(14 + 1) { length ->
+-                                    AppDropdownMenuItem({ Text(numeral.format(length)) }) {
+-                                        focusManager.clearFocus()
+-                                        selectedLengthDropdownIndex = -1
+-                                        shiftWorks[position] =
+-                                            shiftWorks[position].copy(length = length)
+-                                    }
+-                                }
+-                            }
+-                        }
+-                        IconButton(onClick = { shiftWorks.removeAt(position) }) {
+-                            Icon(
+-                                imageVector = removeCircleOutlineIcon,
+-                                contentDescription = stringResource(Res.string.remove),
+-                                tint = MaterialTheme.colorScheme.primary,
+-                            )
+-                        }
+-                        Spacer(Modifier.width(12.dp))
+-                    }
+-                }
+-            }
+-            ScrollShadow(lazyListState)
+-        }
+-
+-        Spacer(Modifier.height(8.dp))
+-        Row(Modifier.padding(bottom = 16.dp, start = 24.dp, end = 24.dp)) {
+-            TextButton(
+-                onClick = { shiftWorks += ShiftWorkRecord(shiftWorkKeyToString("r"), 1) },
+-            ) { Text(stringResource(Res.string.add)) }
+-            Spacer(Modifier.weight(1f))
+-            TextButton(onClick = onDismissRequest) {
+-                Text(stringResource(Res.string.cancel))
+-            }
+-            Spacer(Modifier.width(8.dp))
+-            TextButton(
+-                onClick = {
+-                    context.preferences.edit {
+-                        val result = shiftWorks.filter { it.length != 0 }.joinToString(",") {
+-                            "${it.type.replace("=", "").replace(",", "")}=${it.length}"
+-                        }
+-                        if (result.isEmpty()) remove(PREF_SHIFT_WORK_STARTING_JDN)
+-                        else putJdn(PREF_SHIFT_WORK_STARTING_JDN, startingDate)
+-                        putString(PREF_SHIFT_WORK_SETTING, result)
+-                        putBoolean(PREF_SHIFT_WORK_RECURS, recurs)
+-                    }
+-                    onDismissRequest()
+-                },
+-            ) { Text(stringResource(Res.string.accept)) }
+-        }
+-    }
+-}
+-
+-// Don't inline it, utils.shiftWorkTitles is a titles dictionary hold for legacy reasons
+-fun shiftWorkKeyToString(type: String): String = shiftWorkTitles[type] ?: type
+-
+-// Returns whether any change has occurred which is used only in testing, the logic isn't used but
+-// was once supposed to by removal the remove button
+-@VisibleForTesting
+-fun trimEmptyRows(state: MutableList<ShiftWorkRecord>): Boolean {
+-    if (state.isNotEmpty() && state.filterIndexed { index, it ->
+-            (it.length == 0 && it.type.isBlank()) xor (index + 1 == state.size)
+-        }.isEmpty()) return false
+-    val newState = state.filterNot { it.length == 0 && it.type.isBlank() } + ShiftWorkRecord("", 0)
+-    state.clear()
+-    state.addAll(newState)
+-    return true
+-}
++package com.byagowi.persiancalendar.ui.calendar.shiftwork
++
++import androidx.annotation.VisibleForTesting
++import androidx.compose.animation.AnimatedContent
++import androidx.compose.animation.AnimatedVisibility
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.Spacer
++import androidx.compose.foundation.layout.defaultMinSize
++import androidx.compose.foundation.layout.fillMaxSize
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.height
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.layout.width
++import androidx.compose.foundation.lazy.LazyColumn
++import androidx.compose.foundation.lazy.itemsIndexed
++import androidx.compose.foundation.lazy.rememberLazyListState
++import androidx.compose.foundation.selection.toggleable
++import androidx.compose.material3.BasicAlertDialog
++import androidx.compose.material3.Checkbox
++import androidx.compose.material3.Icon
++import androidx.compose.material3.IconButton
++import androidx.compose.material3.LocalTextStyle
++import androidx.compose.material3.MaterialTheme
++import androidx.compose.material3.Text
++import androidx.compose.material3.TextButton
++import androidx.compose.material3.TextField
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.CompositionLocalProvider
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableIntStateOf
++import androidx.compose.runtime.mutableStateListOf
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.saveable.rememberSaveable
++import androidx.compose.runtime.setValue
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.focus.FocusRequester
++import androidx.compose.ui.focus.focusRequester
++import androidx.compose.ui.focus.onFocusChanged
++import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.platform.LocalFocusManager
++import androidx.compose.ui.semantics.Role
++import androidx.compose.ui.semantics.contentDescription
++import androidx.compose.ui.semantics.semantics
++import androidx.compose.ui.text.style.TextAlign
++import androidx.compose.ui.unit.dp
++import androidx.core.content.edit
++import com.byagowi.persiancalendar.PREF_SHIFT_GROUP_ANCHOR_JDN
++import com.byagowi.persiancalendar.PREF_SHIFT_GROUP_ENABLED
++import com.byagowi.persiancalendar.PREF_SHIFT_GROUP_NAME
++import com.byagowi.persiancalendar.PREF_SHIFT_WORK_RECURS
++import com.byagowi.persiancalendar.PREF_SHIFT_WORK_SETTING
++import com.byagowi.persiancalendar.PREF_SHIFT_WORK_STARTING_JDN
++import com.byagowi.persiancalendar.entities.Calendar
++import com.byagowi.persiancalendar.entities.Jdn
++import com.byagowi.persiancalendar.entities.ShiftWorkRecord
++import com.byagowi.persiancalendar.global.language
++import com.byagowi.persiancalendar.global.mainCalendar
++import com.byagowi.persiancalendar.global.numeral
++import com.byagowi.persiancalendar.global.shiftWorkSettings
++import com.byagowi.persiancalendar.global.shiftWorkTitles
++import com.byagowi.persiancalendar.global.spacedColon
++import com.byagowi.persiancalendar.global.spacedComma
++import com.byagowi.persiancalendar.shared.generated.resources.Res
++import com.byagowi.persiancalendar.shared.generated.resources.accept
++import com.byagowi.persiancalendar.shared.generated.resources.add
++import com.byagowi.persiancalendar.shared.generated.resources.cancel
++import com.byagowi.persiancalendar.shared.generated.resources.more_options
++import com.byagowi.persiancalendar.shared.generated.resources.recurs
++import com.byagowi.persiancalendar.shared.generated.resources.remove
++import com.byagowi.persiancalendar.shared.generated.resources.shift_work_days_head
++import com.byagowi.persiancalendar.shared.generated.resources.shift_work_record_title
++import com.byagowi.persiancalendar.shared.generated.resources.shift_work_reset_button
++import com.byagowi.persiancalendar.shared.generated.resources.shift_work_starting_date
++import com.byagowi.persiancalendar.shared.generated.resources.shift_work_starting_date_edit
++import com.byagowi.persiancalendar.ui.common.AppDropdownMenu
++import com.byagowi.persiancalendar.ui.common.AppDropdownMenuItem
++import com.byagowi.persiancalendar.ui.common.DialogSurface
++import com.byagowi.persiancalendar.ui.common.ExpandArrow
++import com.byagowi.persiancalendar.ui.common.ScrollShadow
++import com.byagowi.persiancalendar.ui.icons.material.filled.removeCircleOutlineIcon
++import com.byagowi.persiancalendar.ui.theme.appCrossfadeSpec
++import com.byagowi.persiancalendar.ui.theme.appDialogProperties
++import com.byagowi.persiancalendar.ui.utils.SettingsHorizontalPaddingItem
++import com.byagowi.persiancalendar.ui.utils.SettingsItemHeight
++import com.byagowi.persiancalendar.utils.formatDate
++import com.byagowi.persiancalendar.utils.getJdnOrNull
++import com.byagowi.persiancalendar.utils.preferences
++import com.byagowi.persiancalendar.utils.putJdn
++import org.jetbrains.compose.resources.pluralStringResource
++import org.jetbrains.compose.resources.stringResource
++
++@Composable
++fun ShiftWorkDialog(
++    selectedJdn: Jdn,
++    modifier: Modifier = Modifier,
++    onDismissRequest: () -> Unit,
++) {
++    BasicAlertDialog(
++        properties = appDialogProperties(),
++        onDismissRequest = onDismissRequest,
++        modifier = modifier,
++    ) {
++        DialogSurface {
++            CompositionLocalProvider(
++                LocalTextStyle provides MaterialTheme.typography.bodyMedium,
++            ) {
++                ShiftWorkDialogContent(
++                    selectedJdn = selectedJdn,
++                    onDismissRequest = onDismissRequest,
++                    modifier = Modifier.padding(top = 16.dp),
++                )
++            }
++        }
++    }
++}
++
++@Composable
++@VisibleForTesting
++fun ShiftWorkDialogContent(
++    selectedJdn: Jdn,
++    modifier: Modifier = Modifier,
++    onDismissRequest: () -> Unit,
++) {
++    val context = LocalContext.current
++    val preferences = context.preferences
++    var fourTeamMode by rememberSaveable {
++        mutableStateOf(preferences.getBoolean(PREF_SHIFT_GROUP_ENABLED, false))
++    }
++    var selectedGroup by rememberSaveable {
++        mutableStateOf(preferences.getString(PREF_SHIFT_GROUP_NAME, "A") ?: "A")
++    }
++    val shiftWorks = rememberSaveable {
++        val items = shiftWorkSettings.records.takeIf { it.isNotEmpty() } ?: listOf(
++            ShiftWorkRecord(shiftWorkKeyToString("d"), 1),
++        )
++        mutableStateListOf<ShiftWorkRecord>().apply { addAll(items) }
++    }
++    var isFirstSetup by rememberSaveable {
++        mutableStateOf(!fourTeamMode && shiftWorkSettings.startingJdn == null)
++    }
++    var startingDate by rememberSaveable {
++        mutableStateOf(
++            if (fourTeamMode) {
++                preferences.getJdnOrNull(PREF_SHIFT_GROUP_ANCHOR_JDN)
++                    ?: Jdn(Calendar.SHAMSI, 1405, 9, 16)
++            } else shiftWorkSettings.startingJdn ?: selectedJdn,
++        )
++    }
++    var recurs by rememberSaveable { mutableStateOf(shiftWorkSettings.recurs) }
++
++    Column(modifier) {
++        Row(
++            Modifier
++                .fillMaxWidth()
++                .toggleable(fourTeamMode, role = Role.Checkbox) {
++                    fourTeamMode = it
++                    if (it) {
++                        startingDate = preferences.getJdnOrNull(PREF_SHIFT_GROUP_ANCHOR_JDN)
++                            ?: Jdn(Calendar.SHAMSI, 1405, 9, 16)
++                        isFirstSetup = false
++                    } else {
++                        isFirstSetup = shiftWorkSettings.startingJdn == null
++                    }
++                }
++                .padding(horizontal = SettingsHorizontalPaddingItem.dp)
++                .defaultMinSize(minHeight = SettingsItemHeight.dp),
++            verticalAlignment = Alignment.CenterVertically,
++        ) {
++            Checkbox(checked = fourTeamMode, onCheckedChange = null)
++            Spacer(Modifier.width(SettingsHorizontalPaddingItem.dp))
++            Text("شیفت ۱۲ ساعته چهارگروهی")
++        }
++        Text(
++            stringResource(
++                if (isFirstSetup) Res.string.shift_work_starting_date
++                else Res.string.shift_work_starting_date_edit,
++                formatDate(startingDate on mainCalendar),
++            ),
++            modifier = Modifier.padding(horizontal = 24.dp),
++        )
++        if (fourTeamMode) {
++            Text(
++                "گروه کاری خود را انتخاب کنید",
++                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
++            )
++            Row(
++                Modifier.fillMaxWidth().padding(horizontal = 12.dp),
++                horizontalArrangement = Arrangement.SpaceEvenly,
++            ) {
++                listOf("A", "B", "C", "D").forEach { group ->
++                    TextButton(onClick = { selectedGroup = group }) {
++                        Text(if (selectedGroup == group) "✓ $group" else group)
++                    }
++                }
++            }
++            Text(
++                "الگوی چرخش: دو روز کار و دو روز استراحت. حرف گروه فقط زیر تاریخ‌های کاری نمایش داده می‌شود.",
++                modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
++                color = MaterialTheme.colorScheme.onSurfaceVariant,
++            )
++        } else {
++            Row(
++                Modifier
++                    .fillMaxWidth()
++                    .toggleable(recurs, role = Role.Checkbox) { recurs = it }
++                    .padding(horizontal = SettingsHorizontalPaddingItem.dp)
++                    .defaultMinSize(minHeight = SettingsItemHeight.dp),
++                verticalAlignment = Alignment.CenterVertically,
++            ) {
++                Checkbox(checked = recurs, onCheckedChange = null)
++                Spacer(Modifier.width(SettingsHorizontalPaddingItem.dp))
++                Text(stringResource(Res.string.recurs))
++            }
++        }
++        TextButton(
++            onClick = {
++                startingDate = selectedJdn
++                isFirstSetup = true
++                shiftWorks.clear()
++            },
++            modifier = Modifier
++                .fillMaxWidth()
++                .padding(horizontal = 16.dp),
++        ) { Text(stringResource(Res.string.shift_work_reset_button)) }
++
++        if (!fourTeamMode) {
++        val lazyListState = rememberLazyListState()
++        var selectedTypeDropdownIndex by remember { mutableIntStateOf(-1) }
++        var selectedLengthDropdownIndex by remember { mutableIntStateOf(-1) }
++        val focusRequester = remember { FocusRequester() }
++        val focusManager = LocalFocusManager.current
++        Box(
++            Modifier
++                .weight(weight = 1f, fill = false)
++                .fillMaxWidth(),
++        ) {
++            LazyColumn(state = lazyListState) {
++                item {
++                    @Suppress("SimplifiableCallChain") val summary =
++                        shiftWorks.filter { it.length != 0 }.map {
++                            pluralStringResource(
++                                Res.plurals.shift_work_record_title,
++                                it.length,
++                                numeral.format(it.length),
++                                shiftWorkKeyToString(it.type),
++                            )
++                        }.joinToString(spacedComma)
++                    Column {
++                        AnimatedVisibility(summary.isNotEmpty()) {
++                            AnimatedContent(summary, transitionSpec = appCrossfadeSpec) { state ->
++                                Text(
++                                    state,
++                                    textAlign = TextAlign.Center,
++                                    modifier = Modifier
++                                        .fillMaxWidth()
++                                        .padding(16.dp),
++                                )
++                            }
++                        }
++                    }
++                }
++                itemsIndexed(shiftWorks) { position, (type, length) ->
++                    Row(
++                        modifier = Modifier
++                            .height(48.dp)
++                            .fillMaxSize(),
++                        verticalAlignment = Alignment.CenterVertically,
++                    ) {
++                        Spacer(Modifier.width(16.dp))
++                        Text(text = numeral.format(position + 1) + spacedColon)
++                        Box(Modifier.weight(70f)) {
++                            TextField(
++                                value = shiftWorkKeyToString(type),
++                                onValueChange = { value ->
++                                    selectedTypeDropdownIndex = -1
++                                    // Don't allow inserting '=' or ',' as they have special meaning
++                                    val type = value.replace(Regex("[=,]"), "")
++                                    shiftWorks[position] = shiftWorks[position].copy(type = type)
++                                },
++                                trailingIcon = {
++                                    IconButton(onClick = { selectedTypeDropdownIndex = position }) {
++                                        ExpandArrow(
++                                            isExpanded = selectedTypeDropdownIndex == position,
++                                            contentDescription = stringResource(Res.string.more_options),
++                                        )
++                                    }
++                                },
++                            )
++                            val durationString = stringResource(Res.string.shift_work_days_head)
++                            AppDropdownMenu(
++                                expanded = selectedTypeDropdownIndex == position,
++                                onDismissRequest = { selectedTypeDropdownIndex = -1 },
++                                minWidth = 40.dp,
++                                modifier = Modifier.semantics {
++                                    this.contentDescription = durationString
++                                },
++                            ) {
++                                (shiftWorkTitles.values + language.additionalShiftWorkTitles).forEach { label ->
++                                    AppDropdownMenuItem({ Text(label) }) {
++                                        selectedTypeDropdownIndex = -1
++                                        shiftWorks[position] =
++                                            shiftWorks[position].copy(type = label)
++                                    }
++                                }
++                            }
++                        }
++                        Spacer(Modifier.width(4.dp))
++                        Box(Modifier.weight(30f)) {
++                            TextField(
++                                value = numeral.format(length),
++                                readOnly = true,
++                                onValueChange = { text ->
++                                    selectedTypeDropdownIndex = -1
++                                    val length = text.toIntOrNull() ?: 0
++                                    shiftWorks[position] =
++                                        shiftWorks[position].copy(length = length)
++                                },
++                                modifier = Modifier
++                                    .onFocusChanged {
++                                        if (it.hasFocus) selectedLengthDropdownIndex = position
++                                        else if (selectedLengthDropdownIndex == position) {
++                                            selectedLengthDropdownIndex = -1
++                                        }
++                                    }
++                                    .focusRequester(focusRequester),
++                            )
++                            AppDropdownMenu(
++                                expanded = selectedLengthDropdownIndex == position,
++                                onDismissRequest = {
++                                    focusManager.clearFocus()
++                                    selectedLengthDropdownIndex = -1
++                                },
++                                minWidth = 40.dp,
++                            ) {
++                                repeat(14 + 1) { length ->
++                                    AppDropdownMenuItem({ Text(numeral.format(length)) }) {
++                                        focusManager.clearFocus()
++                                        selectedLengthDropdownIndex = -1
++                                        shiftWorks[position] =
++                                            shiftWorks[position].copy(length = length)
++                                    }
++                                }
++                            }
++                        }
++                        IconButton(onClick = { shiftWorks.removeAt(position) }) {
++                            Icon(
++                                imageVector = removeCircleOutlineIcon,
++                                contentDescription = stringResource(Res.string.remove),
++                                tint = MaterialTheme.colorScheme.primary,
++                            )
++                        }
++                        Spacer(Modifier.width(12.dp))
++                    }
++                }
++            }
++            ScrollShadow(lazyListState)
++        }
++        }
++
++        Spacer(Modifier.height(8.dp))
++        Row(Modifier.padding(bottom = 16.dp, start = 24.dp, end = 24.dp)) {
++            if (!fourTeamMode) TextButton(
++                onClick = { shiftWorks += ShiftWorkRecord(shiftWorkKeyToString("r"), 1) },
++            ) { Text(stringResource(Res.string.add)) }
++            Spacer(Modifier.weight(1f))
++            TextButton(onClick = onDismissRequest) {
++                Text(stringResource(Res.string.cancel))
++            }
++            Spacer(Modifier.width(8.dp))
++            TextButton(
++                onClick = {
++                    preferences.edit {
++                        if (fourTeamMode) {
++                            putBoolean(PREF_SHIFT_GROUP_ENABLED, true)
++                            putString(PREF_SHIFT_GROUP_NAME, selectedGroup)
++                            putJdn(PREF_SHIFT_GROUP_ANCHOR_JDN, startingDate)
++                        } else {
++                            putBoolean(PREF_SHIFT_GROUP_ENABLED, false)
++                            val result = shiftWorks.filter { it.length != 0 }.joinToString(",") {
++                                "${it.type.replace("=", "").replace(",", "")}=${it.length}"
++                            }
++                            if (result.isEmpty()) remove(PREF_SHIFT_WORK_STARTING_JDN)
++                            else putJdn(PREF_SHIFT_WORK_STARTING_JDN, startingDate)
++                            putString(PREF_SHIFT_WORK_SETTING, result)
++                            putBoolean(PREF_SHIFT_WORK_RECURS, recurs)
++                        }
++                    }
++                    onDismissRequest()
++                },
++            ) { Text(stringResource(Res.string.accept)) }
++        }
++    }
++}
++
++// Don't inline it, utils.shiftWorkTitles is a titles dictionary hold for legacy reasons
++fun shiftWorkKeyToString(type: String): String = shiftWorkTitles[type] ?: type
++
++// Returns whether any change has occurred which is used only in testing, the logic isn't used but
++// was once supposed to by removal the remove button
++@VisibleForTesting
++fun trimEmptyRows(state: MutableList<ShiftWorkRecord>): Boolean {
++    if (state.isNotEmpty() && state.filterIndexed { index, it ->
++            (it.length == 0 && it.type.isBlank()) xor (index + 1 == state.size)
++        }.isEmpty()) return false
++    val newState = state.filterNot { it.length == 0 && it.type.isBlank() } + ShiftWorkRecord("", 0)
++    state.clear()
++    state.addAll(newState)
++    return true
++}
+diff --git a/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/calendarpager/DayPainter.kt b/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/calendarpager/DayPainter.kt
+--- a/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/calendarpager/DayPainter.kt
++++ b/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/calendarpager/DayPainter.kt
+@@ -1,328 +1,342 @@
+-package com.byagowi.persiancalendar.ui.calendar.calendarpager
+-
+-import android.content.Context
+-import android.content.res.Resources
+-import android.graphics.Canvas
+-import android.graphics.Color
+-import android.graphics.Paint
+-import android.graphics.PorterDuff
+-import android.graphics.PorterDuffXfermode
+-import android.graphics.Rect
+-import android.graphics.Typeface
+-import android.os.Build
+-import androidx.annotation.ColorInt
+-import androidx.compose.ui.graphics.toArgb
+-import androidx.core.content.res.ResourcesCompat
+-import com.byagowi.persiancalendar.entities.Calendar
+-import com.byagowi.persiancalendar.entities.Jdn
+-import com.byagowi.persiancalendar.global.language
+-import com.byagowi.persiancalendar.global.mainCalendarNumeral
+-import com.byagowi.persiancalendar.global.showMoonInScorpio
+-import com.byagowi.persiancalendar.shared.R
+-import com.byagowi.persiancalendar.ui.astronomy.Zodiac
+-import com.byagowi.persiancalendar.ui.utils.dp
+-import com.byagowi.persiancalendar.utils.getSecondaryCalendarNumeral
+-import com.byagowi.persiancalendar.utils.isMoonInScorpio
+-import java.io.File
+-import kotlin.math.min
+-
+-class DayPainter private constructor(
+-    val width: Float,
+-    val height: Float,
+-    private val paints: Paints,
+-    private val isRtl: Boolean,
+-) {
+-    constructor(
+-        context: Context,
+-        resources: Resources,
+-        width: Float,
+-        height: Float,
+-        isRtl: Boolean,
+-        colors: MonthColors,
+-        secondaryCalendar: Calendar?,
+-        fontFile: File? = null,
+-        isBoldFont: Boolean = false,
+-        isWidget: Boolean = false,
+-        isYearView: Boolean = false,
+-        holidayCircleColor: Int? = null,
+-    ) : this(
+-        paints = Paints(
+-            resources, secondaryCalendar, min(width, height), colors, isWidget, isYearView,
+-            holidayCircleColor,
+-            typeface = fontFile?.let(Typeface::createFromFile).let {
+-                if (isBoldFont) Typeface.create(it, Typeface.BOLD) else it
+-            },
+-            isBoldFont = isBoldFont,
+-            zodiacFont = ResourcesCompat.getFont(
+-                context,
+-                R.font.notosanssymbolsregularzodiacsubset,
+-            ),
+-        ),
+-        width = width,
+-        height = height,
+-        isRtl = isRtl,
+-    )
+-
+-    private var text = ""
+-    private var today = false
+-    private var dayIsSelected = false
+-    private var indicators = emptyList<Paint>()
+-    private var holiday = false
+-    var jdn: Jdn? = null
+-        private set
+-    private var isWeekNumber = false
+-    private var isMoonInScorpio = false
+-    private var header = ""
+-
+-    fun drawDay(canvas: Canvas) {
+-        drawText(canvas) // can be a day number, week day name abbr or week number of year
+-        drawIndicators(canvas) // whether a day has event or appointment
+-        drawHeader(canvas) // shift work header
+-        drawCircle(canvas) // background circle, if is needed
+-    }
+-
+-    private fun drawCircle(canvas: Canvas) {
+-        if (holiday) paints.holidayPaint?.let {
+-            canvas.drawCircle(
+-                width / 2,
+-                height / 2,
+-                min(width, height) / 2 - paints.circlePadding,
+-                it,
+-            )
+-        }
+-        if (dayIsSelected) canvas.drawCircle(
+-            width / 2,
+-            height / 2,
+-            min(width, height) / 2 - paints.circlePadding,
+-            if (holiday) paints.selectedDayPaintHoliday else paints.selectedDayPaint,
+-        )
+-        if (today) canvas.drawCircle(
+-            width / 2,
+-            height / 2,
+-            min(width, height) / 2 - paints.circlePadding,
+-            paints.todayPaint,
+-        )
+-    }
+-
+-    fun copy() = DayPainter(width = width, height = height, paints = paints, isRtl = isRtl)
+-
+-    private val textBounds = Rect()
+-    private fun drawText(canvas: Canvas) {
+-        val textPaint = when {
+-            jdn != null -> if (holiday) {
+-                paints.dayOfMonthNumberTextHolidayPaint
+-            } else paints.dayOfMonthNumberTextPaint
+-
+-            isWeekNumber -> paints.weekNumberTextPaint
+-            else -> paints.weekDayInitialsTextPaint
+-        }
+-        // Measure a sample text to find height for vertical center aligning of the text to draw
+-        val sample = if (jdn != null) text else if (paints.isArabicScript) "س" else "Yy"
+-        textPaint.getTextBounds(sample, 0, sample.length, textBounds)
+-        val yPos = (height + textBounds.height()) / 2f
+-        // Draw day number/label
+-        canvas.drawText(text, width / 2f, yPos + paints.dayOffsetY, textPaint)
+-    }
+-
+-    private fun drawIndicators(canvas: Canvas) {
+-        val offsetDirection = if (isRtl) -1 else 1
+-        indicators.forEachIndexed { i, paint ->
+-            val xOffset =
+-                paints.eventIndicatorsCentersDistance * (i - (indicators.size - 1) / 2f) * offsetDirection
+-            canvas.drawCircle(
+-                width / 2f + xOffset, height / 2 + paints.eventYOffset,
+-                paints.eventIndicatorRadius,
+-                paint,
+-            )
+-        }
+-    }
+-
+-    private fun drawHeader(canvas: Canvas) {
+-        // The logic has become tedious as it tries to renders with two different fonts…
+-        val spaceWidth = if (header.isNotEmpty() && isMoonInScorpio) width / 25f else 0f
+-        val headerWidth = if (header.isNotEmpty()) {
+-            paints.headerTextPaint.measureText(header)
+-        } else 0f
+-        val zodiacWidth = if (isMoonInScorpio) {
+-            paints.zodiacHeaderTextPaint.measureText(Zodiac.SCORPIO.symbol)
+-        } else 0f
+-        val lineWidth = headerWidth + zodiacWidth + spaceWidth
+-        if (header.isNotEmpty()) canvas.drawText(
+-            header,
+-            (width - lineWidth) / 2 + if (isRtl) -spaceWidth else zodiacWidth + spaceWidth,
+-            height / 2 + paints.headerYOffset,
+-            paints.headerTextPaint,
+-        )
+-        if (isMoonInScorpio) canvas.drawText(
+-            Zodiac.SCORPIO.symbol,
+-            (width - lineWidth) / 2 + if (isRtl) headerWidth + spaceWidth else -spaceWidth,
+-            height / 2 + paints.headerScorpioYOffset,
+-            paints.zodiacHeaderTextPaint,
+-        )
+-    }
+-
+-    private fun setAll(
+-        text: String, isToday: Boolean = false, isSelected: Boolean = false,
+-        hasEvent: Boolean = false, hasAppointment: Boolean = false, isHoliday: Boolean = false,
+-        jdn: Jdn? = null, header: String? = null, isWeekNumber: Boolean = false,
+-        secondaryCalendar: Calendar? = null,
+-    ): DayPainter {
+-        this.text = text
+-        this.today = isToday
+-        this.dayIsSelected = isSelected
+-        this.holiday = isHoliday
+-        this.jdn = jdn
+-        this.isWeekNumber = isWeekNumber
+-        this.isMoonInScorpio = showMoonInScorpio && jdn != null && isMoonInScorpio(jdn)
+-        this.header = listOfNotNull(
+-            if (secondaryCalendar == null || jdn == null) null
+-            else getSecondaryCalendarNumeral(secondaryCalendar).format(
+-                (jdn on secondaryCalendar).dayOfMonth,
+-            ),
+-            header,
+-//            if (BuildConfig.DEVELOPMENT && isAstronomicalExtraFeaturesEnabled && eventsRepository.iranAncient && language.isPersian) {
+-//                jdn?.toPersianDate()?.let { HistoricalPersianDate(it).extraTitle }
+-//            } else null,
+-        ).joinToString(" ")
+-        this.indicators = listOf(
+-            hasAppointment to paints.appointmentIndicatorPaint,
+-            hasEvent to paints.eventIndicatorPaint,
+-        ).mapNotNull { (condition, paint) -> paint.takeIf { condition } }
+-        return this
+-    }
+-
+-    fun setDayOfMonthItem(
+-        isToday: Boolean, isSelected: Boolean,
+-        hasEvent: Boolean, hasAppointment: Boolean, isHoliday: Boolean,
+-        jdn: Jdn, dayOfMonth: String, header: String?, secondaryCalendar: Calendar?,
+-    ) = setAll(
+-        text = dayOfMonth, isToday = isToday,
+-        isSelected = isSelected, hasEvent = hasEvent, hasAppointment = hasAppointment, jdn = jdn,
+-        header = header, isHoliday = isHoliday,
+-        secondaryCalendar = secondaryCalendar,
+-    )
+-
+-    fun setInitialOfWeekDay(text: String) = setAll(text)
+-    fun setWeekNumber(text: String) = setAll(text, isWeekNumber = true)
+-}
+-
+-private class Paints(
+-    resources: Resources,
+-    secondaryCalendar: Calendar?,
+-    diameter: Float,
+-    colors: MonthColors,
+-    isWidget: Boolean,
+-    isYearView: Boolean,
+-    @ColorInt holidayCircleColor: Int?,
+-    typeface: Typeface?,
+-    zodiacFont: Typeface?,
+-    isBoldFont: Boolean,
+-) {
+-    private val dp = resources.dp
+-    val circlePadding = .5f * dp
+-    val isArabicScript = language.isArabicScript
+-    val eventYOffset = diameter * 12 / 40
+-    val eventIndicatorRadius = diameter * 2 / 40
+-    private val eventIndicatorsGap = diameter * 2 / 40
+-    val eventIndicatorsCentersDistance = 2 * eventIndicatorRadius + eventIndicatorsGap
+-
+-    private fun addShadowIfNeeded(paint: Paint) {
+-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+-            paint.setShadowLayer(1f, 1f, 1f, Color.BLACK)
+-        }
+-    }
+-
+-    val appointmentIndicatorPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
+-        it.color = colors.appointments.toArgb()
+-        if (typeface != null) it.typeface = typeface
+-    }
+-    val eventIndicatorPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
+-        it.color = colors.contentColor.toArgb()
+-        if (typeface != null) it.typeface = typeface
+-    }
+-
+-    val todayPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
+-        it.style = Paint.Style.STROKE
+-        it.strokeWidth = 1.5f * dp
+-        it.color = colors.todayOutline.toArgb()
+-        if (typeface != null) it.typeface = typeface
+-    }
+-    val selectedDayPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
+-        it.color = colors.indicatorFill.toArgb()
+-        it.xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_OUT)
+-        if (typeface != null) it.typeface = typeface
+-    }
+-    val selectedDayPaintHoliday = Paint(Paint.ANTI_ALIAS_FLAG).also {
+-        it.color = colors.holidays.toArgb()
+-        it.xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_OUT)
+-        if (typeface != null) it.typeface = typeface
+-    }
+-    val holidayPaint = holidayCircleColor?.let { color ->
+-        Paint(Paint.ANTI_ALIAS_FLAG).also {
+-            it.color = color
+-        }
+-    }
+-
+-    private val textSize =
+-        diameter * (if (!mainCalendarNumeral.isArabicIndicVariants || typeface != null) 18 else 25) / 40
+-
+-    // https://developer.android.com/about/versions/15/behavior-changes-15
+-    private val mayElegantIsForced = Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM
+-    val dayOffsetY =
+-        if (!mainCalendarNumeral.isArabicIndicVariants || typeface != null || mayElegantIsForced) 0f
+-        else diameter * 3f / 40
+-
+-    private val secondaryCalendarNumeralIsArabicIndicVariants =
+-        getSecondaryCalendarNumeral(secondaryCalendar).isArabicIndicVariants
+-    private val headerTextSize =
+-        diameter / 40 * (if (secondaryCalendarNumeralIsArabicIndicVariants) 15 else 11)
+-    private val zodiacHeaderTextSize = diameter / 40 * 10
+-    val headerYOffset =
+-        -diameter * (if (secondaryCalendarNumeralIsArabicIndicVariants) 7 else 10) / 40
+-    val headerScorpioYOffset = -diameter * 10 / 40
+-
+-    val dayOfMonthNumberTextHolidayPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
+-        it.textAlign = Paint.Align.CENTER
+-        it.textSize = textSize
+-        it.color = colors.holidays.toArgb()
+-        if (isWidget) addShadowIfNeeded(it)
+-        if (typeface != null) it.typeface = typeface
+-    }
+-
+-    val dayOfMonthNumberTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
+-        it.textAlign = Paint.Align.CENTER
+-        it.textSize = textSize
+-        it.color = colors.contentColor.toArgb()
+-        if (isWidget) addShadowIfNeeded(it)
+-        if (typeface != null) it.typeface = typeface
+-    }
+-
+-    val headerTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
+-        it.textSize = headerTextSize
+-        it.color = colors.colorTextDayName.toArgb()
+-        if (isWidget) addShadowIfNeeded(it)
+-        if (typeface != null) it.typeface = typeface
+-    }
+-    val zodiacHeaderTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
+-        it.textSize = zodiacHeaderTextSize
+-        it.color = colors.colorTextDayName.toArgb()
+-        if (isWidget) addShadowIfNeeded(it)
+-        it.typeface = zodiacFont
+-        if (isBoldFont) it.isFakeBoldText = true
+-    }
+-
+-    val weekNumberTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
+-        it.textAlign = Paint.Align.CENTER
+-        it.textSize = if (isYearView) textSize else headerTextSize
+-        it.color = colors.colorTextDayName.toArgb()
+-        if (typeface != null) it.typeface = typeface
+-        if (isWidget) addShadowIfNeeded(it)
+-    }
+-    val weekDayInitialsTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
+-        it.textAlign = Paint.Align.CENTER
+-        it.textSize = diameter * 20 / 40
+-        it.color = colors.colorTextDayName.toArgb()
+-        if (typeface != null) it.typeface = typeface
+-        if (isWidget) addShadowIfNeeded(it)
+-    }
+-}
++package com.byagowi.persiancalendar.ui.calendar.calendarpager
++
++import android.content.Context
++import android.content.res.Resources
++import android.graphics.Canvas
++import android.graphics.Color
++import android.graphics.Paint
++import android.graphics.PorterDuff
++import android.graphics.PorterDuffXfermode
++import android.graphics.Rect
++import android.graphics.Typeface
++import android.os.Build
++import androidx.annotation.ColorInt
++import androidx.compose.ui.graphics.toArgb
++import androidx.core.content.res.ResourcesCompat
++import com.byagowi.persiancalendar.entities.Calendar
++import com.byagowi.persiancalendar.entities.Jdn
++import com.byagowi.persiancalendar.global.language
++import com.byagowi.persiancalendar.global.mainCalendarNumeral
++import com.byagowi.persiancalendar.global.showMoonInScorpio
++import com.byagowi.persiancalendar.shared.R
++import com.byagowi.persiancalendar.ui.astronomy.Zodiac
++import com.byagowi.persiancalendar.ui.utils.dp
++import com.byagowi.persiancalendar.utils.getSecondaryCalendarNumeral
++import com.byagowi.persiancalendar.utils.isMoonInScorpio
++import java.io.File
++import kotlin.math.min
++
++class DayPainter private constructor(
++    val width: Float,
++    val height: Float,
++    private val paints: Paints,
++    private val isRtl: Boolean,
++) {
++    constructor(
++        context: Context,
++        resources: Resources,
++        width: Float,
++        height: Float,
++        isRtl: Boolean,
++        colors: MonthColors,
++        secondaryCalendar: Calendar?,
++        fontFile: File? = null,
++        isBoldFont: Boolean = false,
++        isWidget: Boolean = false,
++        isYearView: Boolean = false,
++        holidayCircleColor: Int? = null,
++    ) : this(
++        paints = Paints(
++            resources, secondaryCalendar, min(width, height), colors, isWidget, isYearView,
++            holidayCircleColor,
++            typeface = fontFile?.let(Typeface::createFromFile).let {
++                if (isBoldFont) Typeface.create(it, Typeface.BOLD) else it
++            },
++            isBoldFont = isBoldFont,
++            zodiacFont = ResourcesCompat.getFont(
++                context,
++                R.font.notosanssymbolsregularzodiacsubset,
++            ),
++        ),
++        width = width,
++        height = height,
++        isRtl = isRtl,
++    )
++
++    private var text = ""
++    private var today = false
++    private var dayIsSelected = false
++    private var indicators = emptyList<Paint>()
++    private var holiday = false
++    var jdn: Jdn? = null
++        private set
++    private var isWeekNumber = false
++    private var isMoonInScorpio = false
++    private var header = ""
++    private var subscriptHeader = ""
++
++    fun drawDay(canvas: Canvas) {
++        drawText(canvas) // can be a day number, week day name abbr or week number of year
++        drawIndicators(canvas) // whether a day has event or appointment
++        drawHeader(canvas) // secondary calendar and zodiac header
++        drawSubscriptHeader(canvas) // shift group letter beneath the date
++        drawCircle(canvas) // background circle, if is needed
++    }
++
++    private fun drawCircle(canvas: Canvas) {
++        if (holiday) paints.holidayPaint?.let {
++            canvas.drawCircle(
++                width / 2,
++                height / 2,
++                min(width, height) / 2 - paints.circlePadding,
++                it,
++            )
++        }
++        if (dayIsSelected) canvas.drawCircle(
++            width / 2,
++            height / 2,
++            min(width, height) / 2 - paints.circlePadding,
++            if (holiday) paints.selectedDayPaintHoliday else paints.selectedDayPaint,
++        )
++        if (today) canvas.drawCircle(
++            width / 2,
++            height / 2,
++            min(width, height) / 2 - paints.circlePadding,
++            paints.todayPaint,
++        )
++    }
++
++    fun copy() = DayPainter(width = width, height = height, paints = paints, isRtl = isRtl)
++
++    private val textBounds = Rect()
++    private fun drawText(canvas: Canvas) {
++        val textPaint = when {
++            jdn != null -> if (holiday) {
++                paints.dayOfMonthNumberTextHolidayPaint
++            } else paints.dayOfMonthNumberTextPaint
++
++            isWeekNumber -> paints.weekNumberTextPaint
++            else -> paints.weekDayInitialsTextPaint
++        }
++        // Measure a sample text to find height for vertical center aligning of the text to draw
++        val sample = if (jdn != null) text else if (paints.isArabicScript) "س" else "Yy"
++        textPaint.getTextBounds(sample, 0, sample.length, textBounds)
++        val yPos = (height + textBounds.height()) / 2f
++        // Draw day number/label
++        canvas.drawText(text, width / 2f, yPos + paints.dayOffsetY, textPaint)
++    }
++
++    private fun drawIndicators(canvas: Canvas) {
++        val offsetDirection = if (isRtl) -1 else 1
++        indicators.forEachIndexed { i, paint ->
++            val xOffset =
++                paints.eventIndicatorsCentersDistance * (i - (indicators.size - 1) / 2f) * offsetDirection
++            canvas.drawCircle(
++                width / 2f + xOffset, height / 2 + paints.eventYOffset,
++                paints.eventIndicatorRadius,
++                paint,
++            )
++        }
++    }
++
++    private fun drawSubscriptHeader(canvas: Canvas) {
++        if (subscriptHeader.isNotEmpty()) canvas.drawText(
++            subscriptHeader,
++            width / 2f,
++            height / 2f + paints.subscriptHeaderYOffset,
++            paints.subscriptHeaderTextPaint,
++        )
++    }
++
++    private fun drawHeader(canvas: Canvas) {
++        // The logic has become tedious as it tries to renders with two different fonts…
++        val spaceWidth = if (header.isNotEmpty() && isMoonInScorpio) width / 25f else 0f
++        val headerWidth = if (header.isNotEmpty()) {
++            paints.headerTextPaint.measureText(header)
++        } else 0f
++        val zodiacWidth = if (isMoonInScorpio) {
++            paints.zodiacHeaderTextPaint.measureText(Zodiac.SCORPIO.symbol)
++        } else 0f
++        val lineWidth = headerWidth + zodiacWidth + spaceWidth
++        if (header.isNotEmpty()) canvas.drawText(
++            header,
++            (width - lineWidth) / 2 + if (isRtl) -spaceWidth else zodiacWidth + spaceWidth,
++            height / 2 + paints.headerYOffset,
++            paints.headerTextPaint,
++        )
++        if (isMoonInScorpio) canvas.drawText(
++            Zodiac.SCORPIO.symbol,
++            (width - lineWidth) / 2 + if (isRtl) headerWidth + spaceWidth else -spaceWidth,
++            height / 2 + paints.headerScorpioYOffset,
++            paints.zodiacHeaderTextPaint,
++        )
++    }
++
++    private fun setAll(
++        text: String, isToday: Boolean = false, isSelected: Boolean = false,
++        hasEvent: Boolean = false, hasAppointment: Boolean = false, isHoliday: Boolean = false,
++        jdn: Jdn? = null, header: String? = null, isWeekNumber: Boolean = false,
++        secondaryCalendar: Calendar? = null,
++    ): DayPainter {
++        this.text = text
++        this.today = isToday
++        this.dayIsSelected = isSelected
++        this.holiday = isHoliday
++        this.jdn = jdn
++        this.isWeekNumber = isWeekNumber
++        this.isMoonInScorpio = showMoonInScorpio && jdn != null && isMoonInScorpio(jdn)
++        this.header = if (secondaryCalendar == null || jdn == null) ""
++        else getSecondaryCalendarNumeral(secondaryCalendar).format(
++            (jdn on secondaryCalendar).dayOfMonth,
++        )
++        this.subscriptHeader = header.orEmpty()
++        this.indicators = listOf(
++            hasAppointment to paints.appointmentIndicatorPaint,
++            hasEvent to paints.eventIndicatorPaint,
++        ).mapNotNull { (condition, paint) -> paint.takeIf { condition } }
++        return this
++    }
++
++    fun setDayOfMonthItem(
++        isToday: Boolean, isSelected: Boolean,
++        hasEvent: Boolean, hasAppointment: Boolean, isHoliday: Boolean,
++        jdn: Jdn, dayOfMonth: String, header: String?, secondaryCalendar: Calendar?,
++    ) = setAll(
++        text = dayOfMonth, isToday = isToday,
++        isSelected = isSelected, hasEvent = hasEvent, hasAppointment = hasAppointment, jdn = jdn,
++        header = header, isHoliday = isHoliday,
++        secondaryCalendar = secondaryCalendar,
++    )
++
++    fun setInitialOfWeekDay(text: String) = setAll(text)
++    fun setWeekNumber(text: String) = setAll(text, isWeekNumber = true)
++}
++
++private class Paints(
++    resources: Resources,
++    secondaryCalendar: Calendar?,
++    diameter: Float,
++    colors: MonthColors,
++    isWidget: Boolean,
++    isYearView: Boolean,
++    @ColorInt holidayCircleColor: Int?,
++    typeface: Typeface?,
++    zodiacFont: Typeface?,
++    isBoldFont: Boolean,
++) {
++    private val dp = resources.dp
++    val circlePadding = .5f * dp
++    val isArabicScript = language.isArabicScript
++    val eventYOffset = diameter * 12 / 40
++    val eventIndicatorRadius = diameter * 2 / 40
++    private val eventIndicatorsGap = diameter * 2 / 40
++    val eventIndicatorsCentersDistance = 2 * eventIndicatorRadius + eventIndicatorsGap
++
++    private fun addShadowIfNeeded(paint: Paint) {
++        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
++            paint.setShadowLayer(1f, 1f, 1f, Color.BLACK)
++        }
++    }
++
++    val appointmentIndicatorPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
++        it.color = colors.appointments.toArgb()
++        if (typeface != null) it.typeface = typeface
++    }
++    val eventIndicatorPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
++        it.color = colors.contentColor.toArgb()
++        if (typeface != null) it.typeface = typeface
++    }
++
++    val todayPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
++        it.style = Paint.Style.STROKE
++        it.strokeWidth = 1.5f * dp
++        it.color = colors.todayOutline.toArgb()
++        if (typeface != null) it.typeface = typeface
++    }
++    val selectedDayPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
++        it.color = colors.indicatorFill.toArgb()
++        it.xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_OUT)
++        if (typeface != null) it.typeface = typeface
++    }
++    val selectedDayPaintHoliday = Paint(Paint.ANTI_ALIAS_FLAG).also {
++        it.color = colors.holidays.toArgb()
++        it.xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_OUT)
++        if (typeface != null) it.typeface = typeface
++    }
++    val holidayPaint = holidayCircleColor?.let { color ->
++        Paint(Paint.ANTI_ALIAS_FLAG).also {
++            it.color = color
++        }
++    }
++
++    private val textSize =
++        diameter * (if (!mainCalendarNumeral.isArabicIndicVariants || typeface != null) 18 else 25) / 40
++
++    // https://developer.android.com/about/versions/15/behavior-changes-15
++    private val mayElegantIsForced = Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM
++    val dayOffsetY =
++        if (!mainCalendarNumeral.isArabicIndicVariants || typeface != null || mayElegantIsForced) 0f
++        else diameter * 3f / 40
++
++    private val secondaryCalendarNumeralIsArabicIndicVariants =
++        getSecondaryCalendarNumeral(secondaryCalendar).isArabicIndicVariants
++    private val headerTextSize =
++        diameter / 40 * (if (secondaryCalendarNumeralIsArabicIndicVariants) 15 else 11)
++    private val zodiacHeaderTextSize = diameter / 40 * 10
++    val headerYOffset =
++        -diameter * (if (secondaryCalendarNumeralIsArabicIndicVariants) 7 else 10) / 40
++    val headerScorpioYOffset = -diameter * 10 / 40
++    val subscriptHeaderYOffset = diameter * 18 / 40
++    val subscriptHeaderTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
++        it.textAlign = Paint.Align.CENTER
++        it.textSize = diameter * 7 / 40
++        it.color = colors.colorTextDayName.toArgb()
++        if (isWidget) addShadowIfNeeded(it)
++        if (typeface != null) it.typeface = typeface
++    }
++
++    val dayOfMonthNumberTextHolidayPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
++        it.textAlign = Paint.Align.CENTER
++        it.textSize = textSize
++        it.color = colors.holidays.toArgb()
++        if (isWidget) addShadowIfNeeded(it)
++        if (typeface != null) it.typeface = typeface
++    }
++
++    val dayOfMonthNumberTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
++        it.textAlign = Paint.Align.CENTER
++        it.textSize = textSize
++        it.color = colors.contentColor.toArgb()
++        if (isWidget) addShadowIfNeeded(it)
++        if (typeface != null) it.typeface = typeface
++    }
++
++    val headerTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
++        it.textSize = headerTextSize
++        it.color = colors.colorTextDayName.toArgb()
++        if (isWidget) addShadowIfNeeded(it)
++        if (typeface != null) it.typeface = typeface
++    }
++    val zodiacHeaderTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
++        it.textSize = zodiacHeaderTextSize
++        it.color = colors.colorTextDayName.toArgb()
++        if (isWidget) addShadowIfNeeded(it)
++        it.typeface = zodiacFont
++        if (isBoldFont) it.isFakeBoldText = true
++    }
++
++    val weekNumberTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
++        it.textAlign = Paint.Align.CENTER
++        it.textSize = if (isYearView) textSize else headerTextSize
++        it.color = colors.colorTextDayName.toArgb()
++        if (typeface != null) it.typeface = typeface
++        if (isWidget) addShadowIfNeeded(it)
++    }
++    val weekDayInitialsTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
++        it.textAlign = Paint.Align.CENTER
++        it.textSize = diameter * 20 / 40
++        it.color = colors.colorTextDayName.toArgb()
++        if (typeface != null) it.typeface = typeface
++        if (isWidget) addShadowIfNeeded(it)
++    }
++}
