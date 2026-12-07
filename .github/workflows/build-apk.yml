@@ -2,6 +2,12 @@ name: Build Persian Calendar + Google Tasks APK
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - google-tasks-integration
+    paths:
+      - shift-roster.patch
+      - .github/workflows/build-apk.yml
   push:
     branches:
       - google-tasks-integration
