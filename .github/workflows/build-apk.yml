@@ -54,6 +54,34 @@ jobs:
           python3 "$GITHUB_WORKSPACE/apply-shift-roster.py" upstream
           echo "Google Tasks integration, offline cache, compile fix, and four-team shift roster applied."
 
+      - name: Export generated source for targeted code review
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/roozban-source"
+          for file in \
+            upstream/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/GoogleTasksConnectionBanner.kt \
+            upstream/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/CalendarScreen.kt \
+            upstream/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/MainActivity.kt \
+            upstream/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/App.kt \
+            upstream/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/about/AboutScreen.kt \
+            upstream/PersianCalendar/src/main/res/values/styles.xml
+          do
+            if test -f "$file"; then cp "$file" "$RUNNER_TEMP/roozban-source/$(basename "$file")"; fi
+          done
+          find upstream/PersianCalendar/src/main/kotlin -type f \( -iname "*GoogleTasks*.kt" -o -iname "*Task*.kt" \) -print0 | while IFS= read -r -d "" file; do
+            cp "$file" "$RUNNER_TEMP/roozban-source/$(basename "$file")"
+          done
+          (cd "$RUNNER_TEMP/roozban-source" && zip -q "$RUNNER_TEMP/roozban-generated-source.zip" ./*)
+
+      - name: Upload generated source for targeted code review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roozban-generated-source-review
+          path: ${{ runner.temp }}/roozban-generated-source.zip
+          if-no-files-found: warn
+          retention-days: 1
+
       - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
