@@ -358,7 +358,230 @@ replace_once(
     '    val dayOfMonthNumberTextHolidayPaint',
 )
 
-print("Applied four-team 12-hour roster with A/B/C/D selection and date-cell subscript.")
+
+# Calibrate the four-team cycle from a known real-world day.
+replace_once(
+    SETTINGS,
+    'internal const val PREF_SHIFT_GROUP_ANCHOR_JDN = "ShiftGroupAnchorJdn"\n',
+    'internal const val PREF_SHIFT_GROUP_ANCHOR_JDN = "ShiftGroupAnchorJdn"\n'
+    'internal const val PREF_SHIFT_GROUP_DAY_GROUP = "ShiftGroupDayGroup"\n',
+)
+
+replace_once(
+    SETTINGS,
+    '    getString(PREF_SHIFT_GROUP_NAME, "A")?.takeIf { it in setOf("A", "B", "C", "D") } ?: "A"\n\n',
+    '    getString(PREF_SHIFT_GROUP_NAME, "A")?.takeIf { it in setOf("A", "B", "C", "D") } ?: "A"\n\n'
+    'private fun SharedPreferences.fourTeamDayGroup() =\n'
+    '    getString(PREF_SHIFT_GROUP_DAY_GROUP, "A")?.takeIf { it in setOf("A", "B", "C", "D") } ?: "A"\n\n'
+    'private fun fourTeamShiftStartOffset(dayGroup: String, group: String): Int {\n'
+    '    val order = listOf("A", "C", "B", "D")\n'
+    '    val dayIndex = order.indexOf(dayGroup).takeIf { it >= 0 } ?: 0\n'
+    '    val groupIndex = order.indexOf(group).takeIf { it >= 0 } ?: 0\n'
+    '    return when ((groupIndex - dayIndex + order.size) % order.size) {\n'
+    '        0 -> 0\n'
+    '        1 -> -1\n'
+    '        2 -> 2\n'
+    '        else -> 1\n'
+    '    }\n'
+    '}\n\n',
+)
+
+replace_once(
+    SETTINGS,
+    '                when (preferences.fourTeamShiftGroup()) {\n'
+    '                    "B" -> 2\n'
+    '                    "C" -> -1\n'
+    '                    "D" -> 1\n'
+    '                    else -> 0\n'
+    '                }\n',
+    '                fourTeamShiftStartOffset(\n'
+    '                    preferences.fourTeamDayGroup(),\n'
+    '                    preferences.fourTeamShiftGroup(),\n'
+    '                )\n',
+)
+
+replace_once(
+    DIALOG,
+    'import com.byagowi.persiancalendar.utils.PREF_SHIFT_GROUP_NAME\n',
+    'import com.byagowi.persiancalendar.utils.PREF_SHIFT_GROUP_NAME\n'
+    'import com.byagowi.persiancalendar.utils.PREF_SHIFT_GROUP_DAY_GROUP\n',
+)
+
+replace_once(
+    DIALOG,
+    '    var selectedGroup by rememberSaveable {\n'
+    '        mutableStateOf(preferences.getString(PREF_SHIFT_GROUP_NAME, "A") ?: "A")\n'
+    '    }\n',
+    '    var selectedGroup by rememberSaveable {\n'
+    '        mutableStateOf(preferences.getString(PREF_SHIFT_GROUP_NAME, "A") ?: "A")\n'
+    '    }\n'
+    '    var dayGroupAtReference by rememberSaveable {\n'
+    '        mutableStateOf(preferences.getString(PREF_SHIFT_GROUP_DAY_GROUP, "A") ?: "A")\n'
+    '    }\n',
+)
+
+replace_once(
+    DIALOG,
+    '''        Text(
+            stringResource(
+                if (isFirstSetup) Res.string.shift_work_starting_date
+                else Res.string.shift_work_starting_date_edit,
+                formatDate(startingDate on mainCalendar),
+            ),
+            modifier = Modifier.padding(horizontal = 24.dp),
+        )
+''',
+    '''        Text(
+            if (fourTeamMode) {
+                "تاریخ مبنای الگوی شیفت: " + formatDate(startingDate on mainCalendar)
+            } else {
+                stringResource(
+                    if (isFirstSetup) Res.string.shift_work_starting_date
+                    else Res.string.shift_work_starting_date_edit,
+                    formatDate(startingDate on mainCalendar),
+                )
+            },
+            modifier = Modifier.padding(horizontal = 24.dp),
+        )
+''',
+)
+
+replace_once(
+    DIALOG,
+    '''        if (fourTeamMode) {
+            Text(
+                "گروه کاری خود را انتخاب کنید",
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
+            )
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+            ) {
+                listOf("A", "B", "C", "D").forEach { group ->
+                    TextButton(onClick = { selectedGroup = group }) {
+                        Text(if (selectedGroup == group) "✓ $group" else group)
+                    }
+                }
+            }
+            Text(
+                "الگوی چرخش: دو روز کار و دو روز استراحت. حرف گروه فقط زیر تاریخ‌های کاری نمایش داده می‌شود.",
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+''',
+    '''        if (fourTeamMode) {
+            Text(
+                "گروه شما در این گوشی",
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
+            )
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+            ) {
+                listOf("A", "B", "C", "D").forEach { group ->
+                    TextButton(onClick = { selectedGroup = group }) {
+                        Text(if (selectedGroup == group) "✓ $group" else group)
+                    }
+                }
+            }
+            Text(
+                "در تاریخ مبنا، کدام گروه روزکار است؟",
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
+            )
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+            ) {
+                listOf("A", "B", "C", "D").forEach { group ->
+                    TextButton(onClick = { dayGroupAtReference = group }) {
+                        Text(if (dayGroupAtReference == group) "✓ $group" else group)
+                    }
+                }
+            }
+            Text(
+                "تاریخ مبنا را روی روزی بگذارید که از شیفت واقعی آن مطمئن هستید؛ روزبان شیفت هر چهار گروه را بر اساس آن محاسبه می‌کند.",
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+''',
+)
+
+replace_once(
+    DIALOG,
+    'Text(stringResource(Res.string.shift_work_reset_button))',
+    'Text(if (fourTeamMode) "تعیین این تاریخ به‌عنوان مبنا" else stringResource(Res.string.shift_work_reset_button))',
+)
+
+replace_once(
+    DIALOG,
+    '                            putString(PREF_SHIFT_GROUP_NAME, selectedGroup)\n'
+    '                            putJdn(PREF_SHIFT_GROUP_ANCHOR_JDN, startingDate)\n',
+    '                            putString(PREF_SHIFT_GROUP_NAME, selectedGroup)\n'
+    '                            putString(PREF_SHIFT_GROUP_DAY_GROUP, dayGroupAtReference)\n'
+    '                            putJdn(PREF_SHIFT_GROUP_ANCHOR_JDN, startingDate)\n',
+)
+
+# Make the team code a true, readable subscript beside the date numeral.
+replace_once(
+    PAINTER,
+    '    private var subscriptHeader = ""\n',
+    '    private var subscriptHeader = ""\n'
+    '    private var dayNumberRight = width / 2f\n'
+    '    private var dayNumberBaseline = height / 2f\n',
+)
+
+replace_once(
+    PAINTER,
+    '        // Draw day number/label\n'
+    '        canvas.drawText(text, width / 2f, yPos + paints.dayOffsetY, textPaint)\n',
+    '        // Draw day number/label and remember its lower-right corner for the shift subscript.\n'
+    '        dayNumberBaseline = yPos + paints.dayOffsetY\n'
+    '        dayNumberRight = width / 2f + textPaint.measureText(text) / 2f\n'
+    '        canvas.drawText(text, width / 2f, dayNumberBaseline, textPaint)\n',
+)
+
+replace_once(
+    PAINTER,
+    '        if (subscriptHeader.isNotEmpty()) canvas.drawText(\n'
+    '            subscriptHeader,\n'
+    '            width / 2f,\n'
+    '            height / 2f + paints.subscriptHeaderYOffset,\n'
+    '            paints.subscriptHeaderTextPaint,\n'
+    '        )\n',
+    '        if (subscriptHeader.isNotEmpty() && jdn != null) canvas.drawText(\n'
+    '            subscriptHeader,\n'
+    '            dayNumberRight - paints.subscriptHeaderTextPaint.textSize * 0.12f,\n'
+    '            dayNumberBaseline + paints.subscriptHeaderYOffset,\n'
+    '            paints.subscriptHeaderTextPaint,\n'
+    '        )\n',
+)
+
+replace_once(
+    PAINTER,
+    '    val subscriptHeaderYOffset = diameter * 16 / 40\n'
+    '    val subscriptHeaderTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {\n'
+    '        it.textAlign = Paint.Align.CENTER\n'
+    '        it.textSize = diameter * 6 / 40\n'
+    '        it.color = colors.colorTextDayName.toArgb()\n'
+    '        if (isWidget) addShadowIfNeeded(it)\n'
+    '        if (typeface != null) it.typeface = typeface\n'
+    '    }\n',
+    '    val subscriptHeaderYOffset = diameter * 5 / 40\n'
+    '    val subscriptHeaderTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {\n'
+    '        it.textAlign = Paint.Align.LEFT\n'
+    '        it.textSize = diameter * 9 / 40\n'
+    '        it.isFakeBoldText = true\n'
+    '        it.color = colors.colorTextDayName.toArgb()\n'
+    '        if (isWidget) addShadowIfNeeded(it)\n'
+    '        if (typeface != null) it.typeface = typeface\n'
+    '    }\n',
+)
+
+print("Added editable shift-cycle calibration and larger lower-right group subscript.")
+
+print("Applied four-team 12-hour roster with editable reference date/day group and readable subscript.")
 print("Reference: 16 Azar 1405; A=day, C=night, B/D=rest.")
 print("Group offsets: A=0, B=+2, C=-1, D=+1; cycle repeats every four days.")
 print("The date-cell abbreviation is only the selected team letter; selected-day details remain day/night/rest.")
