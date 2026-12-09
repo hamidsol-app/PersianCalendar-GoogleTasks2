@@ -246,6 +246,7 @@ private fun GoogleTasksInsertScreen(
     var taskTitle by rememberSaveable { mutableStateOf(initialTitle) }
     var notes by rememberSaveable { mutableStateOf(initialNotes) }
     var saving by rememberSaveable { mutableStateOf(false) }
+    var saved by rememberSaveable { mutableStateOf(false) }
     var errorMessage by rememberSaveable { mutableStateOf<String?>(null) }
 
     val saveWithToken: (String) -> Unit = { accessToken ->
@@ -267,7 +268,7 @@ private fun GoogleTasksInsertScreen(
                     )
                 }
                 saving = false
-                onSaved()
+                saved = true
             } catch (exception: Exception) {
                 saving = false
                 errorMessage = when {
@@ -364,6 +365,32 @@ private fun GoogleTasksInsertScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         errorMessage?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        if (saved) {
+            androidx.compose.material3.AlertDialog(
+                onDismissRequest = onCancel,
+                title = { Text("وظیفه ثبت شد") },
+                text = {
+                    Text("وظیفه با تاریخ $dateLabel در Google Tasks ذخیره شد. برای تعیین ساعت و اعلان، آن را در Google Tasks باز کنید و زمان را تنظیم کنید.")
+                },
+                confirmButton = {
+                    Button(onClick = {
+                        val launchIntent = context.packageManager
+                            .getLaunchIntentForPackage("com.google.android.apps.tasks")
+                        if (launchIntent != null) {
+                            context.startActivity(launchIntent)
+                        } else {
+                            context.startActivity(
+                                Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://tasks.google.com/")),
+                            )
+                        }
+                        onCancel()
+                    }) { Text("بازکردن Google Tasks برای تنظیم ساعت") }
+                },
+                dismissButton = {
+                    TextButton(onClick = onCancel) { Text("بعداً") }
+                },
+            )
+        }
         Spacer(Modifier.height(4.dp))
         Row(
             Modifier.fillMaxWidth(),
