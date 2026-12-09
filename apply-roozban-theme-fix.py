@@ -68,6 +68,18 @@ s = s.replace('            Theme.AQUA -> Color(0xFF1A237E)\n', '            Them
 s = s.replace('            Theme.AQUA -> Color(0xFF74BBEF)\n', '            Theme.AQUA -> Color(0xFF74BBEF)\n            Theme.GRADIENT -> Color(0xFFB8F3FF)\n', 1)
 s = s.replace('        Theme.AQUA -> Color(0xFFFF8A65)\n', '        Theme.AQUA -> Color(0xFFFF8A65)\n        Theme.GRADIENT -> Color(0xFFFFE66D)\n', 1)
 s = s.replace('        Theme.AQUA -> .15f\n', '        Theme.AQUA -> .15f\n        Theme.GRADIENT -> .15f\n', 1)
+# Give date circles a subtle frosted-glass fill on the gradient theme.
+s = s.replace(
+    '    val holidaysFillColor = colorHolidays.copy(\\n        alpha = if (isHighTextContrastEnabled) .2f else holidayCircleAlpha,\\n    )',
+    '    val holidaysFillColor = if (theme == Theme.GRADIENT) Color.White.copy(alpha = .15f) else colorHolidays.copy(\\n        alpha = if (isHighTextContrastEnabled) .2f else holidayCircleAlpha,\\n    )',
+    1,
+)
+s = s.replace(
+    '    val indicatorFillColor =\\n        LocalContentColor.current.copy(alpha = if (theme.isDark == true) AppBlendAlpha else 1f)',
+    '    val indicatorFillColor = if (theme == Theme.GRADIENT) Color.White.copy(alpha = .15f)\\n'
+    '        else LocalContentColor.current.copy(alpha = if (theme.isDark == true) AppBlendAlpha else 1f)',
+    1,
+)
 s = s.replace('        Theme.AQUA -> Color(0xFFFF7043)\n', '        Theme.AQUA -> Color(0xFFFF7043)\n        Theme.GRADIENT -> Color.White\n', 1)
 p.write_text(s, encoding="utf-8")
 
