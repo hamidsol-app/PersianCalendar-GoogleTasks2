@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="سیاست حفظ حریم خصوصی برنامه روزبان؛ نحوه استفاده از Google Tasks، رویدادهای تقویم دستگاه و ذخیره‌سازی محلی.">
+<meta name="theme-color" content="#087f78">
+<title>سیاست حفظ حریم خصوصی | روزبان</title>
+<style>
+:root{color-scheme:light;--ink:#172b2a;--muted:#526765;--line:#dce7e3;--paper:#f5f8f6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.95}
+.wrap{width:min(920px,calc(100% - 32px));margin:36px auto}
+header,article{background:#fff;border:1px solid var(--line);border-radius:20px}
+header{padding:28px 30px;background:linear-gradient(135deg,#075e59,#0b8d83);color:white}
+header a{color:#fff1c7}h1{margin:0 0 8px;font-size:clamp(26px,4vw,36px)}
+h2{margin:28px 0 8px;font-size:21px;color:#075e59}h3{margin:18px 0 6px;font-size:17px}
+article{margin-top:18px;padding:30px}p{margin:9px 0}ul{padding-right:22px}li{margin:6px 0}
+a{color:#086d66}.meta,.muted{color:var(--muted);font-size:14px}
+.scope{display:inline-block;direction:ltr;unicode-bidi:embed;padding:2px 8px;border-radius:6px;background:#eef4f1;font:13px Consolas,monospace}
+.ltr{direction:ltr;text-align:left;font-family:Arial,sans-serif}.toplink{display:inline-block;margin-top:12px}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}footer{text-align:center;padding:18px;color:var(--muted);font-size:13px}
+@media(max-width:600px){.wrap{margin:16px auto}header,article{padding:22px 18px}}
+</style></head><body><div class="wrap">
+<header><h1>سیاست حفظ حریم خصوصی روزبان</h1>
+<p>این صفحه توضیح می‌دهد برنامه اندرویدی روزبان (Roozban) چه اطلاعاتی را استفاده می‌کند، چرا به آن‌ها نیاز دارد و چگونه می‌توانید دسترسی‌ها را مدیریت کنید.</p>
+<p class="meta" style="color:#e5f3ef">تاریخ اجرا و آخرین بازبینی: ۱۰ دسامبر ۲۰۲۶</p>
+<a href="index.html">بازگشت به صفحه معرفی روزبان</a></header>
+<article>
+<h2>۱. مسئول برنامه و راه ارتباطی</h2>
+<p>مسئول انتشار و پاسخ‌گویی درباره برنامه روزبان، توسعه‌دهنده روزبان است. برای پرسش‌های مربوط به این سیاست، درخواست حذف داده‌های محلی یا موضوعات حریم خصوصی از نشانی زیر استفاده کنید:</p>
+<p class="ltr"><a href="mailto:66hamid@gmail.com">66hamid@gmail.com</a></p>
+<h2>۲. اطلاعاتی که برنامه استفاده می‌کند</h2>
+<h3>الف) اطلاعات Google Tasks</h3>
+<p>اگر اتصال Google Tasks را فعال کنید، روزبان پس از تأیید شما از طریق سازوکار مجوزدهی گوگل به حساب انتخاب‌شده متصل می‌شود. برنامه برای نمایش وظایف تاریخ‌دار، اطلاعات لازم را از Google Tasks دریافت می‌کند. این اطلاعات می‌تواند شامل عنوان وظیفه، شناسه وظیفه، عنوان فهرست وظایف، تاریخ سررسید و وضعیت انجام‌شدن باشد.</p>
+<p>روزبان همچنین می‌تواند با اقدام صریح شما یک وظیفه جدید در Google Tasks ایجاد کند. برای این کار، عنوان، یادداشت‌هایی که وارد می‌کنید و تاریخ سررسید به Google Tasks ارسال می‌شود. تاریخ سررسید Google Tasks به‌صورت تاریخ ثبت می‌شود؛ این سرویس زمان دقیق روز را برای سررسید پشتیبانی نمی‌کند.</p>
+<p>مجوز OAuth مورد استفاده برای این قابلیت <span class="scope">https://www.googleapis.com/auth/tasks</span> است. این مجوز از نظر فنی دسترسی خواندن و نوشتن در Google Tasks را پوشش می‌دهد؛ با این حال، نسخه فعلی روزبان از API برای خواندن وظایف و ایجاد وظیفه جدید استفاده می‌کند و قابلیت ویرایش، حذف یا علامت‌گذاری وظایف موجود به‌عنوان انجام‌شده را از طریق این اتصال اجرا نمی‌کند.</p>
+<h3>ب) رویدادهای تقویم دستگاه</h3>
+<p>در صورت فعال‌کردن نمایش رویدادهای شخصی و اعطای مجوز اندروید، برنامه اطلاعات رویدادهای موجود در تقویم‌های قابل‌دسترسی روی همان دستگاه را برای نمایش در تقویم می‌خواند. این اطلاعات ممکن است شامل عنوان، تاریخ و ساعت و جزئیاتی باشد که ارائه‌دهنده تقویم دستگاه در اختیار برنامه قرار می‌دهد.</p>
+<p>روزبان رویدادهای موجود را از داخل خود برنامه ویرایش یا حذف نمی‌کند. برای افزودن رویداد شخصی، برنامه شما را به برنامه تقویم دستگاه هدایت می‌کند تا رویداد در حساب یا تقویمی که خودتان انتخاب می‌کنید ثبت شود. ذخیره‌سازی و همگام‌سازی آن رویداد بر عهده همان برنامه و ارائه‌دهنده تقویم است.</p>
+<h3>ج) تنظیمات تقویم و شیفت</h3>
+<p>تنظیماتی مانند تاریخ مرجع چرخه شیفت، گروه کاری انتخاب‌شده و ترجیحات نمایش برنامه برای ارائه قابلیت‌های تقویم و شیفت استفاده می‌شوند. این تنظیمات در فضای خصوصی برنامه روی دستگاه نگهداری می‌شوند.</p>
+<h2>۳. محل پردازش و ذخیره‌سازی</h2>
+<ul>
+<li><strong>ارتباط با Google:</strong> دریافت و ایجاد وظایف از دستگاه شما مستقیماً با سرویس‌های Google انجام می‌شود. توسعه‌دهنده روزبان برای این قابلیت، سرور مستقلی جهت دریافت یا نگهداری محتوای وظایف Google Tasks راه‌اندازی نکرده است.</li>
+<li><strong>حافظه محلی وظایف:</strong> آخرین فهرست موفق وظایف تاریخ‌دار برای نمایش آفلاین در حافظه خصوصی برنامه روی گوشی ذخیره می‌شود. این نسخه محلی می‌تواند عنوان، شناسه وظیفه، عنوان فهرست، تاریخ سررسید و وضعیت انجام‌شدن را در بر بگیرد.</li>
+<li><strong>اطلاعات ورود:</strong> توکن دسترسی Google در فایل کش وظایف ذخیره نمی‌شود. فرایند مجوزدهی و مدیریت اعتبارنامه حساب Google از طریق خدمات هویتی Google و اجزای مربوط در اندروید انجام می‌شود.</li>
+<li><strong>رویدادهای تقویم دستگاه:</strong> رویدادها از تقویم‌های دستگاه برای نمایش خوانده می‌شوند؛ توسعه‌دهنده روزبان نسخه‌ای از محتوای آن‌ها را به سرور مستقل خود ارسال نمی‌کند.</li>
+</ul>
+<p>اطلاعات محلی برنامه در فضای خصوصی اختصاص‌یافته به آن در اندروید قرار می‌گیرد و برنامه‌های عادی دیگر به این فضا دسترسی مستقیم ندارند. این موضوع جایگزین محافظت از گوشی با قفل صفحه و به‌روزرسانی سیستم‌عامل نیست.</p>
+<h2>۴. مدت نگهداری و روش حذف اطلاعات</h2>
+<ul>
+<li>نسخه محلی وظایف تا زمانی که آن را از طریق گزینه «قطع اتصال» در برنامه پاک کنید، داده‌های برنامه را از تنظیمات اندروید پاک کنید یا برنامه را حذف نصب کنید، ممکن است روی گوشی باقی بماند.</li>
+<li>با انتخاب «قطع اتصال»، نسخه محلی وظایف در روزبان پاک می‌شود و برنامه فرایند لغو مجوز اتصال را از طریق خدمات گوگل درخواست می‌کند.</li>
+<li>حذف نسخه محلی در روزبان، وظایف اصلی موجود در حساب Google شما را حذف نمی‌کند. برای حذف یا تغییر آن وظایف باید از Google Tasks استفاده کنید.</li>
+<li>رویدادهای شخصی در حساب یا تقویمی باقی می‌مانند که هنگام ایجاد آن‌ها در برنامه تقویم دستگاه انتخاب کرده‌اید. برای حذف آن‌ها باید از همان برنامه یا ارائه‌دهنده تقویم اقدام کنید.</li>
+</ul>
+<h2>۵. اشتراک‌گذاری اطلاعات</h2>
+<p>روزبان اطلاعات شخصی شما را برای فروش یا تبلیغات به اشخاص ثالث نمی‌فروشد و محتوای وظایف یا رویدادهای تقویم را در اختیار توسعه‌دهنده یا سرور تبلیغاتی قرار نمی‌دهد. برای قابلیت Google Tasks، اطلاعات لازم مستقیماً با Google و طبق شرایط و سیاست‌های حریم خصوصی Google پردازش می‌شود. استفاده از خدمات Google تابع اسناد و سیاست‌های خود Google نیز هست.</p>
+<p>روزبان در صفحات ایستای معرفی و حریم خصوصی خود از فرم ورود، کوکی تبلیغاتی یا ابزار تحلیل‌گر اختصاصی استفاده نمی‌کند.</p>
+<h2>۶. امنیت</h2>
+<p>برنامه برای نگهداری نسخه محلی از فضای خصوصی برنامه در اندروید استفاده می‌کند و ارتباط با APIهای Google از طریق ارتباط امن شبکه انجام می‌شود. هیچ روش انتقال یا ذخیره‌سازی الکترونیکی را نمی‌توان کاملاً بدون خطر تضمین کرد؛ بنابراین از قفل صفحه و نسخه به‌روز اندروید استفاده کنید و دسترسی حساب Google خود را در اختیار دیگران قرار ندهید.</p>
+<h2>۷. خدمات و سیاست‌های اشخاص ثالث</h2>
+<p>اتصال Google Tasks به Google APIs و خدمات هویتی Google وابسته است. نحوه پردازش اطلاعات توسط Google تابع سیاست‌های خود این شرکت است. برای اطلاعات بیشتر به <a href="https://policies.google.com/privacy" rel="noopener noreferrer">سیاست حفظ حریم خصوصی Google</a> و <a href="https://developers.google.com/terms" rel="noopener noreferrer">شرایط خدمات Google APIs</a> مراجعه کنید.</p>
+<h2>۸. حریم خصوصی کودکان</h2>
+<p>روزبان برای کودکان زیر ۱۳ سال طراحی یا به‌عنوان برنامه ویژه کودکان معرفی نشده است. توسعه‌دهنده آگاهانه اطلاعات شخصی کودکان را جمع‌آوری نمی‌کند.</p>
+<h2>۹. تغییرات این سیاست</h2>
+<p>در صورت تغییر قابلیت‌ها یا شیوه پردازش داده‌ها، این صفحه به‌روزرسانی می‌شود. تاریخ آخرین بازبینی در ابتدای صفحه درج خواهد شد. ادامه استفاده از نسخه به‌روزشده برنامه پس از انتشار تغییرات به معنی مشاهده نسخه جدید این سیاست است؛ هرجا قانون یا مقررات لازم بداند، رضایت جداگانه دریافت خواهد شد.</p>
+<h2>۱۰. تماس و درخواست‌های حریم خصوصی</h2>
+<p>برای پرسش درباره این سیاست، گزارش نگرانی امنیتی یا درخواست مربوط به اطلاعات ذخیره‌شده در دستگاه، به این نشانی ایمیل کنید:</p>
+<p class="ltr"><a href="mailto:66hamid@gmail.com">66hamid@gmail.com</a></p>
+<p class="muted">توجه: درخواست حذف اطلاعاتی که در حساب Google یا تقویم شخصی شما ذخیره شده‌اند باید از طریق همان سرویس انجام شود؛ توسعه‌دهنده روزبان به حساب شما دسترسی مدیریتی ندارد.</p>
+<hr>
+<section class="ltr" lang="en">
+<h2>Privacy Policy — English Summary</h2>
+<p><strong>App:</strong> Roozban (Android Persian Calendar). <strong>Contact:</strong> <a href="mailto:66hamid@gmail.com">66hamid@gmail.com</a>. <strong>Last updated:</strong> December 10, 2026.</p>
+<h3>Google Tasks</h3>
+<p>When you connect a Google Account, Roozban uses the Google Tasks scope <code>https://www.googleapis.com/auth/tasks</code>. The current app reads dated tasks and can create a new task when you ask it to. It does not use the Tasks API to edit, delete, or complete existing tasks. The permission itself is broader than read-only because Google does not provide a create-only Tasks scope.</p>
+<p>For display and local offline caching, the app may process task title, task ID, task-list title, due date, and completion status. When you create a task, its title, notes, and due date are sent directly from your device to Google Tasks.</p>
+<h3>Device calendar and local storage</h3>
+<p>With Android calendar permission enabled, the app reads events available from calendars on your device for display. It does not edit or delete existing events. Creating a personal calendar event is handled by your device's calendar app and the calendar account you select.</p>
+<p>The most recent successful snapshot of dated Google Tasks and app preferences are stored in the app's private storage on your device. The task cache does not contain a Google access token. The cached snapshot remains until you disconnect Google Tasks, clear the app's data, or uninstall the app. Disconnecting or clearing the cache does not delete tasks from your Google Account.</p>
+<h3>Sharing, security, and third parties</h3>
+<p>Roozban does not operate a developer-controlled server for the calendar and Google Tasks content described above, and does not sell that content or use it for advertising. Google processes data involved in Google sign-in and Google Tasks API requests under Google's own policies. The app uses Android's private app storage and secure network connections; no electronic system can guarantee absolute security.</p>
+<h3>Children and policy changes</h3>
+<p>The app is not designed for children under 13, and the developer does not knowingly collect children's personal information. This policy may be updated when app features or data practices change. Contact <a href="mailto:66hamid@gmail.com">66hamid@gmail.com</a> with privacy questions or requests about data stored locally by the app.</p>
+</section>
+<a class="toplink" href="index.html">بازگشت به صفحه معرفی روزبان</a>
+</article><footer>روزبان · سیاست حفظ حریم خصوصی · ۱۰ دسامبر ۲۰۲۶</footer>
+</div></body></html>
