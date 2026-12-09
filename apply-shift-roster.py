@@ -18,6 +18,7 @@ def replace_once(relative_path: str, old: str, new: str) -> None:
 SETTINGS = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/utils/ShiftWorkSettings.kt"
 DIALOG = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/shiftwork/ShiftWorkDialog.kt"
 PAINTER = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/calendarpager/DayPainter.kt"
+CALENDAR = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/CalendarScreen.kt"
 
 # Keep the new preferences in the shift-work module instead of Constants.kt so
 # this patch stays independent of unrelated Google Tasks constants.
