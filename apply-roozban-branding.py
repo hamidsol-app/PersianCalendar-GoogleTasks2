@@ -238,10 +238,8 @@ replace_once(
 )
 
 foreground = '''<?xml version="1.0" encoding="utf-8"?>
-<scale xmlns:android="http://schemas.android.com/apk/res/android"
-    android:drawable="@drawable/ic_roozban_logo"
-    android:scaleWidth="66%"
-    android:scaleHeight="66%"
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/ic_roozban_logo"
     android:gravity="center" />
 '''
 write_new("PersianCalendar/src/main/res/drawable/ic_roozban_foreground.xml", foreground)
