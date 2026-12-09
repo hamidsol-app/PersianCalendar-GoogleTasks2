@@ -256,56 +256,56 @@ replace_once(
 
 replace_once(
     MAIN,
-    'import androidx.compose.material3.MaterialTheme\\n',
-    'import androidx.compose.material3.MaterialTheme\\n'
-    'import androidx.compose.material3.LocalContentColor\\n'
-    'import androidx.compose.foundation.background\\n'
-    'import androidx.compose.foundation.layout.Box\\n'
-    'import androidx.compose.foundation.layout.fillMaxSize\\n'
-    'import androidx.compose.runtime.CompositionLocalProvider\\n'
-    'import androidx.compose.ui.Modifier\\n'
-    'import androidx.compose.ui.graphics.Brush\\n'
-    'import androidx.compose.ui.graphics.Color\\n',
+    'import androidx.compose.material3.MaterialTheme\n',
+    'import androidx.compose.material3.MaterialTheme\n'
+    'import androidx.compose.material3.LocalContentColor\n'
+    'import androidx.compose.foundation.background\n'
+    'import androidx.compose.foundation.layout.Box\n'
+    'import androidx.compose.foundation.layout.fillMaxSize\n'
+    'import androidx.compose.runtime.CompositionLocalProvider\n'
+    'import androidx.compose.ui.Modifier\n'
+    'import androidx.compose.ui.graphics.Brush\n'
+    'import androidx.compose.ui.graphics.Color\n',
 )
 replace_once(
     MAIN,
-    '                App(intent?.action, initialJdn, newIntentCount.intValue, ::finish)\\n',
-    '                Box(\\n'
-    '                    Modifier.fillMaxSize().background(\\n'
-    '                        Brush.horizontalGradient(\\n'
-    '                            listOf(Color(0xFF00C6FF), Color(0xFF8E2DE2)),\\n'
-    '                        ),\\n'
-    '                    ),\\n'
-    '                ) {\\n'
-    '                    CompositionLocalProvider(LocalContentColor provides Color.White) {\\n'
-    '                        App(intent?.action, initialJdn, newIntentCount.intValue, ::finish)\\n'
-    '                    }\\n'
-    '                }\\n',
+    '                App(intent?.action, initialJdn, newIntentCount.intValue, ::finish)\n',
+    '                Box(\n'
+    '                    Modifier.fillMaxSize().background(\n'
+    '                        Brush.horizontalGradient(\n'
+    '                            listOf(Color(0xFF00C6FF), Color(0xFF8E2DE2)),\n'
+    '                        ),\n'
+    '                    ),\n'
+    '                ) {\n'
+    '                    CompositionLocalProvider(LocalContentColor provides Color.White) {\n'
+    '                        App(intent?.action, initialJdn, newIntentCount.intValue, ::finish)\n'
+    '                    }\n'
+    '                }\n',
 )
 
 
 CALENDAR = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/CalendarScreen.kt"
 replace_once(
     CALENDAR,
-    'import androidx.compose.material3.TopAppBar\\n',
-    'import androidx.compose.material3.TopAppBar\\n'
-    'import androidx.compose.material3.TopAppBarDefaults\\n',
+    'import androidx.compose.material3.TopAppBar\n',
+    'import androidx.compose.material3.TopAppBar\n'
+    'import androidx.compose.material3.TopAppBarDefaults\n',
 )
 replace_once(
     CALENDAR,
-    'import com.byagowi.persiancalendar.ui.theme.appTopAppBarColors\\n',
+    'import com.byagowi.persiancalendar.ui.theme.appTopAppBarColors\n',
     '',
 )
 replace_once(
     CALENDAR,
-    '        colors = appTopAppBarColors(),\\n',
-    '        colors = TopAppBarDefaults.topAppBarColors(\\n'
-    '            containerColor = Color.Transparent,\\n'
-    '            scrolledContainerColor = Color.Transparent,\\n'
-    '            titleContentColor = Color.White,\\n'
-    '            navigationIconContentColor = Color.White,\\n'
-    '            actionIconContentColor = Color.White,\\n'
-    '        ),\\n',
+    '        colors = appTopAppBarColors(),\n',
+    '        colors = TopAppBarDefaults.topAppBarColors(\n'
+    '            containerColor = Color.Transparent,\n'
+    '            scrolledContainerColor = Color.Transparent,\n'
+    '            titleContentColor = Color.White,\n'
+    '            navigationIconContentColor = Color.White,\n'
+    '            actionIconContentColor = Color.White,\n'
+    '        ),\n',
 )
 
 print("Applied Roozban brand identity:")
