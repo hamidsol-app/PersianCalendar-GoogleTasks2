@@ -202,7 +202,6 @@ class GoogleTasksInsertActivity : BaseActivity() {
         val initialNotes = buildList {
             description.takeIf { it.isNotBlank() }?.let(::add)
             location.takeIf { it.isNotBlank() }?.let { add("مکان: " + it) }
-            eventTime?.let { add("زمان رویداد: " + it) }
         }.joinToString("\n\n")
 
         setContent {
@@ -348,10 +347,6 @@ private fun GoogleTasksInsertScreen(
             singleLine = true,
         )
         Text("تاریخ سررسید: " + dateLabel, style = MaterialTheme.typography.bodyLarge)
-        Text(
-            eventTime?.let { "زمان رویداد: " + it } ?: "برای این رویداد ساعت مشخصی ارسال نشده است.",
-            style = MaterialTheme.typography.bodyMedium,
-        )
         OutlinedTextField(
             value = notes,
             onValueChange = { notes = it },
@@ -360,7 +355,7 @@ private fun GoogleTasksInsertScreen(
             minLines = 4,
         )
         Text(
-            "توجه: Google Tasks تاریخ را به‌عنوان سررسید ذخیره می‌کند؛ ساعت رویداد در توضیحات وظیفه نگهداری می‌شود و زمان‌بندی ساعتی بومی در Google Tasks ندارد.",
+            "توجه: Google Tasks تاریخ سررسید را ذخیره می‌کند؛ برای تعیین ساعت یا اعلان، پس از ثبت تسک آن را در خود Google Tasks باز کنید.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
