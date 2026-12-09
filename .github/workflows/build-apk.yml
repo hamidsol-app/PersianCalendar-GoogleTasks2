@@ -72,6 +72,14 @@ jobs:
             cp "$file" "$RUNNER_TEMP/roozban-source/$(basename "$file")"
           done
           (cd "$RUNNER_TEMP/roozban-source" && zip -q "$RUNNER_TEMP/roozban-generated-source.zip" ./*)
+          for file in upstream/PersianCalendar/src/main/AndroidManifest.xml upstream/PersianCalendar/src/main/res/drawable/splash_icon_animation.xml upstream/PersianCalendar/src/main/res/drawable/splash_screen.xml upstream/PersianCalendar/src/main/res/values-v31/styles.xml; do
+            if test -f "$file"; then cp "$file" "$RUNNER_TEMP/roozban-source/$(basename "$file")"; fi
+          done
+          grep -R -l "GoogleTasksConnectionBanner" upstream --include="*.kt" > "$RUNNER_TEMP/roozban-source/google-tasks-callers.txt" || true
+          while IFS= read -r file; do
+            if test -f "$file"; then cp "$file" "$RUNNER_TEMP/roozban-source/caller-$(basename "$file")"; fi
+          done < "$RUNNER_TEMP/roozban-source/google-tasks-callers.txt"
+          (cd "$RUNNER_TEMP/roozban-source" && zip -q -u "$RUNNER_TEMP/roozban-generated-source.zip" ./*)
 
       - name: Upload generated source for targeted code review
         if: always()
