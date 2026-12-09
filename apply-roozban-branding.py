@@ -287,6 +287,49 @@ replace_once(
 )
 
 replace_once(
+    ABOUT,
+    'import androidx.compose.ui.platform.LocalUriHandler\\n',
+    'import androidx.compose.ui.platform.LocalUriHandler\\n'
+    'import androidx.compose.ui.res.painterResource\\n',
+)
+replace_once(
+    ABOUT,
+    '    var logoAnimationAtEnd by remember { mutableStateOf(false) }\\n',
+    '',
+)
+replace_once(
+    ABOUT,
+    '    LaunchedEffect(Unit) { logoAnimationAtEnd = !logoAnimationAtEnd }\\n',
+    '',
+)
+replace_once(
+    ABOUT,
+    '                    logoAnimationAtEnd = !logoAnimationAtEnd\\n',
+    '',
+)
+replace_once(
+    ABOUT,
+    '                val image =\\n'
+    '                    AnimatedImageVector.animatedVectorResource(R.drawable.splash_icon_animation)\\n'
+    '                Image(\\n'
+    '                    modifier = Modifier\\n'
+    '                        .graphicsLayer { renderEffect = logoEffect }\\n'
+    '                        .fillMaxSize(),\\n'
+    '                    painter = rememberAnimatedVectorPainter(image, logoAnimationAtEnd),\\n'
+    '                    contentDescription = stringResource(Res.string.app_name),\\n'
+    '                    contentScale = ContentScale.Fit,\\n'
+    '                )',
+    '                Image(\\n'
+    '                    modifier = Modifier\\n'
+    '                        .graphicsLayer { renderEffect = logoEffect }\\n'
+    '                        .fillMaxSize(),\\n'
+    '                    painter = painterResource(R.drawable.ic_roozban_logo),\\n'
+    '                    contentDescription = stringResource(Res.string.app_name),\\n'
+    '                    contentScale = ContentScale.Fit,\\n'
+    '                )',
+)
+
+replace_once(
     STYLES,
     '        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">\n'
     '            @drawable/splash_icon_animation\n'
