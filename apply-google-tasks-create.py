@@ -300,7 +300,7 @@ private fun GoogleTasksInsertScreen(
         }
     }
 
-    val requestAuthorization = {
+    val requestAuthorization: () -> Unit = {
         saving = true
         errorMessage = null
         val request = AuthorizationRequest.builder()
