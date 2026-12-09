@@ -182,24 +182,6 @@ replace_once(
 )
 replace_once(
     APP,
-    '                Column(\n'
-    '                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),\n'
-    '                ) {\n'
-    '                    Text(\n',
-    '                Column(\n'
-    '                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),\n'
-    '                ) {\n'
-    '                    Image(\n'
-    '                        painter = painterResource(R.drawable.ic_roozban_logo),\n'
-    '                        contentDescription = "لوگوی روزبان",\n'
-    '                        modifier = Modifier.size(72.dp),\n'
-    '                        contentScale = ContentScale.Fit,\n'
-    '                    )\n'
-    '                    Text(\n',
-)
-
-replace_once(
-    APP,
     'import androidx.compose.foundation.layout.Column\n',
     'import androidx.compose.foundation.layout.Column\n'
     'import androidx.compose.foundation.layout.Row\n',
@@ -226,6 +208,12 @@ replace_once(
     '                Column(\n'
     '                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),\n'
     '                ) {\n'
+    '                    Image(\n'
+    '                        painter = painterResource(R.drawable.ic_roozban_logo),\n'
+    '                        contentDescription = "لوگوی روزبان",\n'
+    '                        modifier = Modifier.size(72.dp),\n'
+    '                        contentScale = ContentScale.Fit,\n'
+    '                    )\n'
     '                    Text(\n'
     '                        "روزبان",\n'
     '                        style = MaterialTheme.typography.titleLarge,\n'
