@@ -548,21 +548,7 @@ if replaced != 1:
 
 
 # Keep the selected-day panel uncluttered and put sync beside the search icon.
-replace_once(
-    SELECTED_DAY_EVENTS,
-    '        GoogleTasksConnectionBanner(Modifier.padding(horizontal = 24.dp, vertical = 8.dp))\n',
-    '',
-)
-replace_once(
-    CALENDAR,
-    '            AnimatedVisibility(!isYearView) {\n'
-    '                Menu(\n',
-    '            AnimatedVisibility(!isYearView) {\n'
-    '                GoogleTasksConnectionBanner()\n'
-    '            }\n'
-    '            AnimatedVisibility(!isYearView) {\n'
-    '                Menu(\n',
-)
+# The Google Tasks integration patch already places the control in the calendar app bar.
 
 banner_replace(
     "import androidx.compose.material3.CircularProgressIndicator\n",
@@ -806,21 +792,7 @@ new_banner_ui = """    val status = GoogleTasksConnectionState.status
         )
     }
 """
-replace_once(
-    SELECTED_DAY_EVENTS,
-    '        GoogleTasksConnectionBanner(Modifier.padding(horizontal = 24.dp, vertical = 8.dp))\n',
-    '',
-)
-replace_once(
-    CALENDAR,
-    '            AnimatedVisibility(!isYearView) {\n'
-    '                Menu(\n',
-    '            AnimatedVisibility(!isYearView) {\n'
-    '                GoogleTasksConnectionBanner()\n'
-    '            }\n'
-    '            AnimatedVisibility(!isYearView) {\n'
-    '                Menu(\n',
-)
+# The Google Tasks integration patch already places the control in the calendar app bar.
 banner_path.write_text(banner, encoding="utf-8")
 print("Added private local persistence for dated Google Tasks.")
 print("The last successful snapshot is restored before network refresh and kept after failures.")
