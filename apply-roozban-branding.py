@@ -29,6 +29,7 @@ EN_STRINGS = "shared/src/androidMain/res/values/strings.xml"
 GLOBAL = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/global/Global.kt"
 APP_THEME = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/theme/AppTheme.kt"
 APP = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/App.kt"
+MAIN = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/MainActivity.kt"
 STYLES = "PersianCalendar/src/main/res/values/styles.xml"
 ABOUT = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/about/AboutScreen.kt"
 ICON = "PersianCalendar/src/main/res/mipmap-anydpi-v26/ic_launcher.xml"
@@ -57,7 +58,7 @@ for name, value in [
     ("widget_name", "روزبان"),
     ("widget_mini_name", "روزبان (کوچک)"),
     ("widget_age_name", "روزبان (سن)"),
-    ("theme_aqua", "فیروزه‌ای روزبان"),
+    ("theme_aqua", "گرادیان آبی فیروزه"),
 ]:
     replace_xml_string(FA_STRINGS, name, value)
 
@@ -66,7 +67,7 @@ for name, value in [
     ("widget_name", "Roozban"),
     ("widget_mini_name", "Roozban (mini)"),
     ("widget_age_name", "Roozban (age)"),
-    ("theme_aqua", "Roozban Teal"),
+    ("theme_aqua", "Turquoise Blue Gradient"),
 ]:
     replace_xml_string(EN_STRINGS, name, value)
 
@@ -88,7 +89,7 @@ replace_once(
     '        Theme.AQUA -> Color(0xFF1A237E)\n'
     '        Theme.MODERN -> Color(0xFFFAFAFA)\n',
     '        Theme.BLACK -> Color.Black\n'
-    '        Theme.AQUA -> Color(0xFF0B4F49)\n'
+    '        Theme.AQUA -> Color.Transparent\n'
     '        Theme.MODERN -> Color(0xFFFAFAFA)\n',
 )
 replace_once(
@@ -105,16 +106,19 @@ replace_once(
     APP_THEME,
     '    return colorScheme.copy(\n        background = backgroundColor,\n',
     '    val brandedColorScheme = if (theme == Theme.AQUA) colorScheme.copy(\n'
-    '        primary = Color(0xFF126B61),\n'
-    '        onPrimary = Color.White,\n'
-    '        primaryContainer = Color(0xFFCBE9E2),\n'
-    '        onPrimaryContainer = Color(0xFF073B35),\n'
-    '        secondary = Color(0xFFB88739),\n'
-    '        onSecondary = Color.White,\n'
-    '        secondaryContainer = Color(0xFFF5E8CD),\n'
-    '        onSecondaryContainer = Color(0xFF3E2B0A),\n'
-    '        tertiary = Color(0xFF41677B),\n'
-    '        onTertiary = Color.White,\n'
+    '        primary = Color.White,\n'
+    '        onPrimary = Color(0xFF35205F),\n'
+    '        primaryContainer = Color.White.copy(alpha = 0.24f),\n'
+    '        onPrimaryContainer = Color.White,\n'
+    '        secondary = Color(0xFFFFE082),\n'
+    '        onSecondary = Color(0xFF35205F),\n'
+    '        secondaryContainer = Color.White.copy(alpha = 0.18f),\n'
+    '        onSecondaryContainer = Color.White,\n'
+    '        tertiary = Color(0xFFB8F3FF),\n'
+    '        onTertiary = Color(0xFF152A52),\n'
+    '        onSurface = Color(0xFF202124),\n'
+    '        onSurfaceVariant = Color(0xFF50545A),\n'
+    '        onBackground = Color.White,\n'
     '    ) else colorScheme\n'
     '    return brandedColorScheme.copy(\n'
     '        background = backgroundColor,\n',
@@ -155,7 +159,7 @@ replace_once(
     '                        color = MaterialTheme.colorScheme.onSurface,\n'
     '                    )\n'
     '                    Text(\n'
-    '                        "سفارشی‌سازی و یکپارچه‌سازی: حمید سلطانی",\n'
+    '                        "H. S.A.",\n'
     '                        style = MaterialTheme.typography.bodySmall,\n'
     '                        color = MaterialTheme.colorScheme.onSurfaceVariant,\n'
     '                    )\n'
@@ -234,11 +238,8 @@ themed = '''<?xml version="1.0" encoding="utf-8"?>
 
 replace_once(
     ABOUT,
-    '            "arifpedia" to "Arif Budiman",\n'
-    '        ).map { Triple(it.first, it.second, translateIcon) },\n',
-    '            "arifpedia" to "Arif Budiman",\n'
-    '            "hamidsol-app" to "Hamid Soltani — Roozban customization and integration",\n'
-    '        ).map { Triple(it.first, it.second, translateIcon) },\n',
+    '        AnimatedVisibility(showMore) { Developers() }\n',
+    '        // Developer-name listing hidden; open-source Licenses remain available.\n',
 )
 
 replace_once(
@@ -250,6 +251,38 @@ replace_once(
     '        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">\n'
     '            @drawable/ic_roozban_foreground\n'
     '        </item>\n',
+)
+
+
+replace_once(
+    MAIN,
+    'import androidx.compose.material3.MaterialTheme\\n',
+    'import androidx.compose.material3.MaterialTheme\\n'
+    'import androidx.compose.material3.LocalContentColor\\n'
+    'import androidx.compose.foundation.background\\n'
+    'import androidx.compose.foundation.layout.Box\\n'
+    'import androidx.compose.foundation.layout.fillMaxSize\\n'
+    'import androidx.compose.runtime.CompositionLocalProvider\\n'
+    'import androidx.compose.ui.Modifier\\n'
+    'import androidx.compose.ui.graphics.Brush\\n'
+    'import androidx.compose.ui.graphics.Color\\n',
+    "add gradient root imports",
+)
+replace_once(
+    MAIN,
+    '                App(intent?.action, initialJdn, newIntentCount.intValue, ::finish)\\n',
+    '                Box(\\n'
+    '                    Modifier.fillMaxSize().background(\\n'
+    '                        Brush.horizontalGradient(\\n'
+    '                            listOf(Color(0xFF00C6FF), Color(0xFF8E2DE2)),\\n'
+    '                        ),\\n'
+    '                    ),\\n'
+    '                ) {\\n'
+    '                    CompositionLocalProvider(LocalContentColor provides Color.White) {\\n'
+    '                        App(intent?.action, initialJdn, newIntentCount.intValue, ::finish)\\n'
+    '                    }\\n'
+    '                }\\n',
+    "add turquoise-to-purple gradient background",
 )
 
 print("Applied Roozban brand identity:")
