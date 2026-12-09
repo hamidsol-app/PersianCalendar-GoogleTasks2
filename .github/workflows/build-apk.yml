@@ -18,6 +18,7 @@ on:
       - feat/four-team-shift-calendar
     paths:
       - apply-google-tasks-cache.py
+      - apply-google-tasks-create.py
       - apply-roozban-branding.py
       - tasks-google-tasks.patch.gz.b64
       - apply-shift-roster.py
