@@ -583,8 +583,8 @@ replace_once(
 # Add a compact selected-day shift card and a restrained color legend.
 replace_once(
     CALENDAR,
-    "import androidx.compose.foundation.layout.width\n",
-    "import androidx.compose.foundation.layout.width\n"
+    "import androidx.compose.foundation.layout.fillMaxWidth\n",
+    "import androidx.compose.foundation.layout.fillMaxWidth\n"
     "import androidx.compose.foundation.shape.CircleShape\n"
     "import androidx.compose.foundation.shape.RoundedCornerShape\n",
 )
