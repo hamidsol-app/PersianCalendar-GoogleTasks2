@@ -265,7 +265,7 @@ replace_once(
     'import androidx.compose.runtime.CompositionLocalProvider\n'
     'import androidx.compose.ui.Modifier\n'
     'import androidx.compose.ui.graphics.Brush\n'
-    'import androidx.compose.ui.graphics.Color\n',
+    'import androidx.compose.ui.graphics.Color as ComposeColor\n',
 )
 replace_once(
     MAIN,
@@ -273,11 +273,11 @@ replace_once(
     '                Box(\n'
     '                    Modifier.fillMaxSize().background(\n'
     '                        Brush.horizontalGradient(\n'
-    '                            listOf(Color(0xFF00C6FF), Color(0xFF8E2DE2)),\n'
+    '                            listOf(ComposeColor(0xFF00C6FF), ComposeColor(0xFF8E2DE2)),\n'
     '                        ),\n'
     '                    ),\n'
     '                ) {\n'
-    '                    CompositionLocalProvider(LocalContentColor provides Color.White) {\n'
+    '                    CompositionLocalProvider(LocalContentColor provides ComposeColor.White) {\n'
     '                        App(intent?.action, initialJdn, newIntentCount.intValue, ::finish)\n'
     '                    }\n'
     '                }\n',
