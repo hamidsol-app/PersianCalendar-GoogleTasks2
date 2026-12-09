@@ -138,6 +138,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -149,6 +150,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.byagowi.persiancalendar.R
 import com.byagowi.persiancalendar.entities.Calendar as PersianCalendar
@@ -187,14 +189,6 @@ class GoogleTasksInsertActivity : BaseActivity() {
             Jdn(PersianCalendar.GREGORIAN, year, month, day) on mainCalendar,
         )
 
-        val eventTime = if (!allDay && startMillis >= 0L) {
-            val timeFormat = DateFormat.getTimeFormat(this)
-            val start = timeFormat.format(Date(startMillis))
-            if (endMillis > startMillis) {
-                start + " تا " + timeFormat.format(Date(endMillis))
-            } else start
-        } else null
-
         val initialTitle = intent.getStringExtra(CalendarContract.Events.TITLE)
             ?: intent.getStringExtra(Intent.EXTRA_TITLE).orEmpty()
         val description = intent.getStringExtra(CalendarContract.Events.DESCRIPTION).orEmpty()
@@ -206,23 +200,36 @@ class GoogleTasksInsertActivity : BaseActivity() {
 
         setContent {
             AppTheme {
-                GoogleTasksInsertScreen(
-                    initialTitle = initialTitle,
-                    initialNotes = initialNotes,
-                    dueDateIso = dueDateIso,
-                    dateLabel = dateLabel,
-                    eventTime = eventTime,
-                    onCancel = { finish() },
-                    onSaved = {
-                        setResult(Activity.RESULT_OK)
-                        Toast.makeText(
-                            this@GoogleTasksInsertActivity,
-                            "وظیفه در Google Tasks ذخیره شد.",
-                            Toast.LENGTH_LONG,
-                        ).show()
-                        finish()
-                    },
-                )
+                MaterialTheme(
+                    colorScheme = lightColorScheme(
+                        primary = Color(0xFF006B63),
+                        onPrimary = Color.White,
+                        secondary = Color(0xFF8A5A00),
+                        surface = Color(0xFFFFFBF5),
+                        onSurface = Color(0xFF202124),
+                        surfaceVariant = Color(0xFFEDE7DF),
+                        onSurfaceVariant = Color(0xFF50545A),
+                        outline = Color(0xFF747B80),
+                        error = Color(0xFFB3261E),
+                    ),
+                ) {
+                    GoogleTasksInsertScreen(
+                        initialTitle = initialTitle,
+                        initialNotes = initialNotes,
+                        dueDateIso = dueDateIso,
+                        dateLabel = dateLabel,
+                        onCancel = { finish() },
+                        onSaved = {
+                            setResult(Activity.RESULT_OK)
+                            Toast.makeText(
+                                this@GoogleTasksInsertActivity,
+                                "وظیفه در Google Tasks ذخیره شد.",
+                                Toast.LENGTH_LONG,
+                            ).show()
+                            finish()
+                        },
+                    )
+                }
             }
         }
     }
@@ -234,7 +241,6 @@ private fun GoogleTasksInsertScreen(
     initialNotes: String,
     dueDateIso: String,
     dateLabel: String,
-    eventTime: String?,
     onCancel: () -> Unit,
     onSaved: () -> Unit,
 ) {
