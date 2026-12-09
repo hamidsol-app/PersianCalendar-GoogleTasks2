@@ -570,7 +570,7 @@ replace_once(
     '        if (typeface != null) it.typeface = typeface\n'
     '    }\n',
     '    val subscriptHeaderYOffset = diameter * 10 / 40\n'
-    '    val subscriptHeaderGap = diameter * 8 / 40\n'
+    '    val subscriptHeaderGap = diameter * 12 / 40\n'
     '    val subscriptHeaderTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {\n'
     '        it.textAlign = Paint.Align.LEFT\n'
     '        it.textSize = diameter * 8 / 40\n'
