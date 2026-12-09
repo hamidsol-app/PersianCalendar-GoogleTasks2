@@ -14,6 +14,9 @@ on:
       - apply-roozban-branding.py
       - apply-roozban-theme-fix.py
       - apply-roozban-copy-contact.py
+      - assets/roozban-logo.webp.b64.part1
+      - assets/roozban-logo.webp.b64.part2
+      - assets/roozban-logo.webp.b64.part3
       - .github/workflows/build-apk.yml
   push:
     branches:
@@ -26,6 +29,9 @@ on:
       - apply-roozban-branding.py
       - apply-roozban-theme-fix.py
       - apply-roozban-copy-contact.py
+      - assets/roozban-logo.webp.b64.part1
+      - assets/roozban-logo.webp.b64.part2
+      - assets/roozban-logo.webp.b64.part3
       - tasks-google-tasks.patch.gz.b64
       - apply-shift-roster.py
       - google-tasks-weight-import-fix.patch

@@ -1,5 +1,7 @@
 from pathlib import Path
+import base64
 import re
+import shutil
 import sys
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "upstream")
@@ -35,6 +37,42 @@ ABOUT = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/about/Ab
 ICON = "PersianCalendar/src/main/res/mipmap-anydpi-v26/ic_launcher.xml"
 ICON_ROUND = "PersianCalendar/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml"
 THEMED_ICON = "PersianCalendar/src/main/res/drawable/ic_launcher_themed.xml"
+SPLASH_SCREEN = "PersianCalendar/src/main/res/drawable/splash_screen.xml"
+LOGO_DIR = Path(__file__).resolve().parent / "assets"
+LOGO_DEST = "PersianCalendar/src/main/res/drawable-nodpi/ic_roozban_logo.webp"
+
+# Decode the source artwork assembled from versioned base64 chunks in this repository.
+logo_parts = [
+    LOGO_DIR / "roozban-logo.webp.b64.part1",
+    LOGO_DIR / "roozban-logo.webp.b64.part2",
+    LOGO_DIR / "roozban-logo.webp.b64.part3",
+]
+try:
+    encoded_logo = "".join(part.read_text(encoding="ascii").strip() for part in logo_parts)
+    logo_bytes = base64.b64decode(encoded_logo, validate=True)
+except (OSError, ValueError) as error:
+    raise SystemExit(f"Could not read or decode the Roozban logo: {error}") from error
+
+logo_destination = root / LOGO_DEST
+logo_destination.parent.mkdir(parents=True, exist_ok=True)
+logo_destination.write_bytes(logo_bytes)
+
+# Remove upstream density-specific launcher artwork to prevent it overriding the new icon.
+for density in ("mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"):
+    density_dir = root / "PersianCalendar/src/main/res" / f"mipmap-{density}"
+    for icon_name in ("ic_launcher.webp", "ic_launcher_round.webp", "ic_launcher_foreground.webp"):
+        old_icon = density_dir / icon_name
+        if old_icon.exists():
+            old_icon.unlink()
+
+# Legacy Android uses density-independent launcher resources.
+legacy_icons = root / "PersianCalendar/src/main/res/mipmap-nodpi"
+legacy_icons.mkdir(parents=True, exist_ok=True)
+for icon_name in ("ic_launcher.webp", "ic_launcher_round.webp", "ic_launcher_foreground.webp"):
+    (legacy_icons / icon_name).write_bytes(logo_bytes)
+
+# Store/listing artwork uses the same master image.
+(root / "PersianCalendar/src/main/ic_launcher-web.webp").write_bytes(logo_bytes)
 
 # Distinct product identity; legal/open-source attribution screens are untouched.
 def replace_xml_string(relative_path: str, name: str, new_value: str) -> None:
@@ -126,6 +164,42 @@ replace_once(
 
 replace_once(
     APP,
+    'import androidx.compose.foundation.layout.padding\n',
+    'import androidx.compose.foundation.layout.padding\n'
+    'import androidx.compose.foundation.layout.size\n',
+)
+replace_once(
+    APP,
+    'import androidx.compose.ui.unit.dp\n',
+    'import androidx.compose.ui.unit.dp\n'
+    'import androidx.compose.ui.res.painterResource\n',
+)
+replace_once(
+    APP,
+    'import com.byagowi.persiancalendar.PREF_ATHAN_ALARM\n',
+    'import com.byagowi.persiancalendar.R\n'
+    'import com.byagowi.persiancalendar.PREF_ATHAN_ALARM\n',
+)
+replace_once(
+    APP,
+    '                Column(\n'
+    '                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),\n'
+    '                ) {\n'
+    '                    Text(\n',
+    '                Column(\n'
+    '                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),\n'
+    '                ) {\n'
+    '                    Image(\n'
+    '                        painter = painterResource(R.drawable.ic_roozban_logo),\n'
+    '                        contentDescription = "لوگوی روزبان",\n'
+    '                        modifier = Modifier.size(72.dp),\n'
+    '                        contentScale = ContentScale.Fit,\n'
+    '                    )\n'
+    '                    Text(\n',
+)
+
+replace_once(
+    APP,
     'import androidx.compose.foundation.layout.Column\n',
     'import androidx.compose.foundation.layout.Column\n'
     'import androidx.compose.foundation.layout.Row\n',
@@ -159,7 +233,7 @@ replace_once(
     '                        color = MaterialTheme.colorScheme.onSurface,\n'
     '                    )\n'
     '                    Text(\n'
-    '                        "H. S.A.",\n'
+    '                        "H  S  A",\n'
     '                        style = MaterialTheme.typography.bodySmall,\n'
     '                        color = MaterialTheme.colorScheme.onSurfaceVariant,\n'
     '                    )\n'
@@ -176,34 +250,18 @@ replace_once(
 )
 
 foreground = '''<?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path
-        android:fillColor="#FFF9ED"
-        android:pathData="M25,29 L83,29 L83,82 L25,82 Z" />
-    <path
-        android:fillColor="#EAB454"
-        android:pathData="M25,29 L83,29 L83,44 L25,44 Z" />
-    <path
-        android:fillColor="#FFF9ED"
-        android:pathData="M34,18 L40,18 L40,36 L34,36 Z M68,18 L74,18 L74,36 L68,36 Z" />
-    <path
-        android:fillColor="#126B61"
-        android:pathData="M33,51 L43,51 L43,61 L33,61 Z M49,51 L59,51 L59,61 L49,61 Z M65,51 L75,51 L75,61 L65,61 Z M33,67 L43,67 L43,77 L33,77 Z M49,67 L59,67 L59,77 L49,77 Z" />
-    <path
-        android:fillColor="#D99A32"
-        android:pathData="M65,67 L75,67 L75,77 L65,77 Z" />
-</vector>
+<scale xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_roozban_logo"
+    android:scaleWidth="66%"
+    android:scaleHeight="66%"
+    android:gravity="center" />
 '''
 write_new("PersianCalendar/src/main/res/drawable/ic_roozban_foreground.xml", foreground)
 write_new(
     "PersianCalendar/src/main/res/values/roozban_colors.xml",
     '''<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="roozban_launcher_background">#0B4F49</color>
+    <color name="roozban_launcher_background">#083B94</color>
 </resources>
 ''',
 )
@@ -238,7 +296,7 @@ themed = '''<?xml version="1.0" encoding="utf-8"?>
 
 replace_once(
     ABOUT,
-    '        AnimatedVisibility(showMore) { Developers() }\n',
+    '        // Developer-name listing hidden; open-source Licenses remain available.\n',
     '        // Developer-name listing hidden; open-source Licenses remain available.\n',
 )
 
@@ -247,11 +305,18 @@ replace_once(
     '        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">\n'
     '            @drawable/splash_icon_animation\n'
     '        </item>\n',
-    '        <item name="android:windowSplashScreenBackground" tools:targetApi="s">#0B4F49</item>\n'
+    '        <item name="android:windowSplashScreenBackground" tools:targetApi="s">#083B94</item>\n'
     '        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">\n'
-    '            @drawable/ic_roozban_foreground\n'
+    '            @drawable/ic_roozban_logo\n'
     '        </item>\n',
 )
+
+replace_once(
+    SPLASH_SCREEN,
+    'android:drawable="@drawable/splash_icon"',
+    'android:drawable="@drawable/ic_roozban_logo"',
+)
+
 
 
 replace_once(
