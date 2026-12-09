@@ -284,7 +284,7 @@ themed = '''<?xml version="1.0" encoding="utf-8"?>
 
 replace_once(
     ABOUT,
-    '        // Developer-name listing hidden; open-source Licenses remain available.\n',
+    '        AnimatedVisibility(showMore) { Developers() }\n',
     '        // Developer-name listing hidden; open-source Licenses remain available.\n',
 )
 
