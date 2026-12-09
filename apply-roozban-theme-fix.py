@@ -150,7 +150,7 @@ p.write_text(s, encoding="utf-8")
 
 # Correct the exact public-facing initials.
 p = root / app
-s = p.read_text(encoding="utf-8").replace("H. S.A.", "H. S. A.")
+s = p.read_text(encoding="utf-8").replace("H. S.A.", "H  S  A").replace("H. S. A.", "H  S  A")
 p.write_text(s, encoding="utf-8")
 
 print("Restored the original aqua preset; added a distinct gradient preset; fixed contrast and calendar markers.")
