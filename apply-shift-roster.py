@@ -388,13 +388,13 @@ replace_once(
 
 replace_once(
     SETTINGS,
-    '                when (preferences.fourTeamShiftGroup()) {\n'
+    '                anchor + when (preferences.fourTeamShiftGroup()) {\n'
     '                    "B" -> 2\n'
     '                    "C" -> -1\n'
     '                    "D" -> 1\n'
     '                    else -> 0\n'
     '                }\n',
-    '                fourTeamShiftStartOffset(\n'
+    '                anchor + fourTeamShiftStartOffset(\n'
     '                    preferences.fourTeamDayGroup(),\n'
     '                    preferences.fourTeamShiftGroup(),\n'
     '                )\n',
