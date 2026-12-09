@@ -266,7 +266,6 @@ replace_once(
     'import androidx.compose.ui.Modifier\\n'
     'import androidx.compose.ui.graphics.Brush\\n'
     'import androidx.compose.ui.graphics.Color\\n',
-    "add gradient root imports",
 )
 replace_once(
     MAIN,
@@ -282,7 +281,6 @@ replace_once(
     '                        App(intent?.action, initialJdn, newIntentCount.intValue, ::finish)\\n'
     '                    }\\n'
     '                }\\n',
-    "add turquoise-to-purple gradient background",
 )
 
 
