@@ -580,6 +580,59 @@ replace_once(
     '    }\n',
 )
 
+# Add a compact selected-day shift card and a restrained color legend.
+replace_once(
+    CALENDAR,
+    "import androidx.compose.foundation.layout.width\n",
+    "import androidx.compose.foundation.layout.width\n"
+    "import androidx.compose.foundation.shape.CircleShape\n"
+    "import androidx.compose.foundation.shape.RoundedCornerShape\n",
+)
+replace_once(
+    CALENDAR,
+    "private fun ShiftWorkView(shiftWorkTitle: String?, today: Jdn, selectedDay: Jdn) {\n"
+    "    Column {\n",
+    "private fun ShiftWorkView(shiftWorkTitle: String?, today: Jdn, selectedDay: Jdn) {\n"
+    "    Column(\n"
+    "        Modifier\n"
+    "            .fillMaxWidth()\n"
+    "            .padding(horizontal = 12.dp, vertical = 6.dp)\n"
+    "            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(16.dp))\n"
+    "            .padding(horizontal = 14.dp, vertical = 10.dp),\n"
+    "        verticalArrangement = Arrangement.spacedBy(8.dp),\n"
+    "    ) {\n"
+    "        Text(\n"
+    "            \"وضعیت شیفت تاریخ انتخاب‌شده\",\n"
+    "            style = MaterialTheme.typography.labelLarge,\n"
+    "            color = MaterialTheme.colorScheme.onSurfaceVariant,\n"
+    "            modifier = Modifier.fillMaxWidth(),\n"
+    "            textAlign = TextAlign.Center,\n"
+    "        )\n"
+)
+replace_once(
+    CALENDAR,
+    "        val shiftWorkInDaysDistance =\n"
+    "            shiftWorkSettings.getShiftWorksInDaysDistance(today, selectedDay)\n",
+    "        Row(\n"
+    "            modifier = Modifier.fillMaxWidth(),\n"
+    "            horizontalArrangement = Arrangement.SpaceEvenly,\n"
+    "            verticalAlignment = Alignment.CenterVertically,\n"
+    "        ) {\n"
+    "            listOf(\n"
+    "                Triple(\"روزکار\", MaterialTheme.colorScheme.primary, 0),\n"
+    "                Triple(\"شب‌کار\", MaterialTheme.colorScheme.tertiary, 1),\n"
+    "                Triple(\"استراحت\", MaterialTheme.colorScheme.outline, 2),\n"
+    "            ).forEach { (label, color, _) ->\n"
+    "                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {\n"
+    "                    Box(Modifier.size(8.dp).background(color, CircleShape))\n"
+    "                    Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)\n"
+    "                }\n"
+    "            }\n"
+    "        }\n"
+    "        val shiftWorkInDaysDistance =\n"
+    "            shiftWorkSettings.getShiftWorksInDaysDistance(today, selectedDay)\n"
+)
+
 print("Added editable shift-cycle calibration and larger lower-right group subscript.")
 
 print("Applied four-team 12-hour roster with editable reference date/day group and readable subscript.")
