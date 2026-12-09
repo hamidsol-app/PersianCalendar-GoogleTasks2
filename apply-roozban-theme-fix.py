@@ -65,7 +65,7 @@ s = s.replace('        Theme.AQUA -> Color(0xFF1A237E)\n        Theme.MODERN', '
 s = s.replace('            Theme.AQUA -> Color(0xFF00838F)\n', '            Theme.AQUA -> Color(0xFF00838F)\n            Theme.GRADIENT -> Color(0xFF00C6FF)\n', 1)
 s = s.replace('            Theme.AQUA -> Color(0xFF1A237E)\n', '            Theme.AQUA -> Color(0xFF1A237E)\n            Theme.GRADIENT -> Color(0xFF8E2DE2)\n', 1)
 # Holiday, appointment, translucent date discs and selected-day outline.
-s = s.replace('            Theme.AQUA -> Color(0xFF74BBEF)\n', '            Theme.AQUA -> Color(0xFF74BBEF)\n            Theme.GRADIENT -> Color(0xFFB8F3FF)\n', 1)
+s = s.replace('            Theme.AQUA -> Color(0xFF74BBEF)\n', '            Theme.AQUA -> Color(0xFF74BBEF)\n            Theme.GRADIENT -> Color(0xFFFFE66D)\n', 1)
 s = s.replace('        Theme.AQUA -> Color(0xFFFF8A65)\n', '        Theme.AQUA -> Color(0xFFFF8A65)\n        Theme.GRADIENT -> Color(0xFFFFE66D)\n', 1)
 s = s.replace('        Theme.AQUA -> .15f\n', '        Theme.AQUA -> .15f\n        Theme.GRADIENT -> .15f\n', 1)
 # Give date circles a subtle frosted-glass fill on the gradient theme.
