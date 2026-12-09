@@ -29,6 +29,8 @@ EN_STRINGS = "shared/src/androidMain/res/values/strings.xml"
 GLOBAL = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/global/Global.kt"
 APP_THEME = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/theme/AppTheme.kt"
 APP = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/App.kt"
+STYLES = "PersianCalendar/src/main/res/values/styles.xml"
+ABOUT = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/about/AboutScreen.kt"
 ICON = "PersianCalendar/src/main/res/mipmap-anydpi-v26/ic_launcher.xml"
 ICON_ROUND = "PersianCalendar/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml"
 THEMED_ICON = "PersianCalendar/src/main/res/drawable/ic_launcher_themed.xml"
@@ -128,7 +130,7 @@ replace_once(
     APP,
     'import androidx.compose.foundation.layout.padding\n',
     'import androidx.compose.foundation.layout.padding\n'
-    'import androidx.compose.foundation.shape.CircleShape\n',
+    'import androidx.compose.foundation.layout.height\n',
 )
 replace_once(
     APP,
@@ -143,43 +145,30 @@ replace_once(
     '                    Modifier\n'
     '                        .semantics(mergeDescendants = true) { this.hideFromAccessibility() }\n',
     '            ) {\n'
-    '                Row(\n'
-    '                    modifier = Modifier\n'
-    '                        .fillMaxWidth()\n'
-    '                        .padding(horizontal = 20.dp, vertical = 12.dp),\n'
-    '                    verticalAlignment = Alignment.CenterVertically,\n'
+    '                Column(\n'
+    '                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),\n'
     '                ) {\n'
-    '                    Box(\n'
-    '                        modifier = Modifier\n'
-    '                            .clip(CircleShape)\n'
-    '                            .background(MaterialTheme.colorScheme.primary)\n'
-    '                            .padding(horizontal = 10.dp, vertical = 5.dp),\n'
-    '                        contentAlignment = Alignment.Center,\n'
-    '                    ) {\n'
-    '                        Text(\n'
-    '                            "ر",\n'
-    '                            color = MaterialTheme.colorScheme.onPrimary,\n'
-    '                            style = MaterialTheme.typography.titleLarge,\n'
-    '                            fontWeight = FontWeight.Bold,\n'
-    '                        )\n'
-    '                    }\n'
-    '                    Column(Modifier.padding(start = 10.dp)) {\n'
-    '                        Text(\n'
-    '                            "روزبان",\n'
-    '                            style = MaterialTheme.typography.titleMedium,\n'
-    '                            fontWeight = FontWeight.Bold,\n'
-    '                            color = MaterialTheme.colorScheme.onSurface,\n'
-    '                        )\n'
-    '                        Text(\n'
-    '                            "تقویم، شیفت و کارها",\n'
-    '                            style = MaterialTheme.typography.bodySmall,\n'
-    '                            color = MaterialTheme.colorScheme.onSurfaceVariant,\n'
-    '                        )\n'
-    '                    }\n'
+    '                    Text(\n'
+    '                        "روزبان",\n'
+    '                        style = MaterialTheme.typography.titleLarge,\n'
+    '                        fontWeight = FontWeight.Bold,\n'
+    '                        color = MaterialTheme.colorScheme.onSurface,\n'
+    '                    )\n'
+    '                    Text(\n'
+    '                        "سفارشی‌سازی و یکپارچه‌سازی: حمید سلطانی",\n'
+    '                        style = MaterialTheme.typography.bodySmall,\n'
+    '                        color = MaterialTheme.colorScheme.onSurfaceVariant,\n'
+    '                    )\n'
     '                }\n'
     '                Box(\n'
     '                    Modifier\n'
+    '                        .height(48.dp)\n'
     '                        .semantics(mergeDescendants = true) { this.hideFromAccessibility() }\n',
+)
+replace_once(
+    APP,
+    '                    NavigationRailSeasonsPager(now)\n',
+    '',
 )
 
 foreground = '''<?xml version="1.0" encoding="utf-8"?>
@@ -242,6 +231,26 @@ themed = '''<?xml version="1.0" encoding="utf-8"?>
 </vector>
 '''
 (root / THEMED_ICON).write_text(themed, encoding="utf-8")
+
+replace_once(
+    ABOUT,
+    '            "arifpedia" to "Arif Budiman",\n'
+    '        ).map { Triple(it.first, it.second, translateIcon) },\n',
+    '            "arifpedia" to "Arif Budiman",\n'
+    '            "hamidsol-app" to "Hamid Soltani — Roozban customization and integration",\n'
+    '        ).map { Triple(it.first, it.second, translateIcon) },\n',
+)
+
+replace_once(
+    STYLES,
+    '        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">\n'
+    '            @drawable/splash_icon_animation\n'
+    '        </item>\n',
+    '        <item name="android:windowSplashScreenBackground" tools:targetApi="s">#0B4F49</item>\n'
+    '        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">\n'
+    '            @drawable/ic_roozban_foreground\n'
+    '        </item>\n',
+)
 
 print("Applied Roozban brand identity:")
 print("- Persian and English app/widget names")
