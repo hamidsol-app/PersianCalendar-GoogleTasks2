@@ -552,7 +552,7 @@ replace_once(
     '        )\n',
     '        if (subscriptHeader.isNotEmpty() && jdn != null) canvas.drawText(\n'
     '            subscriptHeader,\n'
-    '            dayNumberRight - paints.subscriptHeaderTextPaint.textSize * 0.12f,\n'
+    '            dayNumberRight + paints.subscriptHeaderGap,\n'
     '            dayNumberBaseline + paints.subscriptHeaderYOffset,\n'
     '            paints.subscriptHeaderTextPaint,\n'
     '        )\n',
@@ -568,7 +568,8 @@ replace_once(
     '        if (isWidget) addShadowIfNeeded(it)\n'
     '        if (typeface != null) it.typeface = typeface\n'
     '    }\n',
-    '    val subscriptHeaderYOffset = diameter * 5 / 40\n'
+    '    val subscriptHeaderYOffset = diameter * 7 / 40\n'
+    '    val subscriptHeaderGap = diameter * 3 / 40\n'
     '    val subscriptHeaderTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {\n'
     '        it.textAlign = Paint.Align.LEFT\n'
     '        it.textSize = diameter * 9 / 40\n'
