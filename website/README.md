@@ -6,7 +6,7 @@ Static public homepage and privacy policy for the Roozban Android app.
 - Production branch: website/roozban-ir
 - Root directory: website
 - Build command: (leave empty)
-- Build output directory: /
+- Build output directory: .
 - Custom domain: rooz-ban.ir (and optionally www.rooz-ban.ir)
 
 Files:
