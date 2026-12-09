@@ -308,10 +308,11 @@ private fun GoogleTasksInsertScreen(
             .build()
         authorizationClient.authorize(request)
             .addOnSuccessListener { authorizationResult ->
-                if (authorizationResult.hasResolution()) {
+                val pendingIntent = authorizationResult.pendingIntent
+                if (authorizationResult.hasResolution() && pendingIntent != null) {
                     saving = false
                     authorizationLauncher.launch(
-                        IntentSenderRequest.Builder(authorizationResult.pendingIntent.intentSender).build(),
+                        IntentSenderRequest.Builder(pendingIntent.intentSender).build(),
                     )
                 } else {
                     val token = authorizationResult.accessToken
