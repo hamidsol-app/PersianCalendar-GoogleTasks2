@@ -806,7 +806,6 @@ new_banner_ui = """    val status = GoogleTasksConnectionState.status
         )
     }
 """
-banner_replace(old_banner_ui, new_banner_ui, "compact Google Tasks toolbar indicator")
 replace_once(
     SELECTED_DAY_EVENTS,
     '        GoogleTasksConnectionBanner(Modifier.padding(horizontal = 24.dp, vertical = 8.dp))\n',
