@@ -17,6 +17,8 @@ STORE = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/entities/Go
 BANNER = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/GoogleTasksConnectionBanner.kt"
 CALENDAR = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/CalendarScreen.kt"
 SELECTED_DAY_EVENTS = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/SelectedDayEvents.kt"
+CALENDAR = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/CalendarScreen.kt"
+SELECTED_DAY_EVENTS = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/SelectedDayEvents.kt"
 
 store_source = '''package com.byagowi.persiancalendar.entities
 
@@ -654,6 +656,265 @@ new_banner_ui = """    val status = GoogleTasksConnectionState.status
 banner_replace(old_banner_ui, new_banner_ui, "compact Google Tasks toolbar indicator")
 
 # Keep the selected-day panel uncluttered and put sync beside the search icon.
+replace_once(
+    SELECTED_DAY_EVENTS,
+    '        GoogleTasksConnectionBanner(Modifier.padding(horizontal = 24.dp, vertical = 8.dp))\n',
+    '',
+)
+replace_once(
+    CALENDAR,
+    '            AnimatedVisibility(!isYearView) {\n'
+    '                Menu(\n',
+    '            AnimatedVisibility(!isYearView) {\n'
+    '                GoogleTasksConnectionBanner()\n'
+    '            }\n'
+    '            AnimatedVisibility(!isYearView) {\n'
+    '                Menu(\n',
+)
+
+banner_replace(
+    "import androidx.compose.material3.CircularProgressIndicator\n",
+    "import androidx.compose.material3.CircularProgressIndicator\n"
+    "import androidx.compose.material3.DropdownMenu\n"
+    "import androidx.compose.material3.DropdownMenuItem\n"
+    "import androidx.compose.material3.IconButton\n",
+    "compact sync control imports",
+)
+banner_replace(
+    "import androidx.compose.foundation.layout.fillMaxWidth\n",
+    "import androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.foundation.layout.size\n",
+    "sync spinner size import",
+)
+banner_replace(
+    "import androidx.compose.ui.unit.dp\n",
+    "import androidx.compose.ui.unit.dp\n"
+    "import androidx.compose.ui.semantics.contentDescription\n"
+    "import androidx.compose.ui.semantics.semantics\n",
+    "sync indicator semantics imports",
+)
+
+old_banner_ui = """    val status = GoogleTasksConnectionState.status
+    Card(modifier.fillMaxWidth()) {
+        Column(
+            Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            when (status) {
+                GoogleTasksConnectionStatus.Checking -> Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    CircularProgressIndicator()
+                    Text("در حال بررسی اتصال وظایف گوگل…")
+                }
+
+                GoogleTasksConnectionStatus.Loading -> Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    CircularProgressIndicator()
+                    Text("در حال دریافت وظایف Google Tasks…")
+                }
+
+                GoogleTasksConnectionStatus.NeedsAuthorization -> {
+                    Text("برای نمایش وظایف گوگل در تقویم، حساب Google را متصل کن.")
+                    Button(
+                        onClick = {
+                            val pendingIntent = GoogleTasksConnectionState.pendingIntent
+                            if (pendingIntent != null) {
+                                authorizationLauncher.launch(
+                                    IntentSenderRequest.Builder(pendingIntent.intentSender).build(),
+                                )
+                            } else requestAuthorization()
+                        },
+                        enabled = !busy,
+                    ) { Text("اتصال Google Tasks") }
+                }
+
+                GoogleTasksConnectionStatus.Connected -> Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text(
+                        "__EVENT_COUNT__",
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    TextButton(onClick = { requestAuthorization() }, enabled = !busy) { Text("بروزرسانی") }
+                    TextButton(
+                        onClick = {
+                            val request = RevokeAccessRequest.builder()
+                                .setScopes(listOf(Scope(GOOGLE_TASKS_READ_SCOPE)))
+                                .build()
+                            authorizationClient.revokeAccess(request)
+                                .addOnCompleteListener {
+                                    GoogleTasksEventsStore.clear(context)
+                                    GoogleTasksConnectionState.pendingIntent = null
+                                    GoogleTasksConnectionState.status = GoogleTasksConnectionStatus.NeedsAuthorization
+                                }
+                        },
+                    ) { Text("قطع اتصال") }
+                }
+
+                GoogleTasksConnectionStatus.Offline -> {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(GoogleTasksConnectionState.errorMessage.orEmpty())
+                        Text("آخرین وظایف دریافت‌شده از حافظه گوشی نمایش داده می‌شوند؛ برای دریافت تغییرات جدید اینترنت لازم است.")
+                        GoogleTasksEventsStore.lastSyncedAt?.let { syncedAt ->
+                            Text(
+                                "__SYNC_TIME__",
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Button(
+                                onClick = {
+                                    val pendingIntent = GoogleTasksConnectionState.pendingIntent
+                                    if (pendingIntent != null) {
+                                        authorizationLauncher.launch(
+                                            IntentSenderRequest.Builder(pendingIntent.intentSender).build(),
+                                        )
+                                    } else requestAuthorization()
+                                },
+                                enabled = !busy,
+                            ) { Text("تلاش برای بروزرسانی") }
+                            TextButton(
+                                onClick = {
+                                    val request = RevokeAccessRequest.builder()
+                                        .setScopes(listOf(Scope(GOOGLE_TASKS_READ_SCOPE)))
+                                        .build()
+                                    authorizationClient.revokeAccess(request).addOnCompleteListener {
+                                        GoogleTasksEventsStore.clear(context)
+                                        GoogleTasksConnectionState.pendingIntent = null
+                                        GoogleTasksConnectionState.status = GoogleTasksConnectionStatus.NeedsAuthorization
+                                        GoogleTasksConnectionState.errorMessage = null
+                                    }
+                                },
+                            ) { Text("قطع اتصال") }
+                        }
+                    }
+                }
+
+                GoogleTasksConnectionStatus.Error -> {
+                    Text(GoogleTasksConnectionState.errorMessage.orEmpty())
+                    Button(onClick = { requestAuthorization() }, enabled = !busy) { Text("تلاش مجدد") }
+                }
+            }
+        }
+    }
+"""
+old_banner_ui = old_banner_ui.replace("__EVENT_COUNT__", "وظایف گوگل متصل است ($" + "{GoogleTasksEventsStore.events.size})")
+old_banner_ui = old_banner_ui.replace("__SYNC_TIME__", "آخرین همگام‌سازی: $" + "{DateFormat.getTimeFormat(context).format(Date(syncedAt))}")
+new_banner_ui = """    val status = GoogleTasksConnectionState.status
+    val statusDescription = when (status) {
+        GoogleTasksConnectionStatus.Checking -> "در حال بررسی اتصال Google Tasks"
+        GoogleTasksConnectionStatus.NeedsAuthorization -> "اتصال Google Tasks لازم است"
+        GoogleTasksConnectionStatus.Loading -> "در حال همگام‌سازی Google Tasks"
+        GoogleTasksConnectionStatus.Connected -> "همگام‌سازی موفق؛ Google Tasks متصل است"
+        GoogleTasksConnectionStatus.Offline -> "آفلاین؛ اطلاعات ذخیره‌شده در دسترس است"
+        GoogleTasksConnectionStatus.Error -> "خطا در اتصال Google Tasks"
+    }
+    var menuExpanded by remember { mutableStateOf(false) }
+    val canDisconnect = GoogleTasksEventsStore.hasCachedSnapshot ||
+        status == GoogleTasksConnectionStatus.Connected
+
+    IconButton(
+        onClick = { menuExpanded = true },
+        modifier = modifier.semantics { contentDescription = statusDescription },
+        enabled = status != GoogleTasksConnectionStatus.Loading &&
+            status != GoogleTasksConnectionStatus.Checking,
+    ) {
+        when (status) {
+            GoogleTasksConnectionStatus.Checking,
+            GoogleTasksConnectionStatus.Loading -> CircularProgressIndicator(
+                modifier = Modifier.size(18.dp),
+                strokeWidth = 2.dp,
+            )
+            GoogleTasksConnectionStatus.Connected -> Text(
+                "✓",
+                color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.titleLarge,
+            )
+            GoogleTasksConnectionStatus.Offline,
+            GoogleTasksConnectionStatus.Error -> Text(
+                "!",
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.titleLarge,
+            )
+            GoogleTasksConnectionStatus.NeedsAuthorization -> Text(
+                "↻",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.titleLarge,
+            )
+        }
+    }
+
+    DropdownMenu(
+        expanded = menuExpanded,
+        onDismissRequest = { menuExpanded = false },
+    ) {
+        val statusText = when (status) {
+            GoogleTasksConnectionStatus.Checking -> "در حال بررسی اتصال…"
+            GoogleTasksConnectionStatus.NeedsAuthorization -> "اتصال Google Tasks لازم است"
+            GoogleTasksConnectionStatus.Loading -> "در حال همگام‌سازی…"
+            GoogleTasksConnectionStatus.Connected -> "وظایف گوگل همگام‌سازی شد"
+            GoogleTasksConnectionStatus.Offline -> GoogleTasksConnectionState.errorMessage
+                ?: "آفلاین؛ دادهٔ ذخیره‌شده نمایش داده می‌شود"
+            GoogleTasksConnectionStatus.Error -> GoogleTasksConnectionState.errorMessage
+                ?: "خطا در اتصال Google Tasks"
+        }
+        DropdownMenuItem(
+            text = { Text(statusText) },
+            onClick = { menuExpanded = false },
+            enabled = false,
+        )
+        GoogleTasksEventsStore.lastSyncedAt?.let { syncedAt ->
+            val syncTime = DateFormat.getTimeFormat(context).format(Date(syncedAt))
+            DropdownMenuItem(
+                text = { Text("آخرین همگام‌سازی: $syncTime") },
+                onClick = { menuExpanded = false },
+                enabled = false,
+            )
+        }
+        DropdownMenuItem(
+            text = {
+                Text(
+                    if (status == GoogleTasksConnectionStatus.NeedsAuthorization) {
+                        "اتصال Google Tasks"
+                    } else "به‌روزرسانی"
+                )
+            },
+            onClick = {
+                menuExpanded = false
+                val pendingIntent = GoogleTasksConnectionState.pendingIntent
+                if (pendingIntent != null) {
+                    authorizationLauncher.launch(
+                        IntentSenderRequest.Builder(pendingIntent.intentSender).build(),
+                    )
+                } else requestAuthorization()
+            },
+            enabled = !busy && status != GoogleTasksConnectionStatus.Loading &&
+                status != GoogleTasksConnectionStatus.Checking,
+        )
+        DropdownMenuItem(
+            text = { Text("قطع اتصال") },
+            onClick = {
+                menuExpanded = false
+                val request = RevokeAccessRequest.builder()
+                    .setScopes(listOf(Scope(GOOGLE_TASKS_READ_SCOPE)))
+                    .build()
+                authorizationClient.revokeAccess(request).addOnCompleteListener {
+                    GoogleTasksEventsStore.clear(context)
+                    GoogleTasksConnectionState.pendingIntent = null
+                    GoogleTasksConnectionState.status = GoogleTasksConnectionStatus.NeedsAuthorization
+                    GoogleTasksConnectionState.errorMessage = null
+                }
+            },
+            enabled = canDisconnect && !busy,
+        )
+    }
+"""
+banner_replace(old_banner_ui, new_banner_ui, "compact Google Tasks toolbar indicator")
 replace_once(
     SELECTED_DAY_EVENTS,
     '        GoogleTasksConnectionBanner(Modifier.padding(horizontal = 24.dp, vertical = 8.dp))\n',
