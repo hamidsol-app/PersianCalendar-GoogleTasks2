@@ -285,6 +285,31 @@ replace_once(
     "add turquoise-to-purple gradient background",
 )
 
+
+CALENDAR = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/CalendarScreen.kt"
+replace_once(
+    CALENDAR,
+    'import androidx.compose.material3.TopAppBar\\n',
+    'import androidx.compose.material3.TopAppBar\\n'
+    'import androidx.compose.material3.TopAppBarDefaults\\n',
+)
+replace_once(
+    CALENDAR,
+    'import com.byagowi.persiancalendar.ui.theme.appTopAppBarColors\\n',
+    '',
+)
+replace_once(
+    CALENDAR,
+    '        colors = appTopAppBarColors(),\\n',
+    '        colors = TopAppBarDefaults.topAppBarColors(\\n'
+    '            containerColor = Color.Transparent,\\n'
+    '            scrolledContainerColor = Color.Transparent,\\n'
+    '            titleContentColor = Color.White,\\n'
+    '            navigationIconContentColor = Color.White,\\n'
+    '            actionIconContentColor = Color.White,\\n'
+    '        ),\\n',
+)
+
 print("Applied Roozban brand identity:")
 print("- Persian and English app/widget names")
 print("- teal and warm-gold palette; teal as the fresh-install light theme")
