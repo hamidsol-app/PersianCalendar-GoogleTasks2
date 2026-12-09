@@ -13,6 +13,7 @@ on:
       - apply-google-tasks-display.py
       - apply-roozban-branding.py
       - apply-roozban-theme-fix.py
+      - apply-roozban-copy-contact.py
       - .github/workflows/build-apk.yml
   push:
     branches:
@@ -24,6 +25,7 @@ on:
       - apply-google-tasks-display.py
       - apply-roozban-branding.py
       - apply-roozban-theme-fix.py
+      - apply-roozban-copy-contact.py
       - tasks-google-tasks.patch.gz.b64
       - apply-shift-roster.py
       - google-tasks-weight-import-fix.patch
@@ -60,6 +62,7 @@ jobs:
           python3 "$GITHUB_WORKSPACE/apply-google-tasks-display.py" upstream
           python3 "$GITHUB_WORKSPACE/apply-roozban-branding.py" upstream
           python3 "$GITHUB_WORKSPACE/apply-roozban-theme-fix.py" upstream
+          python3 "$GITHUB_WORKSPACE/apply-roozban-copy-contact.py" upstream
           python3 "$GITHUB_WORKSPACE/apply-shift-roster.py" upstream
           echo "Google Tasks integration, offline cache, compile fix, and four-team shift roster applied."
 
