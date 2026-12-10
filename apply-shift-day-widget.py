@@ -63,7 +63,7 @@ func = '''fun createShiftDayRemoteViews(
     // the handset owner's personal team setting. The known reference is
     // 16 Azar 1405 = team A; daily sequence is A, D, B, C.
     val preferences = context.preferences
-    val anchorJdn = preferences.getJdnOrNull(PREF_SHIFT_GROUP_ANCHOR_JDN) ?: 2461381
+    val anchorJdn = preferences.getJdnOrNull(PREF_SHIFT_GROUP_ANCHOR_JDN) ?: jdn
     val anchorDayGroup = preferences.getString(PREF_SHIFT_GROUP_DAY_GROUP, "A")
         ?.takeIf { it in setOf("A", "B", "C", "D") } ?: "A"
     val dayCycle = listOf("A", "D", "B", "C")
