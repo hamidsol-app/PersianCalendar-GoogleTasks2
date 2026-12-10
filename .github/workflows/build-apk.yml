@@ -8,6 +8,7 @@ on:
       - google-tasks-integration
     paths:
       - apply-shift-roster.py
+      - apply-shift-day-widget.py
       - apply-google-tasks-cache.py
       - apply-google-tasks-create.py
       - apply-google-tasks-display.py
@@ -70,6 +71,7 @@ jobs:
           python3 "$GITHUB_WORKSPACE/apply-roozban-theme-fix.py" upstream
           python3 "$GITHUB_WORKSPACE/apply-roozban-copy-contact.py" upstream
           python3 "$GITHUB_WORKSPACE/apply-shift-roster.py" upstream
+          python3 "$GITHUB_WORKSPACE/apply-shift-day-widget.py" upstream
           echo "Google Tasks integration, offline cache, compile fix, and four-team shift roster applied."
 
       - name: Export generated source for targeted code review
