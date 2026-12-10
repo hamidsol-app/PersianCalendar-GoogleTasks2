@@ -70,15 +70,14 @@ func = '''fun createShiftDayRemoteViews(
     val anchorIndex = dayCycle.indexOf(anchorDayGroup).coerceAtLeast(0)
     val dayOffset = ((jdn - anchorJdn) % 4 + 4) % 4
     val group = dayCycle[(anchorIndex + dayOffset) % dayCycle.size]
-    val shiftLabel = android.text.SpannableString(group).apply {
-        setSpan(android.text.style.SubscriptSpan(), 0, length, 0)
-        setSpan(android.text.style.RelativeSizeSpan(0.7f), 0, length, 0)
-    }
-    remoteViews.setTextViewText(R.id.shift_day_group, shiftLabel)
+    // Keep the shift letter as a separate, small TextView. SubscriptSpan
+    // clips badly in launcher RemoteViews because its baseline exceeds the
+    // measured TextView bounds.
+    remoteViews.setTextViewText(R.id.shift_day_group, group)
     remoteViews.setViewVisibility(R.id.shift_day_group, View.VISIBLE)
     remoteViews.setTextViewTextSizeDp(R.id.shift_day_number, 38f)
     remoteViews.setTextViewTextSizeDp(R.id.shift_day_month, 15f)
-    remoteViews.setTextViewTextSizeDp(R.id.shift_day_group, 18f)
+    remoteViews.setTextViewTextSizeDp(R.id.shift_day_group, 12f)
     remoteViews.setOnClickPendingIntent(
         R.id.widget_shift_day_root, context.launchAppPendingIntent(),
     )
@@ -129,13 +128,30 @@ layout = '''<?xml version="1.0" encoding="utf-8"?>
         android:gravity="center"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/shift_day_number"
-            style="@style/WidgetTextStyle"
-            android:layout_width="match_parent"
+        <LinearLayout
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:maxLines="1" />
+            android:gravity="bottom|center_horizontal"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/shift_day_number"
+                style="@style/WidgetTextStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:maxLines="1" />
+
+            <TextView
+                android:id="@+id/shift_day_group"
+                style="@style/WidgetTextStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:paddingBottom="4dp"
+                android:gravity="center"
+                android:maxLines="1" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/shift_day_month"
@@ -143,15 +159,6 @@ layout = '''<?xml version="1.0" encoding="utf-8"?>
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:maxLines="1" />
-
-        <TextView
-            android:id="@+id/shift_day_group"
-            style="@style/WidgetTextStyle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:includeFontPadding="false"
             android:maxLines="1" />
     </LinearLayout>
 </FrameLayout>
@@ -166,6 +173,7 @@ provider = '''<?xml version="1.0" encoding="utf-8"?>
     android:targetCellHeight="1"
     android:updatePeriodMillis="600000"
     android:widgetCategory="home_screen"
+    android:configure="com.byagowi.persiancalendar.ui.settings.widgetnotification.Widget1x1ConfigurationActivity"
     android:widgetFeatures="reconfigurable|configuration_optional" />
 '''
 (root / "PersianCalendar/src/main/res/layout/widget_shift_day.xml").write_text(layout, encoding="utf-8")
