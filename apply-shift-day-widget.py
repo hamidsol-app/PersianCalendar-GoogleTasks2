@@ -82,7 +82,7 @@ receiver = '''        <receiver
             android:name=".WidgetShiftDay"
             android:exported="false"
             android:icon="@mipmap/ic_launcher"
-            android:label="@string/widget_mini_name">
+            android:label="تاریخ و شیفت">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
