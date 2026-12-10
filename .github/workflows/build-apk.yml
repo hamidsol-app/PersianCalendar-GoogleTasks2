@@ -36,6 +36,7 @@ on:
       - assets/roozban-logo.webp.b64.part3
       - tasks-google-tasks.patch.gz.b64
       - apply-shift-roster.py
+      - apply-shift-day-widget.py
       - google-tasks-weight-import-fix.patch
       - .github/workflows/build-apk.yml
 
