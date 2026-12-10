@@ -12,6 +12,7 @@ def replace_once(path, old, new):
     p.write_text(s.replace(old, new, 1), encoding="utf-8")
 
 # A dedicated 1x1 widget; it reuses the app's configured four-team roster.
+# Its unique launcher label prevents confusion with the original date-only widget.
 widget_provider = "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/WidgetProviders.kt"
 replace_once(
     widget_provider,
