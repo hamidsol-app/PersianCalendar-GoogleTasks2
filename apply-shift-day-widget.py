@@ -70,11 +70,15 @@ func = '''fun createShiftDayRemoteViews(
     val anchorIndex = dayCycle.indexOf(anchorDayGroup).coerceAtLeast(0)
     val dayOffset = ((jdn - anchorJdn) % 4 + 4) % 4
     val group = dayCycle[(anchorIndex + dayOffset) % dayCycle.size]
-    remoteViews.setTextViewText(R.id.shift_day_group, group)
+    val shiftLabel = android.text.SpannableString(group).apply {
+        setSpan(android.text.style.SubscriptSpan(), 0, length, 0)
+        setSpan(android.text.style.RelativeSizeSpan(0.7f), 0, length, 0)
+    }
+    remoteViews.setTextViewText(R.id.shift_day_group, shiftLabel)
     remoteViews.setViewVisibility(R.id.shift_day_group, View.VISIBLE)
     remoteViews.setTextViewTextSizeDp(R.id.shift_day_number, 38f)
     remoteViews.setTextViewTextSizeDp(R.id.shift_day_month, 15f)
-    remoteViews.setTextViewTextSizeDp(R.id.shift_day_group, 25f)
+    remoteViews.setTextViewTextSizeDp(R.id.shift_day_group, 18f)
     remoteViews.setOnClickPendingIntent(
         R.id.widget_shift_day_root, context.launchAppPendingIntent(),
     )
