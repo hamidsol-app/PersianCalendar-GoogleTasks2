@@ -59,13 +59,19 @@ func = '''fun createShiftDayRemoteViews(
     )
     remoteViews.setTextViewText(R.id.shift_day_number, numeral.format(date.dayOfMonth))
     remoteViews.setTextViewText(R.id.shift_day_month, date.monthName)
-    // The group letter is deliberately prominent, positioned below the date like a subscript.
-    val group = shiftWorkSettings.workTitle(jdn, abbreviated = true).orEmpty()
-        .takeIf { it in setOf("A", "B", "C", "D") }.orEmpty()
+    // Show the team assigned to the DAY shift on this date, regardless of
+    // the handset owner's personal team setting. The known reference is
+    // 16 Azar 1405 = team A; daily sequence is A, D, B, C.
+    val preferences = context.preferences
+    val anchorJdn = preferences.getJdnOrNull(PREF_SHIFT_GROUP_ANCHOR_JDN) ?: 2461381
+    val anchorDayGroup = preferences.getString(PREF_SHIFT_GROUP_DAY_GROUP, "A")
+        ?.takeIf { it in setOf("A", "B", "C", "D") } ?: "A"
+    val dayCycle = listOf("A", "D", "B", "C")
+    val anchorIndex = dayCycle.indexOf(anchorDayGroup).coerceAtLeast(0)
+    val dayOffset = ((jdn - anchorJdn) % 4 + 4) % 4
+    val group = dayCycle[(anchorIndex + dayOffset) % dayCycle.size]
     remoteViews.setTextViewText(R.id.shift_day_group, group)
-    remoteViews.setViewVisibility(
-        R.id.shift_day_group, if (group.isEmpty()) View.GONE else View.VISIBLE,
-    )
+    remoteViews.setViewVisibility(R.id.shift_day_group, View.VISIBLE)
     remoteViews.setTextViewTextSizeDp(R.id.shift_day_number, 38f)
     remoteViews.setTextViewTextSizeDp(R.id.shift_day_month, 15f)
     remoteViews.setTextViewTextSizeDp(R.id.shift_day_group, 25f)
