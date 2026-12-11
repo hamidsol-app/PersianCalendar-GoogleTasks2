@@ -1,5 +1,6 @@
 name: Build Persian Calendar + Google Tasks APK
 
+# CI also builds the shift-roster draft before it is merged.
 on:
   workflow_dispatch:
   pull_request:
@@ -7,12 +8,39 @@ on:
       - google-tasks-integration
     paths:
       - apply-shift-roster.py
+      - apply-shift-day-widget.py
+      - apply-google-tasks-cache.py
+      - apply-google-tasks-create.py
+      - apply-google-tasks-display.py
+      - apply-roozban-branding.py
+      - apply-roozban-theme-fix.py
+      - apply-roozban-copy-contact.py
+      - apply-roozban-first-launch-message.py
+      - COPYING
+      - UPSTREAM-NOTICES.md
+      - README.md
+      - assets/roozban-logo.webp.b64.part1
+      - assets/roozban-logo.webp.b64.part2
+      - assets/roozban-logo.webp.b64.part3
       - .github/workflows/build-apk.yml
   push:
     branches:
       - google-tasks-integration
+      - feat/four-team-shift-calendar
     paths:
+      - apply-google-tasks-cache.py
+      - apply-google-tasks-create.py
+      - apply-google-tasks-display.py
+      - apply-roozban-branding.py
+      - apply-roozban-theme-fix.py
+      - apply-roozban-copy-contact.py
+      - apply-roozban-first-launch-message.py
+      - assets/roozban-logo.webp.b64.part1
+      - assets/roozban-logo.webp.b64.part2
+      - assets/roozban-logo.webp.b64.part3
       - tasks-google-tasks.patch.gz.b64
+      - apply-shift-roster.py
+      - apply-shift-day-widget.py
       - google-tasks-weight-import-fix.patch
       - .github/workflows/build-apk.yml
 
@@ -42,7 +70,52 @@ jobs:
           git -C upstream apply "$RUNNER_TEMP/tasks-google-tasks.patch"
           git -C upstream apply --check "$GITHUB_WORKSPACE/google-tasks-weight-import-fix.patch"
           git -C upstream apply "$GITHUB_WORKSPACE/google-tasks-weight-import-fix.patch"
-          echo "Integration and follow-up compile fix applied."
+          python3 "$GITHUB_WORKSPACE/apply-google-tasks-cache.py" upstream
+          python3 "$GITHUB_WORKSPACE/apply-google-tasks-create.py" upstream
+          python3 "$GITHUB_WORKSPACE/apply-google-tasks-display.py" upstream
+          python3 "$GITHUB_WORKSPACE/apply-roozban-branding.py" upstream
+          python3 "$GITHUB_WORKSPACE/apply-roozban-theme-fix.py" upstream
+          python3 "$GITHUB_WORKSPACE/apply-roozban-copy-contact.py" upstream
+          python3 "$GITHUB_WORKSPACE/apply-roozban-first-launch-message.py" upstream
+          python3 "$GITHUB_WORKSPACE/apply-shift-roster.py" upstream
+          python3 "$GITHUB_WORKSPACE/apply-shift-day-widget.py" upstream
+          echo "Google Tasks integration, offline cache, compile fix, and four-team shift roster applied."
+
+      - name: Export generated source for targeted code review
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/roozban-source"
+          for file in \
+            upstream/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/GoogleTasksConnectionBanner.kt \
+            upstream/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/calendar/CalendarScreen.kt \
+            upstream/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/MainActivity.kt \
+            upstream/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/App.kt \
+            upstream/PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/about/AboutScreen.kt \
+            upstream/PersianCalendar/src/main/res/values/styles.xml
+          do
+            if test -f "$file"; then cp "$file" "$RUNNER_TEMP/roozban-source/$(basename "$file")"; fi
+          done
+          find upstream/PersianCalendar/src/main/kotlin -type f \( -iname "*GoogleTasks*.kt" -o -iname "*Task*.kt" \) -print0 | while IFS= read -r -d "" file; do
+            cp "$file" "$RUNNER_TEMP/roozban-source/$(basename "$file")"
+          done
+          (cd "$RUNNER_TEMP/roozban-source" && zip -q "$RUNNER_TEMP/roozban-generated-source.zip" ./*)
+          for file in upstream/PersianCalendar/src/main/AndroidManifest.xml upstream/PersianCalendar/src/main/res/drawable/splash_icon_animation.xml upstream/PersianCalendar/src/main/res/drawable/splash_screen.xml upstream/PersianCalendar/src/main/res/values-v31/styles.xml; do
+            if test -f "$file"; then cp "$file" "$RUNNER_TEMP/roozban-source/$(basename "$file")"; fi
+          done
+          grep -R -l "GoogleTasksConnectionBanner" upstream --include="*.kt" > "$RUNNER_TEMP/roozban-source/google-tasks-callers.txt" || true
+          while IFS= read -r file; do
+            if test -f "$file"; then cp "$file" "$RUNNER_TEMP/roozban-source/caller-$(basename "$file")"; fi
+          done < "$RUNNER_TEMP/roozban-source/google-tasks-callers.txt"
+          (cd "$RUNNER_TEMP/roozban-source" && zip -q -u "$RUNNER_TEMP/roozban-generated-source.zip" ./*)
+
+      - name: Upload generated source for targeted code review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roozban-generated-source-review
+          path: ${{ runner.temp }}/roozban-generated-source.zip
+          if-no-files-found: warn
+          retention-days: 1
 
       - name: Set up Java 21
         uses: actions/setup-java@v4
@@ -165,6 +238,40 @@ jobs:
           echo "Verified package: $PACKAGE_ID"
           echo "Verified release signing certificate SHA-1: $CERT_SHA1"
 
+      - name: Package GPL corresponding source and publication bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/roozban-publication"
+          cp "$GITHUB_WORKSPACE/README.md" upstream/ROOZBAN-README.md
+          cp "$GITHUB_WORKSPACE/UPSTREAM-NOTICES.md" upstream/ROOZBAN-MODIFICATIONS.md
+          cp "$GITHUB_WORKSPACE/COPYING" upstream/COPYING
+          tar \
+            --exclude-vcs \
+            --exclude='*/build' --exclude='*/build/*' \
+            --exclude='./.gradle' --exclude='./.gradle/*' \
+            --exclude='*/.gradle' --exclude='*/.gradle/*' \
+            --exclude='*/.kotlin' --exclude='*/.kotlin/*' \
+            -czf "$RUNNER_TEMP/roozban-publication/Roozban-Corresponding-Source.tar.gz" \
+            -C upstream .
+          RELEASE_APK=$(find upstream/PersianCalendar/build/outputs/apk/release -name '*.apk' -print -quit)
+          test -n "$RELEASE_APK"
+          cp "$RELEASE_APK" "$RUNNER_TEMP/roozban-publication/Roozban-release-signed.apk"
+          cp "$GITHUB_WORKSPACE/COPYING" "$RUNNER_TEMP/roozban-publication/COPYING"
+          cp "$GITHUB_WORKSPACE/UPSTREAM-NOTICES.md" "$RUNNER_TEMP/roozban-publication/UPSTREAM-NOTICES.md"
+          cp "$GITHUB_WORKSPACE/README.md" "$RUNNER_TEMP/roozban-publication/README-ROOZBAN.md"
+          cat > "$RUNNER_TEMP/roozban-publication/INSTALL.txt" <<'EOF'
+          Roozban publication bundle
+          --------------------------
+          Roozban-release-signed.apk: permanently signed Android package.
+          Roozban-Corresponding-Source.tar.gz: complete generated source for this build.
+          COPYING: GNU GPL version 3 license text.
+          UPSTREAM-NOTICES.md: upstream attribution and modifications notice.
+          README-ROOZBAN.md: project and build information.
+          The APK and source archive in this bundle are produced from the same workflow run.
+          EOF
+          (cd "$RUNNER_TEMP/roozban-publication" && zip -q -9 "$RUNNER_TEMP/Roozban-publication-bundle.zip" ./*)
+
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
@@ -178,5 +285,21 @@ jobs:
         with:
           name: PersianCalendarTasks-release-signed
           path: upstream/PersianCalendar/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload GPL corresponding source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: Roozban-Corresponding-Source
+          path: ${{ runner.temp }}/roozban-publication/Roozban-Corresponding-Source.tar.gz
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload complete publication bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Roozban-Publication-Bundle
+          path: ${{ runner.temp }}/Roozban-publication-bundle.zip
           if-no-files-found: error
           retention-days: 90
