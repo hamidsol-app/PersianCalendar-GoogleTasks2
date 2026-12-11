@@ -97,7 +97,9 @@ object GoogleTasksEventsStore {
             return
         }
 
-        events = restored
+        // Task IDs are unique within a Google Tasks list; use the pair to avoid
+        // duplicate rows without hiding same-title tasks from different lists.
+        events = restored.distinctBy { it.taskListTitle to it.taskId }
         hasCachedSnapshot = true
         lastSyncedAt = preferences.getLong(GOOGLE_TASKS_CACHE_SYNC_KEY, 0L).takeIf { it > 0L }
         isUsingCachedSnapshot = true
@@ -107,7 +109,9 @@ object GoogleTasksEventsStore {
     fun replace(context: Context, newEvents: List<CalendarEvent.GoogleTaskCalendarEvent>) {
         val now = System.currentTimeMillis()
         val array = JSONArray()
-        newEvents.forEach { event ->
+        // Replace with one row per Google Tasks list/task ID pair.
+        val uniqueEvents = newEvents.distinctBy { it.taskListTitle to it.taskId }
+        uniqueEvents.forEach { event ->
             array.put(
                 JSONObject()
                     .put("title", event.title)
@@ -129,7 +133,7 @@ object GoogleTasksEventsStore {
             .putLong(GOOGLE_TASKS_CACHE_SYNC_KEY, now)
             .apply()
 
-        events = newEvents
+        events = uniqueEvents
         hasCachedSnapshot = true
         lastSyncedAt = now
         isUsingCachedSnapshot = false
