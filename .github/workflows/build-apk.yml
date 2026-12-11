@@ -16,6 +16,7 @@ on:
       - apply-roozban-branding.py
       - apply-roozban-theme-fix.py
       - apply-roozban-copy-contact.py
+      - apply-roozban-first-launch-message.py
       - assets/roozban-logo.webp.b64.part1
       - assets/roozban-logo.webp.b64.part2
       - assets/roozban-logo.webp.b64.part3
@@ -31,6 +32,7 @@ on:
       - apply-roozban-branding.py
       - apply-roozban-theme-fix.py
       - apply-roozban-copy-contact.py
+      - apply-roozban-first-launch-message.py
       - assets/roozban-logo.webp.b64.part1
       - assets/roozban-logo.webp.b64.part2
       - assets/roozban-logo.webp.b64.part3
@@ -72,6 +74,7 @@ jobs:
           python3 "$GITHUB_WORKSPACE/apply-roozban-branding.py" upstream
           python3 "$GITHUB_WORKSPACE/apply-roozban-theme-fix.py" upstream
           python3 "$GITHUB_WORKSPACE/apply-roozban-copy-contact.py" upstream
+          python3 "$GITHUB_WORKSPACE/apply-roozban-first-launch-message.py" upstream
           python3 "$GITHUB_WORKSPACE/apply-shift-roster.py" upstream
           python3 "$GITHUB_WORKSPACE/apply-shift-day-widget.py" upstream
           echo "Google Tasks integration, offline cache, compile fix, and four-team shift roster applied."
