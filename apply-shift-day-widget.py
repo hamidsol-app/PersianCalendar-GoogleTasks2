@@ -28,6 +28,16 @@ replace_once(
 )
 replace_once(
     update_utils,
+    "import android.app.PendingIntent\n",
+    "import android.app.AlarmManager\nimport android.app.PendingIntent\n",
+)
+replace_once(
+    update_utils,
+    "import java.util.Date\n",
+    "import java.util.Calendar as JavaCalendar\nimport java.util.Date\n",
+)
+replace_once(
+    update_utils,
     "        updateFromRemoteViews<Widget1x1>(context, now) { size, widgetId ->\n"
     "            create1x1RemoteViews(context, size, date, preferences, widgetId)\n"
     "        }\n",
@@ -39,7 +49,53 @@ replace_once(
     "        }\n",
 )
 anchor = "fun create1x1RemoteViews(\n"
-func = '''fun createShiftDayRemoteViews(
+func = '''private const val SHIFT_DAY_WIDGET_REFRESH_ACTION =
+    "com.byagowi.persiancalendar.action.SHIFT_DAY_WIDGET_REFRESH"
+private const val SHIFT_DAY_WIDGET_REFRESH_REQUEST_CODE = 40719
+
+private fun scheduleNextShiftDayWidgetRefresh(context: Context) {
+    val alarmManager = context.getSystemService<AlarmManager>() ?: return
+    val now = JavaCalendar.getInstance()
+    val next = JavaCalendar.getInstance(now.timeZone).apply {
+        timeInMillis = now.timeInMillis
+        set(JavaCalendar.SECOND, 0)
+        set(JavaCalendar.MILLISECOND, 0)
+        when {
+            now.get(JavaCalendar.HOUR_OF_DAY) < 7 ->
+                set(JavaCalendar.HOUR_OF_DAY, 7)
+            now.get(JavaCalendar.HOUR_OF_DAY) < 19 ->
+                set(JavaCalendar.HOUR_OF_DAY, 19)
+            else -> {
+                add(JavaCalendar.DAY_OF_YEAR, 1)
+                set(JavaCalendar.HOUR_OF_DAY, 7)
+            }
+        }
+    }
+    val refreshIntent = Intent(context, WidgetShiftDay::class.java).apply {
+        action = SHIFT_DAY_WIDGET_REFRESH_ACTION
+    }
+    val pendingIntent = PendingIntent.getBroadcast(
+        context,
+        SHIFT_DAY_WIDGET_REFRESH_REQUEST_CODE,
+        refreshIntent,
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+    when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            alarmManager.canScheduleExactAlarms() ->
+            alarmManager.setExactAndAllowWhileIdle(
+                AlarmManager.RTC_WAKEUP, next.timeInMillis, pendingIntent,
+            )
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ->
+            alarmManager.setAndAllowWhileIdle(
+                AlarmManager.RTC_WAKEUP, next.timeInMillis, pendingIntent,
+            )
+        else ->
+            alarmManager.set(AlarmManager.RTC_WAKEUP, next.timeInMillis, pendingIntent)
+    }
+}
+
+fun createShiftDayRemoteViews(
     context: Context,
     size: DpSize?,
     jdn: Jdn,
@@ -63,13 +119,21 @@ func = '''fun createShiftDayRemoteViews(
     // the handset owner's personal team setting. The known reference is
     // 16 Azar 1405 = team A; daily sequence is A, D, B, C.
     val preferences = context.preferences
-    val anchorJdn = preferences.getJdnOrNull(PREF_SHIFT_GROUP_ANCHOR_JDN) ?: jdn
+    val hourOfDay = JavaCalendar.getInstance().get(JavaCalendar.HOUR_OF_DAY)
+    val isNightShift = hourOfDay < 7 || hourOfDay >= 19
+    // Before 07:00, the active night shift belongs to the previous roster date.
+    // The displayed calendar date itself remains today's date.
+    val shiftStartJdn = if (isNightShift && hourOfDay < 7) jdn - 1 else jdn
+    val anchorJdn = preferences.getJdnOrNull(PREF_SHIFT_GROUP_ANCHOR_JDN)
+        ?: Jdn(Calendar.SHAMSI, 1405, 9, 16)
     val anchorDayGroup = preferences.getString(PREF_SHIFT_GROUP_DAY_GROUP, "A")
         ?.takeIf { it in setOf("A", "B", "C", "D") } ?: "A"
     val dayCycle = listOf("A", "D", "B", "C")
+    val nightCycle = listOf("C", "A", "D", "B")
     val anchorIndex = dayCycle.indexOf(anchorDayGroup).coerceAtLeast(0)
-    val dayOffset = ((jdn - anchorJdn) % 4 + 4) % 4
-    val group = dayCycle[(anchorIndex + dayOffset) % dayCycle.size]
+    val shiftDayOffset = ((shiftStartJdn - anchorJdn) % 4 + 4) % 4
+    val activeCycle = if (isNightShift) nightCycle else dayCycle
+    val group = activeCycle[(anchorIndex + shiftDayOffset) % activeCycle.size]
     // Keep the shift letter as a separate, small TextView. SubscriptSpan
     // clips badly in launcher RemoteViews because its baseline exceeds the
     // measured TextView bounds.
@@ -81,6 +145,7 @@ func = '''fun createShiftDayRemoteViews(
     remoteViews.setOnClickPendingIntent(
         R.id.widget_shift_day_root, context.launchAppPendingIntent(),
     )
+    scheduleNextShiftDayWidgetRefresh(context)
     return remoteViews
 }
 
@@ -95,6 +160,12 @@ receiver = '''        <receiver
             android:label="تاریخ و شیفت">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.byagowi.persiancalendar.action.SHIFT_DAY_WIDGET_REFRESH" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -171,7 +242,7 @@ provider = '''<?xml version="1.0" encoding="utf-8"?>
     android:resizeMode="horizontal|vertical"
     android:targetCellWidth="1"
     android:targetCellHeight="1"
-    android:updatePeriodMillis="600000"
+    android:updatePeriodMillis="1800000"
     android:widgetCategory="home_screen"
     android:configure="com.byagowi.persiancalendar.ui.settings.widgetnotification.Widget1x1ConfigurationActivity"
     android:widgetFeatures="reconfigurable|configuration_optional" />
