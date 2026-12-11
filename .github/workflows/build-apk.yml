@@ -12,6 +12,7 @@ on:
       - apply-google-tasks-cache.py
       - apply-google-tasks-create.py
       - apply-google-tasks-display.py
+      - apply-google-tasks-duplicate-content.py
       - apply-roozban-branding.py
       - apply-roozban-theme-fix.py
       - apply-roozban-copy-contact.py
@@ -31,6 +32,7 @@ on:
       - apply-google-tasks-cache.py
       - apply-google-tasks-create.py
       - apply-google-tasks-display.py
+      - apply-google-tasks-duplicate-content.py
       - apply-roozban-branding.py
       - apply-roozban-theme-fix.py
       - apply-roozban-copy-contact.py
@@ -73,6 +75,7 @@ jobs:
           python3 "$GITHUB_WORKSPACE/apply-google-tasks-cache.py" upstream
           python3 "$GITHUB_WORKSPACE/apply-google-tasks-create.py" upstream
           python3 "$GITHUB_WORKSPACE/apply-google-tasks-display.py" upstream
+          python3 "$GITHUB_WORKSPACE/apply-google-tasks-duplicate-content.py" upstream
           python3 "$GITHUB_WORKSPACE/apply-roozban-branding.py" upstream
           python3 "$GITHUB_WORKSPACE/apply-roozban-theme-fix.py" upstream
           python3 "$GITHUB_WORKSPACE/apply-roozban-copy-contact.py" upstream
