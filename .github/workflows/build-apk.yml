@@ -9,7 +9,6 @@ on:
     paths:
       - apply-shift-roster.py
       - apply-shift-day-widget.py
-      - apply-shift-day-widget.py
       - apply-google-tasks-cache.py
       - apply-google-tasks-create.py
       - apply-google-tasks-display.py
