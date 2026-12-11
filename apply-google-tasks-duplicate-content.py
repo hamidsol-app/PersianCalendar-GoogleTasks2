@@ -20,16 +20,12 @@ anchor = """    /** Restore the last successful response before attempting a net
 helper = """    /**
      * The calendar is a date/title view, not a task-list view. Google can expose
      * visually identical copies from separate task lists with different IDs.
-     * Keep one visible row for the same normalized title, due date and status.
+     * Keep one visible row for the same normalized title and due date. The same title on another date remains visible.
      */
     private fun deduplicateForCalendar(
         source: List<CalendarEvent.GoogleTaskCalendarEvent>,
     ): List<CalendarEvent.GoogleTaskCalendarEvent> = source.distinctBy { event ->
-        Triple(
-            event.title.trim().replace(Regex("\\\\s+"), " ").lowercase(),
-            event.date,
-            event.isCompleted,
-        )
+        event.title.trim().replace(Regex("\\\\s+"), " ").lowercase() to event.date
     }
 
 """
@@ -72,5 +68,5 @@ source = source.replace(
 )
 week.write_text(source, encoding="utf-8")
 
-print("Applied calendar-level semantic deduplication for identical title/date/status rows.")
+print("Applied calendar-level deduplication for identical normalized title/date rows; identical titles on different dates remain visible.")
 print("Removed the second Google Tasks append from WeekScreen; EventsRepository already supplies them.")
