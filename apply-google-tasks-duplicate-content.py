@@ -67,7 +67,7 @@ replace_once(week, old_week_block, new_week_block, "duplicate WeekScreen task in
 
 source = week.read_text(encoding="utf-8")
 source = source.replace(
-    "import com.byagowi.persiancalendar.entities.GoogleTasksEventsStore\\n",
+    "import com.byagowi.persiancalendar.entities.GoogleTasksEventsStore\n",
     "",
 )
 week.write_text(source, encoding="utf-8")
