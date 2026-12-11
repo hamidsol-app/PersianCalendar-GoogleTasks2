@@ -77,6 +77,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -219,8 +220,8 @@ private fun inspectCalendarProvider(
 
         val matchedTaskCount = matches.values.map { it.taskListTitle to it.taskId }.distinct().size
         buildString {
-            appendLine("تسک‌های تاریخ‌دار بررسی‌شده: \${uniqueTasks.size}")
-            appendLine("ردیف‌های رویداد قابل‌خواندن از Android Calendar Provider: \${providerRows.size}")
+            appendLine("تسک‌های تاریخ‌دار بررسی‌شده: ${uniqueTasks.size}")
+            appendLine("ردیف‌های رویداد قابل‌خواندن از Android Calendar Provider: ${providerRows.size}")
             appendLine("تسک‌های دارای تطابق عنوان و تاریخ: $matchedTaskCount")
             if (matches.isEmpty()) {
                 appendLine()
@@ -237,17 +238,17 @@ private fun inspectCalendarProvider(
                         val status = if (match.isCompleted) "تکمیل‌شده" else "باز"
                         val dateNote = when (match.dayOffset) {
                             0 -> "تاریخ یکسان"
-                            else -> "اختلاف \${kotlin.math.abs(match.dayOffset)} روز"
+                            else -> "اختلاف ${kotlin.math.abs(match.dayOffset)} روز"
                         }
-                        appendLine("• \${match.title} — $status؛ \${match.taskDate} / \${match.providerDate}؛ $dateNote؛ تقویم \${match.calendarId}")
+                        appendLine("• ${match.title} — $status؛ ${match.taskDate} / ${match.providerDate}؛ $dateNote؛ تقویم ${match.calendarId}")
                     }
                 append("وجود این تطابق‌ها نشان می‌دهد حداقل بخشی از تسک‌ها به‌صورت ردیف رویداد در تقویم اندروید نیز قابل‌خواندن‌اند؛ تعداد تطابق‌ها را با کل تسک‌ها مقایسه کنید.")
             }
         }
     } catch (error: SecurityException) {
-        "اندروید اجازه خواندن داده‌های تقویم را نداد (SecurityException).\nجزئیات: \${error.message ?: "بدون توضیح"}"
+        "اندروید اجازه خواندن داده‌های تقویم را نداد (SecurityException).\nجزئیات: ${error.message ?: "بدون توضیح"}"
     } catch (error: Exception) {
-        "خواندن Calendar Provider با خطا روبه‌رو شد.\n\${error.javaClass.simpleName}: \${error.message ?: "بدون توضیح"}"
+        "خواندن Calendar Provider با خطا روبه‌رو شد.\n${error.javaClass.simpleName}: ${error.message ?: "بدون توضیح"}"
     }
 }
 
