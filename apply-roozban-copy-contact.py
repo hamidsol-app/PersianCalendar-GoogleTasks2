@@ -20,8 +20,8 @@ fa.write_text(updated, encoding="utf-8")
 utils = root / "PersianCalendar/src/main/kotlin/com/byagowi/persiancalendar/ui/about/Utils.kt"
 source = utils.read_text(encoding="utf-8")
 old = 'val email = "persian-calendar-admin@googlegroups.com"'
-new = 'val email = "66hamid@gmail.com"'
 if source.count(old) != 1:
-    raise SystemExit("Could not locate the existing About email recipient")
-utils.write_text(source.replace(old, new, 1), encoding="utf-8")
-print("Updated the personal-calendar explanation and About email recipient.")
+    raise SystemExit("Upstream maintainer email changed; refusing to overwrite it")
+# Keep the upstream developers' original support address intact. Roozban's
+# separate support address is added by apply-roozban-branding.py.
+print("Updated the personal-calendar explanation; preserved upstream maintainer email.")

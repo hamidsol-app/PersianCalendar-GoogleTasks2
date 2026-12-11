@@ -17,6 +17,9 @@ on:
       - apply-roozban-theme-fix.py
       - apply-roozban-copy-contact.py
       - apply-roozban-first-launch-message.py
+      - COPYING
+      - UPSTREAM-NOTICES.md
+      - README.md
       - assets/roozban-logo.webp.b64.part1
       - assets/roozban-logo.webp.b64.part2
       - assets/roozban-logo.webp.b64.part3
@@ -236,6 +239,40 @@ jobs:
           echo "Verified package: $PACKAGE_ID"
           echo "Verified release signing certificate SHA-1: $CERT_SHA1"
 
+      - name: Package GPL corresponding source and publication bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/roozban-publication"
+          cp "$GITHUB_WORKSPACE/README.md" upstream/ROOZBAN-README.md
+          cp "$GITHUB_WORKSPACE/UPSTREAM-NOTICES.md" upstream/ROOZBAN-MODIFICATIONS.md
+          cp "$GITHUB_WORKSPACE/COPYING" upstream/COPYING
+          tar \
+            --exclude-vcs \
+            --exclude='*/build' --exclude='*/build/*' \
+            --exclude='./.gradle' --exclude='./.gradle/*' \
+            --exclude='*/.gradle' --exclude='*/.gradle/*' \
+            --exclude='*/.kotlin' --exclude='*/.kotlin/*' \
+            -czf "$RUNNER_TEMP/roozban-publication/Roozban-Corresponding-Source.tar.gz" \
+            -C upstream .
+          RELEASE_APK=$(find upstream/PersianCalendar/build/outputs/apk/release -name '*.apk' -print -quit)
+          test -n "$RELEASE_APK"
+          cp "$RELEASE_APK" "$RUNNER_TEMP/roozban-publication/Roozban-release-signed.apk"
+          cp "$GITHUB_WORKSPACE/COPYING" "$RUNNER_TEMP/roozban-publication/COPYING"
+          cp "$GITHUB_WORKSPACE/UPSTREAM-NOTICES.md" "$RUNNER_TEMP/roozban-publication/UPSTREAM-NOTICES.md"
+          cp "$GITHUB_WORKSPACE/README.md" "$RUNNER_TEMP/roozban-publication/README-ROOZBAN.md"
+          cat > "$RUNNER_TEMP/roozban-publication/INSTALL.txt" <<'EOF'
+          Roozban publication bundle
+          --------------------------
+          Roozban-release-signed.apk: permanently signed Android package.
+          Roozban-Corresponding-Source.tar.gz: complete generated source for this build.
+          COPYING: GNU GPL version 3 license text.
+          UPSTREAM-NOTICES.md: upstream attribution and modifications notice.
+          README-ROOZBAN.md: project and build information.
+          The APK and source archive in this bundle are produced from the same workflow run.
+          EOF
+          (cd "$RUNNER_TEMP/roozban-publication" && zip -q -9 "$RUNNER_TEMP/Roozban-publication-bundle.zip" ./*)
+
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
@@ -249,5 +286,21 @@ jobs:
         with:
           name: PersianCalendarTasks-release-signed
           path: upstream/PersianCalendar/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload GPL corresponding source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: Roozban-Corresponding-Source
+          path: ${{ runner.temp }}/roozban-publication/Roozban-Corresponding-Source.tar.gz
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload complete publication bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Roozban-Publication-Bundle
+          path: ${{ runner.temp }}/Roozban-publication-bundle.zip
           if-no-files-found: error
           retention-days: 90

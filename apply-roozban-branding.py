@@ -74,7 +74,7 @@ for icon_name in ("ic_launcher.webp", "ic_launcher_round.webp", "ic_launcher_for
 # Store/listing artwork uses the same master image.
 (root / "PersianCalendar/src/main/ic_launcher-web.webp").write_bytes(logo_bytes)
 
-# Distinct product identity; legal/open-source attribution screens are untouched.
+# Distinct Roozban identity. Original project attribution and developer credits are preserved.
 def replace_xml_string(relative_path: str, name: str, new_value: str) -> None:
     path = root / relative_path
     source = path.read_text(encoding="utf-8")
@@ -283,7 +283,47 @@ themed = '''<?xml version="1.0" encoding="utf-8"?>
 replace_once(
     ABOUT,
     '        AnimatedVisibility(showMore) { Developers() }\n',
-    '        // Developer-name listing hidden; open-source Licenses remain available.\n',
+    '        AnimatedVisibility(showMore) { Developers() }\n'
+    '        AnimatedVisibility(showMore) { RoozbanProjectDetails() }\n',
+)
+
+replace_once(
+    ABOUT,
+    '@Composable\nprivate fun HelpItems() {\n',
+    '''@Composable
+private fun RoozbanProjectDetails() {
+    val uriHandler = LocalUriHandler.current
+    Column(Modifier.padding(horizontal = 24.dp, vertical = 12.dp)) {
+        Text(
+            "روزبان (Roozban)",
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.Bold,
+        )
+        Text(
+            "یک نسخهٔ مستقل و تغییر‌یافته بر پایهٔ پروژهٔ متن‌باز Persian Calendar است. " +
+                "حقوق و اعتبار سازندگان اصلی در بخش توسعه‌دهندگان حفظ شده است.",
+            style = MaterialTheme.typography.bodySmall,
+        )
+        Text(
+            "برند و پشتیبانی تغییرات اختصاصی روزبان: HSA",
+            style = MaterialTheme.typography.bodySmall,
+        )
+        TextButton(onClick = {
+            runCatching { uriHandler.openUri("mailto:66hamid@gmail.com") }
+        }) {
+            Text("پشتیبانی روزبان: 66hamid@gmail.com")
+        }
+        TextButton(onClick = {
+            runCatching { uriHandler.openUri("https://rooz-ban.ir/") }
+        }) {
+            Text("وب‌سایت روزبان: rooz-ban.ir")
+        }
+    }
+}
+
+@Composable
+private fun HelpItems() {
+''',
 )
 
 replace_once(
@@ -407,4 +447,5 @@ print("- Persian and English app/widget names")
 print("- teal and warm-gold palette; teal as the fresh-install light theme")
 print("- adaptive app icon and themed monochrome icon")
 print("- navigation-rail wordmark and tagline")
-print("- original About/Licenses content remains unchanged")
+print("- original developer credits and upstream maintainer contact are preserved")
+print("- Roozban/HSA support contact is shown separately")
